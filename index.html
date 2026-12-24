@@ -169,6 +169,8 @@ header.scrolled{border-bottom-color:var(--line)}
 .prog .points li{list-style:none;font-size:14.5px;color:#4b5a51;padding:5px 0 5px 22px;position:relative}
 .prog .points li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--sage)}
 .vat{text-align:center;margin-top:22px;font-size:13px;color:#8a978f}
+.sched-note{text-align:center;margin-top:28px;font-size:15px;line-height:1.7;word-break:keep-all}
+.sched-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
 
 .journey{margin-top:80px;background:#fff;border-radius:28px;padding:46px 40px}
 .journey h3{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:22px;color:var(--green);text-align:center}
@@ -612,7 +614,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
           "name": "신청과 결제는 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네이버 예약에서 원하는 날짜와 시간을 골라 신청하고, 네이버페이로 바로 결제하실 수 있어요. 예약을 확인하면 확정 연락과 함께 ZOOM 링크나 통화 방법을 안내드려요. 4회·8회는 첫 세션 날짜로 예약해 주시면, 다음 일정은 첫 세션에서 함께 정해요. 코칭이 끝나면 매회 리마인드 코칭 일지를 보내 드립니다."
+            "text": "네이버 예약에서 원하는 날짜와 시간을 골라 신청하고, 네이버페이로 바로 결제하실 수 있어요. 예약을 확인하면 확정 연락과 함께 ZOOM 링크나 통화 방법을 안내드려요. 4회·8회는 첫 세션 날짜로 예약해 주시면, 다음 일정은 첫 세션에서 함께 정해요. 코칭이 끝나면 매회 리마인드 코칭 일지를 보내 드립니다. 네이버 일정이 맞지 않다면 카카오 채널을 통해 조율을 해볼 수 있습니다."
           }
         },
         {
@@ -760,7 +762,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
     <div class="how reveal">
       <p class="how-top">한 번 만나는 경우와 여러 번 만나는 경우가 조금 다릅니다.</p>
       <div class="how-item"><p><strong>한 번 만날 때</strong>는 지금 가장 엉켜 있는 이야기 하나에 집중해요. 60분 안에 그 이야기를 정리하고, 돌아가서 해 볼 것 하나까지 정하고 마칩니다.</p></div>
-      <div class="how-item"><p><strong>여러 번 만날 때</strong>(4회, 8회)는 처음 한두 번을 조금 다르게 써요. 어떤 이야기를 하고 싶은지, 코칭이 끝났을 때 어떻게 되어 있고 싶은지를 충분히 나누고 목표를 구체적으로 정합니다. 그다음부터는 그날그날 가져오신 이야기로 코칭 대화를 이어가지만, 큰 틀에서 목표와 방향성을 함께 점검하며 갑니다.</p><p>여러 번 만나다 보면 신뢰가 쌓여서, 제가 들으면서 보이는 것도 더 솔직하게 말씀드릴 수 있습니다.</p></div>
+      <div class="how-item"><p><strong>여러 번 만날 때</strong>(4회, 8회)는 처음 한두 번을 조금 다르게 써요. 어떤 이야기를 하고 싶은지, 코칭이 끝났을 때 어떻게 되어 있고 싶은지를 충분히 나누고 목표를 구체적으로 정합니다. 그다음부터는 그날그날 가져오신 이야기로 코칭 대화를 이어가지만, 큰 틀에서 목표와 방향성을 함께 점검하며 갑니다.</p><p>여러 번 만나다 보면 신뢰가 쌓여서, 겉으로 도는 이야기를 지나 내면 깊은 곳까지 진솔하게 연결되는 대화를 하게 됩니다.</p></div>
       <p class="how-note">어느 쪽이든 매회 대화의 핵심과 실행 계획을 담은 <strong>리마인드 코칭 일지</strong>를 보내 드려요. 한 번에 60분이고, 전화나 줌(화상) 중 편한 쪽으로 하시면 됩니다.</p>
     </div>
   </div>
@@ -830,6 +832,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
         <a class="btn btn-ghost" href="https://booking.naver.com/booking/6/bizes/1789776/items/8269113" target="_blank" rel="noopener">코치 더 코치 신청하기</a>
       </article>
     </div>
+    <p class="sched-note reveal">네이버 일정이 맞지 않다면 <a href="https://pf.kakao.com/_BxjFNn/chat" target="_blank" rel="noopener">카카오 채널</a>을 통해 조율을 해볼 수 있습니다 :)</p>
   </div>
 </section>
 
@@ -920,7 +923,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
       </details>
       <details>
         <summary>신청과 결제는 어떻게 하나요?</summary>
-        <p><a href="https://booking.naver.com/booking/6/bizes/1789776" target="_blank" rel="noopener">네이버 예약</a>에서 원하는 날짜와 시간을 골라 신청하고, 네이버페이로 바로 결제하실 수 있어요. 예약을 확인하면 확정 연락과 함께 ZOOM 링크나 통화 방법을 안내드려요. 4회·8회는 첫 세션 날짜로 예약해 주시면, 다음 일정은 첫 세션에서 함께 정해요. 코칭이 끝나면 매회 리마인드 코칭 일지를 보내 드립니다.</p>
+        <p><a href="https://booking.naver.com/booking/6/bizes/1789776" target="_blank" rel="noopener">네이버 예약</a>에서 원하는 날짜와 시간을 골라 신청하고, 네이버페이로 바로 결제하실 수 있어요. 예약을 확인하면 확정 연락과 함께 ZOOM 링크나 통화 방법을 안내드려요. 4회·8회는 첫 세션 날짜로 예약해 주시면, 다음 일정은 첫 세션에서 함께 정해요. 코칭이 끝나면 매회 리마인드 코칭 일지를 보내 드립니다. 네이버 일정이 맞지 않다면 <a href="https://pf.kakao.com/_BxjFNn/chat" target="_blank" rel="noopener">카카오 채널</a>을 통해 조율을 해볼 수 있습니다 :)</p>
       </details>
       <details>
         <summary>나눈 이야기는 안전하게 지켜지나요?</summary>
