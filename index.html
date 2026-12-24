@@ -373,6 +373,11 @@ footer .links a:hover{color:var(--green)}
 .hero h1{font-weight:800;letter-spacing:-0.035em}
 h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h3,.about-photo .card h3{font-weight:700;letter-spacing:-0.025em}
 .trust b,.stat b{font-weight:800;letter-spacing:-0.02em}
+
+/* 2026-12-24 모양 다듬기 (코치님 승인 186-6, 내용은 그대로) */
+.wrap{width:min(1120px,calc(100% - 40px))}
+@media (max-width:980px){.hero .cta{display:none}}
+.feel-card p,.about-photo .card p,.diff-card p,.diff-card blockquote,.prog .desc,.journey > p,.step p,.quote p,.flow p,.faq-list details p,.wcard p,.loop-card p,.creds li,.prog .points li,.group-box .desc,.group-info li,.g-steps span,.price li{font-size:16px;line-height:1.7}
 </style>
 <script type="application/ld+json">
 {
@@ -645,13 +650,13 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow reveal">RE:mind 코칭센터 · 마음코치 남영희</span>
+      <span class="eyebrow reveal">남의 기준 말고, 내 답을 찾는 라이프코칭</span>
       <h1 class="reveal">당신의 속도로,<br><em>원하는 삶</em>에 닿도록</h1>
       <p class="sub reveal">답은 이미 당신 안에 있어요.<br> 끝까지 듣고, 따뜻하지만 정확하게 비추며<br> 스스로 고른 한 걸음이 일상에서 이어지도록 함께합니다.</p>
       <p class="meta reveal">ZOOM · 전화로 만나는 60분 1:1 라이프 코칭 · 매회 코칭 일지</p>
-      <a class="gift reveal" href="https://pf.kakao.com/_BxjFNn/friend" target="_blank" rel="noopener"><small>처음이라면, 무료 선물부터</small><b>막막할 때, 내 답을 찾는 질문 10개<br>마음이 흐릿한 날, 10분 감정 일기</b><span>카카오톡 친구 추가하고, 노트 바로 받으세요 →</span></a>
+      <a class="gift reveal" href="https://pf.kakao.com/_BxjFNn/friend" target="_blank" rel="noopener"><small>처음이라면, 무료 선물부터</small><b>막막할 때, 내 답을 찾는 질문 10개<br>마음이 흐릿한 날, 10분 감정 일기</b><span>카카오톡 친구 추가하고, 노트 바로 받으세요</span></a>
       <div class="cta reveal">
-        <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">1:1 코칭 신청하기 →</a>
+        <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">1:1 코칭 신청하기</a>
         <a class="btn btn-ghost" href="https://pf.kakao.com/_BxjFNn/chat" target="_blank" rel="noopener">카카오톡으로 먼저 물어보기</a>
       </div>
       <div class="trust reveal">
@@ -672,8 +677,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="feel">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal">이런 분과 함께해요</span>
-      <h2 class="title reveal">혹시, 요즘 이런 마음인가요?</h2>
+<h2 class="title reveal">혹시, 요즘 이런 마음인가요?</h2>
     </div>
     <div class="feel-grid">
       <div class="feel-card reveal">
@@ -712,8 +716,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
       </div>
     </div>
     <div class="story">
-      <span class="eyebrow reveal">코치 소개</span>
-      <h2 class="title reveal">안녕하세요,<br>마음코치 남영희입니다</h2>
+<h2 class="title reveal">안녕하세요,<br>마음코치 남영희입니다</h2>
       <p class="reveal">우리는 종종 조금만 더 버티면 답이 나올 거라고 믿어요. 그런데 코칭 현장에서 많은 분의 삶을 마주하며 알게 되었어요. 삶의 방향을 바꾸는 건 막연한 노력이 아니라, <b>'지금 나는 무엇을 선택할 것인가'</b>라는 선명한 기준이라는 걸요.</p>
       <p class="reveal">저도 두 아이를 키우며 일하는 엄마예요. 코치이지만 집에서는 여전히 서툰 날이 많고요. :) 남들 하는 대로 맞추다 지친 날도, '이제는 내가 고르고 싶다' 마음먹고 다시 시작한 날도 참 많았습니다.</p>
       <p class="hl reveal">그래서 제 코칭은 "괜찮아요" 하고 다독이는 데서 멈추지 않아요. 이미 당신 안에 있는 답을 같이 찾고, 내일 해 볼 수 있는 한 걸음을 함께 정합니다.</p>
@@ -741,8 +744,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="grow" id="grow">
   <div class="wrap">
     <div>
-      <span class="eyebrow reveal">코칭이 다른 점</span>
-      <h2 class="title reveal">대화로 끝나지 않고,<br>삶에서 이어지는 코칭</h2>
+<h2 class="title reveal">대화로 끝나지 않고,<br>삶에서 이어지는 코칭</h2>
       <p class="lead reveal">좋은 이야기를 듣고 마음이 잠깐 가벼워지는 것만으로는 내일이 잘 바뀌지 않더라고요. 그래서 코칭에서는 답을 대신 정해 드리지 않아요. 내가 찾은 답이라야, 코칭이 없는 날에도 내 발로 걸어갈 수 있으니까요.</p>
       <p class="grow-note reveal">이 흐름이 몇 번 돌고 나면,<br>코칭이 끝난 뒤에도 스스로 묻고<br>고르는 힘이 남아요.</p>
     </div>
@@ -758,8 +760,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <!-- 리마인드 코칭이 다른 점 -->
 <section class="diff">
   <div class="wrap">
-    <span class="eyebrow reveal">RE:mind 코칭의 결</span>
-    <h2 class="title reveal">후기 속에서 가장 많이 들은<br>세 가지 이야기</h2>
+<h2 class="title reveal">후기 속에서 가장 많이 들은<br>세 가지 이야기</h2>
     <p class="lead reveal">그동안 받은 코칭 후기를 처음부터 다시 읽었어요. 숫자보다 오래 남은 건, 그 안에 반복해서 등장하는 문장들이었습니다.</p>
     <div class="diff-grid">
       <div class="diff-card reveal">
@@ -788,8 +789,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="programs" id="programs">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal">코칭 프로그램</span>
-      <h2 class="title reveal">지금의 나에게 맞는 흐름으로</h2>
+<h2 class="title reveal">지금의 나에게 맞는 흐름으로</h2>
       <p class="lead reveal">처음이라면 1회로 가볍게 시작해 보세요. 오래 반복된 패턴을 바꾸고, 그 변화를 내 것으로 만들고 싶다면 4회 이상을 권해 드려요.</p>
     </div>
     <div class="programs-grid">
@@ -803,7 +803,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
           <li><div>4회 패키지 <span class="badge soft">가장 많이 선택</span><small>목표를 세우고 행동 변화를 만들고 싶을 때 · 회당 7.5만 원</small></div><b>300,000원</b></li>
           <li><div>8회 패키지 <span class="badge">가장 추천</span><small>삶의 패턴을 다시 설계하고 싶을 때 · 회당 7만 원</small></div><b>560,000원</b></li>
         </ul>
-        <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">라이프 코칭 신청·결제하기 →</a>
+        <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">라이프 코칭 신청·결제하기</a>
       </article>
       <article class="prog reveal">
         <div><span class="tag">코치 더 코치</span><span class="tag">멘토 코칭 · 코더코</span></div>
@@ -818,7 +818,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
           <li><div>1회기<small>60분</small></div><b>60,000원</b></li>
           <li><div>5회 패키지<small>집중 성장 과정</small></div><b>300,000원</b></li>
         </ul>
-        <a class="btn btn-ghost" href="https://booking.naver.com/booking/6/bizes/1789776/items/8269113" target="_blank" rel="noopener">코치 더 코치 신청하기 →</a>
+        <a class="btn btn-ghost" href="https://booking.naver.com/booking/6/bizes/1789776/items/8269113" target="_blank" rel="noopener">코치 더 코치 신청하기</a>
       </article>
     </div>
     <p class="vat reveal">모든 금액은 부가세 10% 포함 정찰제이며, 현금 결제 시 현금영수증을 발행해 드려요.</p>
@@ -858,7 +858,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
           <li><span>비용</span><b>1인 150,000원</b></li>
         </ul>
         <p class="g-note">기수별로 5명씩 모집해요. 카카오톡 채팅방 아래 <b>[그룹코칭 대기]</b> 메뉴를 눌러 주시면, 다음 기수 일정이 나왔을 때 대기하신 분께 먼저 연락드려요. 대기는 무료이고, 그때 다시 결정하셔도 괜찮아요.</p>
-        <a class="btn btn-primary" href="https://pf.kakao.com/_BxjFNn/chat" target="_blank" rel="noopener">다음 기수 대기 신청하기 →</a>
+        <a class="btn btn-primary" href="https://pf.kakao.com/_BxjFNn/chat" target="_blank" rel="noopener">다음 기수 대기 신청하기</a>
         <a class="btn btn-ghost" href="https://blog.naver.com/mindcoaching_123/224395090107" target="_blank" rel="noopener">지난 기수 이야기 보기</a>
       </div>
     </div>
@@ -869,8 +869,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="reviews" id="reviews">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal">코칭 후기</span>
-      <h2 class="title reveal">먼저 변화를 시작한 분들의 이야기</h2>
+<h2 class="title reveal">먼저 변화를 시작한 분들의 이야기</h2>
     </div>
     <div class="stats">
       <div class="stat reveal"><b>4.98</b><span>평균 평점</span></div>
@@ -892,7 +891,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
     </div>
     <div class="review-foot">
       <span>실제 코칭 후기 중 일부예요. (2026년 11월 기준)</span>
-      <a class="btn btn-ghost" style="padding:11px 20px;font-size:14px" href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=18" target="_blank" rel="noopener">후기 더 읽어 보기 →</a>
+      <a class="btn btn-ghost" style="padding:11px 20px;font-size:14px" href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=18" target="_blank" rel="noopener">후기 더 읽어 보기</a>
     </div>
   </div>
 </section>
@@ -901,8 +900,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="process">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal">진행 방식</span>
-      <h2 class="title reveal">신청부터 코칭 일지까지</h2>
+<h2 class="title reveal">신청부터 코칭 일지까지</h2>
     </div>
     <div class="flow-grid">
       <div class="flow reveal"><div class="n">01</div><h4>예약 · 결제</h4><p><a href="https://booking.naver.com/booking/6/bizes/1789776" target="_blank" rel="noopener">네이버 예약</a>에서 원하는 날짜와 시간을 골라 신청하고, 네이버페이로 바로 결제해요. 궁금한 점은 카카오톡 채널로 먼저 물어보셔도 좋아요.</p></div>
@@ -910,7 +908,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
       <div class="flow reveal"><div class="n">03</div><h4>60분 코칭</h4><p>오롯이 나에게 집중하는 시간. 무엇을 이야기할지는 당신이 정해요. 정리되지 않은 이야기부터 꺼내셔도 괜찮아요.</p></div>
       <div class="flow reveal"><div class="n">04</div><h4>코칭 일지</h4><p>세션의 핵심과 다음 한 걸음을 담은 일지를 보내 드려요. 다음 대화는 그 기록 위에서 시작해요.</p></div>
     </div>
-    <p class="flow-cta reveal"><a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776" target="_blank" rel="noopener">네이버 예약으로 신청하기 →</a></p>
+    <p class="flow-cta reveal"><a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776" target="_blank" rel="noopener">네이버 예약으로 신청하기</a></p>
   </div>
 </section>
 
@@ -918,8 +916,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="faq" id="faq">
   <div class="wrap">
     <div>
-      <span class="eyebrow reveal">자주 묻는 질문</span>
-      <h2 class="title reveal">처음이라<br>망설여진다면</h2>
+<h2 class="title reveal">처음이라<br>망설여진다면</h2>
       <p class="lead reveal">더 궁금한 점은 카카오톡 채널 '리마인드 마음코칭'으로 편하게 물어봐 주세요.</p>
     </div>
     <div class="faq-list reveal">
@@ -960,8 +957,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <section class="writing" id="writing">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal">마음코치의 글</span>
-      <h2 class="title reveal">코칭 밖에서도, 글로 만나요</h2>
+<h2 class="title reveal">코칭 밖에서도, 글로 만나요</h2>
       <p class="lead reveal">코치로, 엄마로 살아가며 배우고 느낀 것들을 꾸준히 기록하고 있어요.</p>
     </div>
     <div class="writing-grid">
@@ -969,13 +965,13 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
         <span class="kind">브런치 연재</span>
         <h3>《전문코치이지만<br>엄마는 아마추어》</h3>
         <p>코치인데 집에서는 여전히 서툰 엄마. 화내고 자책하던 날들을 들여다보며, 엄마의 마음그릇을 넓혀 가는 이야기.</p>
-        <span class="go">브런치에서 읽기 →</span>
+        <span class="go">브런치에서 읽기</span>
       </a>
       <a class="wcard brunch reveal" href="https://brunch.co.kr/brunchbook/namphyeonhak" target="_blank" rel="noopener">
         <span class="kind">브런치북</span>
         <h3>《남편학개론》</h3>
         <p>연애 4년, 결혼 8년. 남편을 안다고 생각했는데 하나부터 열까지 다르더라는 걸 알게 됐어요. 고치려는 이야기가 아니라, 나와 다른 사람을 이해해 가는 11편.</p>
-        <span class="go">브런치북에서 읽기 →</span>
+        <span class="go">브런치북에서 읽기</span>
       </a>
       <div class="wcard blog reveal">
         <span class="kind">네이버 블로그</span>
@@ -984,7 +980,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
         <div class="chips">
 <a href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=18" target="_blank" rel="noopener">코칭 후기</a><a href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=21" target="_blank" rel="noopener">자주 묻는 질문</a><a href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=8" target="_blank" rel="noopener">코치의 성장 노트</a><a href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=19" target="_blank" rel="noopener">마음 글쓰기</a><a href="https://blog.naver.com/PostList.naver?blogId=mindcoaching_123&categoryNo=6" target="_blank" rel="noopener">하루 독서</a>
 <a class="ext" href="https://brunch.co.kr/@nowthanks123" target="_blank" rel="noopener">브런치 에세이</a><a class="ext" href="https://www.youtube.com/@maumcoach_younghee" target="_blank" rel="noopener">유튜브 영상</a></div>
-        <a class="go" href="https://blog.naver.com/mindcoaching_123" target="_blank" rel="noopener">블로그 둘러보기 →</a>
+        <a class="go" href="https://blog.naver.com/mindcoaching_123" target="_blank" rel="noopener">블로그 둘러보기</a>
       </div>
       <div class="wcard insta reveal">
           <span class="kind">인스타그램 · 유튜브</span>
@@ -992,17 +988,14 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
           <a class="ig" href="https://www.instagram.com/remind.coaching/" target="_blank" rel="noopener">
             <b>@remind.coaching</b>
             <span>코칭 이야기 · 마음이 복잡한 날 꺼내 보는 문장과 질문</span>
-            <i>→</i>
           </a>
           <a class="ig" href="https://www.instagram.com/maumcoach_younghee/" target="_blank" rel="noopener">
             <b>@maumcoach_younghee</b>
             <span>코치이자 엄마의 하루 · 읽고, 쓰고, 코칭하는 일상</span>
-            <i>→</i>
           </a>
           <a class="ig" href="https://www.youtube.com/@maumcoach_younghee" target="_blank" rel="noopener">
             <b>유튜브 · 마음코치</b>
             <span>브런치 글을 영상으로 · 코치이자 엄마의 마음 이야기</span>
-            <i>→</i>
           </a>
         </div>
     </div>
@@ -1018,10 +1011,10 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
       <h2>지금 마음을 한 문장으로만<br>들고 오세요</h2>
       <p>정리되지 않아도, 거창하지 않아도 괜찮아요. 그 한 문장이면 충분합니다. 답을 찾아 걷는 사람은 당신이고, 저는 그 곁에서 끝까지 함께 걸을게요.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">1:1 코칭 신청하기 →</a>
+        <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">1:1 코칭 신청하기</a>
         <a class="btn btn-kakao" href="https://pf.kakao.com/_BxjFNn/chat" target="_blank" rel="noopener">카카오톡 문의</a>
       </div>
-      <a class="note-link" href="https://pf.kakao.com/_BxjFNn/friend" target="_blank" rel="noopener">아직 망설여진다면, 무료 노트부터 받아 보세요 →</a>
+      <a class="note-link" href="https://pf.kakao.com/_BxjFNn/friend" target="_blank" rel="noopener">아직 망설여진다면, 무료 노트부터 받아 보세요</a>
     </div>
   </div>
 </section>
