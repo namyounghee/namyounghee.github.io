@@ -169,10 +169,17 @@ header.scrolled{border-bottom-color:var(--line)}
 .prog .points li{list-style:none;font-size:14.5px;color:#4b5a51;padding:5px 0 5px 22px;position:relative}
 .prog .points li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--sage)}
 .vat{text-align:center;margin-top:22px;font-size:13px;color:#8a978f}
-.feel-talk{max-width:620px;margin:28px auto 0;font-size:17px;line-height:1.85}
-.feel-talk p{margin:0 0 18px}
-.feel-talk p:last-child{margin-bottom:0}
-.feel-quote{background:#cdeedd;border-radius:14px;padding:16px 18px;font-weight:600;color:#1f4d3a}
+.feel{padding:88px 0 92px}
+.feel .title{margin-bottom:0}
+.feel-talk{max-width:600px;margin:22px auto 0;text-align:center;text-wrap:balance}
+.feel-talk p{margin:0}
+.feel-lead{font-size:clamp(17px,1.6vw,19px);line-height:1.7;color:var(--ink)}
+.feel-quote{position:relative;background:#cdeedd;border-radius:22px;padding:30px 22px;margin:26px 0 30px!important;font-weight:700;font-size:clamp(20px,2.4vw,25px);line-height:1.55;color:#0F4A30;letter-spacing:-.015em}
+.feel-quote::after{content:"";position:absolute;left:50%;bottom:-11px;width:22px;height:22px;background:#cdeedd;border-radius:4px;transform:translateX(-50%) rotate(45deg)}
+.feel-ok{font-size:clamp(18px,1.8vw,21px);font-weight:700;color:#0F4A30;line-height:1.6}
+.feel-more{margin-top:34px;font-size:16.5px;line-height:1.85;color:var(--muted)}
+.feel-more p+p{margin-top:12px}
+.feel-more b{font-weight:700;color:var(--ink);white-space:nowrap}
 .sched-note{text-align:center;margin-top:28px;font-size:15px;line-height:1.7;word-break:keep-all}
 .sched-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
 
@@ -696,10 +703,13 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
 <h2 class="title reveal">이런 마음일 때 찾아오세요</h2>
     </div>
     <div class="feel-talk reveal">
-      <p>대단한 고민이 있어야 오는 곳은 아니에요.</p>
-      <p class="feel-quote">'요즘 뭔가 복잡한데, 내가 진짜 뭘 원하는 건지도 모르겠다.'</p>
-      <p>이 정도 마음이어도 충분합니다.</p>
-      <p>갈림길 앞에서 마음을 못 정하고 있거나, 남의 기대에 맞추다 지쳐서 오시기도 하고요. 계획을 세워도 며칠 못 가서 또 나를 탓하게 될 때도 있잖아요.</p>
+      <p class="feel-lead">고민이 정리돼 있어야 오는 곳은 아니에요.</p>
+      <p class="feel-quote">'요즘 뭔가 복잡한데,<br>내가 진짜 뭘 원하는 건지도 모르겠다.'</p>
+      <p class="feel-ok">이 마음 그대로 오셔도 됩니다.</p>
+      <div class="feel-more">
+        <p><b>갈림길 앞에서</b> 마음을 못 정하고 있거나, <b>남의 기대에 맞추다 지쳐서</b> 오시기도 하고요.</p>
+        <p>계획을 세워도 며칠 못 가서 <b>또 나를 탓하게 될 때</b>도 있잖아요.</p>
+      </div>
     </div>
   </div>
 </section>
