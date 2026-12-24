@@ -180,6 +180,12 @@ header.scrolled{border-bottom-color:var(--line)}
 .feel-more{margin-top:34px;font-size:16.5px;line-height:1.85;color:var(--muted)}
 .feel-more p+p{margin-top:12px}
 .feel-more b{font-weight:700;color:var(--ink);white-space:nowrap}
+.pick-note{margin:4px 0 24px;background:var(--sage-2);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.7;color:var(--ink)}
+.pick-note strong{display:block;color:var(--green);font-weight:700;font-size:16px;margin-bottom:4px}
+.apply-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 6px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.6;color:var(--muted)}
+.apply-steps li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.apply-steps li+li::before{content:"→";color:var(--green-2)}
+.how-item strong{font-size:17px}
 .sched-note{text-align:center;margin-top:28px;font-size:15px;line-height:1.7;word-break:keep-all}
 .sched-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
 
@@ -709,6 +715,7 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
       <div class="feel-more">
         <p><b>갈림길 앞에서</b> 마음을 못 정하고 있거나, <b>남의 기대에 맞추다 지쳐서</b> 오시기도 하고요.</p>
         <p>계획을 세워도 며칠 못 가서 <b>또 나를 탓하게 될 때</b>도 있잖아요.</p>
+        <p>누군가의 <b>아내, 엄마, 직장인</b>이라는 옷을 잠시 내려놓고 싶을 때도요.</p>
       </div>
     </div>
   </div>
@@ -811,7 +818,9 @@ h2.title,.final-box h2,.wcard h3,.prog h3,.group-box h3,.diff-card h3,.journey h
           <li><div>4회 패키지 <span class="badge soft">가장 많이 선택</span><small>목표를 세우고 행동 변화를 만들고 싶을 때 · 회당 7.5만 원</small></div><b>300,000원</b></li>
           <li><div>8회 패키지 <span class="badge">가장 추천</span><small>삶의 패턴을 다시 설계하고 싶을 때 · 회당 7만 원</small></div><b>560,000원</b></li>
         </ul>
+        <div class="pick-note"><strong>몇 번이 좋을까요?</strong><p>몇 번이 좋은지는 고객이 말한 주제에 따라 다릅니다. 엉켜 있는 이야기 하나를 정리하는 건 한 번으로도 되고, 생활에서 행동이 달라지는 것까지 바라시는 분들은 4회를 가장 많이 고르세요.</p></div>
         <a class="btn btn-primary" href="https://booking.naver.com/booking/6/bizes/1789776/items/8268955" target="_blank" rel="noopener">라이프 코칭 신청·결제하기</a>
+        <ol class="apply-steps" aria-label="신청하면 이어지는 순서"><li>예약</li><li>확정 연락</li><li>60분 코칭</li><li>코칭 일지</li></ol>
       </article>
       <article class="prog reveal">
         <div><span class="tag">코치 더 코치</span><span class="tag">멘토 코칭 · 코더코</span></div>
