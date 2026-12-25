@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#8FDBFF">
 <meta name="apple-mobile-web-app-title" content="냥이랑 내 방학">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="nyang-bangak-icon-180.png">
+<link rel="icon" type="image/png" href="nyang-bangak-icon-192.png">
+<link rel="manifest" href="nyang-bangak-k5p8.webmanifest">
 <meta property="og:title" content="냥이랑 내 방학">
 <meta property="og:description" content="집사를 구한다냥. 월급은 없고, 재미는 있다냥.">
 <title>냥이랑 내 방학</title>
@@ -32,7 +37,7 @@ body[data-w=videos]{--bg:#472A70;--fg:#fff;--fgs:#E5D8FA}
 body[data-w=shop]{--bg:#FFCDA0}
 .say,.item,.duel,.mcard,.paper,.fb,.dex>*,.cap,.opt,.chip,.pit,.qcard,.vrow,.fish,.pick button,.btn,.tile,.nav,.who button,.mood button,.field{--fg:#2B2540;--fgs:#4B4563}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 svg{display:block}
 #deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -201,7 +206,7 @@ body[data-w=me] .dots i.y{background:var(--c)}
 .cap{display:grid;place-items:center;text-align:center;background:#fff;border-radius:32px;padding:28px 20px;margin-top:12px;box-shadow:0 7px 0 var(--edge)}
 .swim{animation:swim 13s linear infinite}
 .swim2{animation:swim 19s linear infinite 4s}
-@keyframes swim{from{transform:translateX(420px)}to{transform:translateX(-160px)}}
+@keyframes swim{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-160px)}}
 .tw{animation:tw 2.4s ease-in-out infinite}.tw2{animation:tw 2.4s ease-in-out infinite 1.2s}
 @keyframes tw{50%{opacity:.25}}
 .kko{background:var(--yel);border-radius:20px;padding:12px 16px;margin-top:14px;font-weight:700;display:block;color:var(--ink);text-decoration:none}
@@ -216,6 +221,61 @@ body[data-w=me] .dots i.y{background:var(--c)}
 .gbar{display:block;height:12px;background:#ECE9F4;border-radius:9px;margin:6px 0 4px;overflow:hidden}
 .gbar i{display:block;height:100%;border-radius:9px}
 .duel:disabled{cursor:default}
+.padc{background:#fff;border-radius:24px;margin-top:16px;box-shadow:0 5px 0 var(--edge);color:var(--ink);--fg:#2B2540;--fgs:#4B4563}
+.padh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;min-height:76px}
+.padh img{border-radius:13px;flex:none}
+.padh>span{flex:1}.padh b{display:block;font-weight:900}
+.padh i{font-style:normal;font-weight:800;font-size:.9em;background:var(--yel);border-radius:99px;padding:7px 13px;flex:none}
+.padb{padding:2px 18px 18px;font-weight:600}
+.padb ol{margin:8px 0 10px 1.3em}.padb li{margin:7px 0;padding-left:3px}.padb b{font-weight:900}
+.padn{background:#FFF3B8;border-radius:14px;padding:10px 13px;font-weight:700}
+/* ---------- 패드 ---------- */
+@media (min-width:700px) and (min-height:560px){
+ #app,.toast{zoom:var(--z)}
+ :root{--z:1.22}
+ #app{max-width:620px;min-height:calc(100vh / var(--z));padding-top:env(safe-area-inset-top)}
+ .who{grid-template-columns:1fr 1fr}
+ .who button{flex-direction:column;text-align:center;padding:20px 14px 24px}
+ .who button>svg{width:132px;height:auto}
+ .lineup{gap:12px;margin:0 0 22px}.lineup svg{flex-basis:76px}
+ .logo{font-size:3.1em}.logo br{display:none}.logo span:nth-of-type(3){margin-right:.3em}
+ .scene{margin:16px 0 6px;border-radius:32px;min-height:400px}
+ .scene .cast .catbtn>svg{width:158px;height:auto}
+ .scene .pals svg{width:84px;height:auto}
+ .mood{gap:12px}.mood button{padding:12px 0 10px;font-size:.95em}.mood button svg{width:72px;height:auto}
+ .tile{min-height:206px}.tile .art svg{width:112px;height:auto}
+ .wide{min-height:136px;padding:16px 26px;gap:24px}
+ .blk:has(.item){display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+ .blk:has(.item) h3{grid-column:1/-1}
+ .nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,620px);border-radius:30px 30px 0 0}
+ .pad{max-width:430px;margin-left:auto;margin-right:auto}
+ #closet{grid-template-columns:repeat(4,1fr)!important}
+ .dex:not(#closet){grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1000px) and (min-height:900px) and (orientation:portrait){:root{--z:1.5}}
+@media (min-width:1000px) and (min-height:560px) and (orientation:landscape){
+ :root{--z:1.12}
+ #app{max-width:660px;padding-bottom:60px}
+ body.nv #app{max-width:920px;padding-left:132px;padding-bottom:40px}
+ body[data-w=quiz] .opt,body[data-w=lab] .opt{min-height:76px;font-size:1.12em}body[data-w=quiz] .qcard,body[data-w=lab] .qcard{padding:26px 24px}body[data-w=quiz] h2,body[data-w=lab] h2{font-size:1.45em}
+ .pad button{min-height:54px}
+ .logo{padding-top:18px}
+ .stage{margin-bottom:12px}
+ .nav{left:0;top:0;bottom:0;transform:none;width:108px;border-radius:0 30px 30px 0;box-shadow:4px 0 0 var(--edge);padding:env(safe-area-inset-top) 0 0 env(safe-area-inset-left);align-items:center}
+ .nav div{flex-direction:column;gap:14px}
+ .nav button{min-height:98px;flex:none;justify-content:center;gap:8px;font-size:15px}
+ .nav button svg{width:44px;height:44px}
+ .nav button.on{background:var(--yel);border-radius:0 24px 24px 0;margin-right:10px}
+ .nav button.on svg{transform:scale(1.12)}
+ .two{display:grid;grid-template-columns:372px 1fr;gap:0 26px;align-items:start}
+ .tl{position:sticky;top:0}
+ .tr>.sec:first-child{margin-top:20px}
+ .two .blk:has(.item){grid-template-columns:1fr}
+ .two .mood{gap:7px}.two .mood button svg{width:54px}.two .mood button{font-size:.84em}
+ .tiles{grid-template-columns:repeat(4,1fr)}
+ .tile{min-height:226px}.wide{grid-column:span 2;min-height:150px}
+ .toast{bottom:28px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -322,7 +382,7 @@ const COLLAR={siam:'<path d="M33 87.500Q50 97 67 87.500" fill="none" stroke="'+K
 const grow=p=>{const t=p?total(p):0;return t>=300?2:t>=80?1:0};
 function aura(g){if(!g)return '';return (g>1?[['#FF7E9D',53],['#FFC94D',49],['#6FDB95',45],['#62BFFF',41]].map(a=>'<path d="M'+(50-a[1])+' 86V56A'+a[1]+' '+a[1]+' 0 0 1 '+(50+a[1])+' 56V86" fill="none" stroke="'+a[0]+'" stroke-width="4.600"/>').join(''):'')+two('<path d="M32 104Q14 78 0 82Q-6 88 1 95Q-6 99 2 105Q-1 111 9 113Q20 116 32 112Z" fill="#FFFBE3" '+O+'/>')}
 function catHead(m,s,k,ph){const p=P();if(!k){k=kd(p);if(k==='mine'&&ph!==false)ph=null}return '<svg viewBox="-4 -4 108 100" width="'+s+'" height="'+s+'" aria-hidden="true">'+face(m,k,ph)+'</svg>'}
-function cat(m,s,w,k,ph,g){w=w||{};k=k||'siam';return '<svg viewBox="-7 -8 118 146" width="'+s+'" height="'+Math.round(s*1.24)+'" aria-hidden="true">'+aura(g)+torso(k)+(w.neck||!COLLAR[k]?'':COLLAR[k])+face(m,k,k==='mine'?ph:null)+(w.neck?WEAR[w.neck]:'')+(w.face?WEAR[w.face]:'')+(w.head?WEAR[w.head]:'')+'</svg>'}
+function cat(m,s,w,k,ph,g){w=w||{};k=k||'siam';return '<svg viewBox="-9 -8 125 146" width="'+s+'" height="'+Math.round(s*1.168)+'" aria-hidden="true">'+aura(g)+torso(k)+(w.neck||!COLLAR[k]?'':COLLAR[k])+face(m,k,k==='mine'?ph:null)+(w.neck?WEAR[w.neck]:'')+(w.face?WEAR[w.face]:'')+(w.head?WEAR[w.head]:'')+'</svg>'}
 function me(m,s,w){const p=P();return cat(m,s,w||(p&&p.wear),kd(p),p&&p.photo,grow(p))}
 /* 괴물 */
 function ey(a,b,y,t,r){r=r||6.5;const st='stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"';
@@ -380,7 +440,8 @@ function sceneBg(h){const n=h<6||h>=19,e=h>=16&&h<19;const sky=n?'#3B3490':e?'#F
  return '<svg class="bgs" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="390" height="330" fill="'+sky+'"/>'+(n?STAR(40,96,.9)+STAR(120,30,.6,0,'tw2')+STAR(250,60,.8)+STAR(350,120,1,0,'tw2')+STAR(300,20,.5)+'<path d="M330 150a30 30 0 1 0 26 44a25 25 0 0 1-26-44Z" fill="#FFE88A"/>':'<g transform="translate(326 172)"><g stroke="'+(e?'#FF7A4D':'#FFE14D')+'" stroke-width="7" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>'<path d="M0-38V-46" transform="rotate('+a+')"/>').join('')+'</g><circle r="29" fill="'+(e?'#FF7A4D':'#FFE14D')+'"/><path d="M-10-4v.1M10-4v.1" stroke="'+K+'" stroke-width="6" stroke-linecap="round"/><path d="M-8 7q8 8 16 0" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/></g>')+
  '<g class="cl1">'+CLOUD(150,150,.95,n?'#5A52B5':'#fff')+'</g><g class="cl2">'+CLOUD(-14,64,.8,n?'#5A52B5':'#fff')+CLOUD(330,50,.7,n?'#5A52B5':'#fff')+'</g><path d="M0 262Q90 206 200 246Q300 280 390 226V330H0Z" fill="'+g2+'"/><path d="M0 292Q110 252 230 284Q320 306 390 274V330H0Z" fill="'+g1+'"/>'+FLOW(212,296,'#FF7FA8')+FLOW(372,288,'#fff')+FLOW(14,300,'#fff')+'</svg>'}
 /* 칸마다 다른 배경 */
-function deco(w){const bot=(h,x)=>'<svg viewBox="0 0 390 '+h+'" preserveAspectRatio="xMidYMax slice" style="left:0;bottom:0;width:100%;height:'+h+'px">'+x+'</svg>',top=(h,x)=>'<svg viewBox="0 0 390 '+h+'" preserveAspectRatio="xMidYMin slice" style="left:0;top:0;width:100%;height:'+h+'px">'+x+'</svg>';
+function deco(w){const n=Math.max(1,Math.round(innerWidth/430)),row=(h,x,al,pos)=>Array.from({length:n},(_,i)=>'<svg viewBox="0 0 390 '+h+'" preserveAspectRatio="xMidYM'+al+' slice" style="left:'+(100/n*i)+'%;'+pos+':0;width:'+(100/n+.15)+'%;height:'+h+'px;'+(i%2?'transform:scaleX(-1)':'')+'">'+x+'</svg>').join('');
+ const bot=(h,x)=>row(Math.round(h),x,'ax','bottom'),top=(h,x)=>row(h,x,'in','top');
  if(w==='home')return top(260,'<g class="cl1">'+CLOUD(-10,24,1,'#C6EEFF')+CLOUD(290,120,1,'#C6EEFF')+'</g>')+bot(260,'<path d="M0 90Q90 20 200 76Q300 120 390 40V260H0Z" fill="#7ED957"/><path d="M0 170Q130 110 260 160Q330 184 390 150V260H0Z" fill="#5CC641"/>'+FLOW(30,150,'#fff')+FLOW(350,140,'#FF7FA8')+FLOW(300,196,'#fff')+FLOW(70,206,'#FF7FA8'));
  if(w==='today')return bot(180,'<path d="M0 60Q110 0 230 50Q320 84 390 40V180H0Z" fill="#BDE88B"/>');
  if(w==='me')return bot(300,'<path d="M0 130Q60 60 120 120Q180 30 250 110Q320 50 390 120V300H0Z" fill="#B79CF7"/><path d="M0 220Q100 170 200 210Q300 240 390 190V300H0Z" fill="#A585F0"/><g fill="#E7DCFF"><circle cx="50" cy="180" r="5"/><circle cx="330" cy="160" r="6"/><circle cx="210" cy="150" r="4"/></g>')+top(200,STAR(30,120,.8,'#E9DEFF')+STAR(360,70,1,'#E9DEFF','tw2')+STAR(200,20,.6,'#E9DEFF'));
@@ -392,7 +453,7 @@ function deco(w){const bot=(h,x)=>'<svg viewBox="0 0 390 '+h+'" preserveAspectRa
  if(w==='mission')return bot(260,'<g fill="#FFA0C0"><circle cx="60" cy="210" r="80"/><circle cx="330" cy="220" r="100"/><circle cx="200" cy="250" r="60"/></g>')+top(300,'<g fill="#FFC8DB"><circle cx="350" cy="90" r="34"/><circle cx="20" cy="230" r="26"/></g>');
  if(w==='quote')return bot(200,'<path d="M0 80Q110 10 230 60Q320 90 390 40V200H0Z" fill="#9FE075"/>'+FLOW(40,90,'#fff')+FLOW(340,80,'#FF7FA8'));
  if(w==='videos')return '<svg viewBox="0 0 390 44" preserveAspectRatio="none" style="left:0;top:0;width:100%;height:26px"><path d="M0 0H390V20'+Array.from({length:10},(_,i)=>{const a=390-i*39;return 'Q'+(a-19.5)+' 56 '+(a-39)+' 20'}).join('')+'Z" fill="#F0476A"/></svg>';
- if(w==='shop')return '<svg viewBox="0 0 390 420" preserveAspectRatio="xMidYMin slice" style="left:0;top:0;width:100%;height:420px"><circle cx="195" cy="210" r="140" fill="#FFE2C4"/></svg>';
+ if(w==='shop')return '<svg viewBox="0 0 390 420" preserveAspectRatio="xMidYMin meet" style="left:0;top:0;width:100%;height:420px"><circle cx="195" cy="210" r="140" fill="#FFE2C4"/></svg>';
  return ''}
 
 /* ---------- 약속 추천 ---------- */
@@ -835,7 +896,7 @@ function played(p){const d=today();return{quiz:!!p.quiz[d],math:!!p.math[d],mis:
 function streak(p){let n=0;const d=new Date();const ok=k=>p.sum[k]&&p.sum[k].done>0;if(!ok(dstr(d)))d.setDate(d.getDate()-1);while(ok(dstr(d))){n++;d.setDate(d.getDate()-1)}return n}
 
 /* ---------- 화면 ---------- */
-function render(){const p0=P();if(p0)fix(p0);const c=COLORS[(p0&&p0.color)||'하늘'];const rs=document.documentElement.style;rs.setProperty('--c',c[0]);rs.setProperty('--c2',c[1]);rs.setProperty('--cd',c[2]);rs.setProperty('--ct',c[3]||'#fff');document.body.className=p0&&p0.level==='3'?'l3':'';
+function render(){const p0=P();if(p0)fix(p0);const c=COLORS[(p0&&p0.color)||'하늘'];const rs=document.documentElement.style;rs.setProperty('--c',c[0]);rs.setProperty('--c2',c[1]);rs.setProperty('--cd',c[2]);rs.setProperty('--ct',c[3]||'#fff');document.body.className=(p0&&p0.level==='3'?'l3':'')+(p0&&p0.setup&&!V.sub?' nv':'');
  const w=!DB.current?'home':!p0.setup?'today':({plan:'today',review:'log',settings:'log',habit:'me',breath:'me'}[V.sub]||V.sub||V.tab);
  if(document.body.dataset.w!==w){document.body.dataset.w=w;document.getElementById('deco').innerHTML=deco(w)}
  const app=document.getElementById('app');if(!DB.current){app.innerHTML=vWho();return}if(!p0.setup){app.innerHTML=vSetup(p0);return}
@@ -847,19 +908,19 @@ const sayC=(m,t)=>'<div class="stage"><span class="who1">'+cat(m,96,kd(P())==='s
 const say=(m,t,s)=>'<div class="stage"><button class="who1 catbtn" data-a="poke" aria-label="짝꿍 쓰다듬기">'+me(m,s||96)+'</button><div class="say" id="say">'+t+'</div></div>';
 
 function vWho(){const one=(id,lv,m,bg,bk)=>{const p=DB.profiles[id];const on=p&&p.setup;return '<button data-a="pick" data-v="'+id+'" style="background:'+(on?COLORS[p.color]||COLORS['하늘']:[0,bg])[1]+'">'+cat(m,92,on?p.wear:{},on?kd(p):bk,on?p.photo:null,on?grow(p):0)+'<span><b>'+esc(on?p.name:'예비 초'+lv)+'</b><span class="sub">'+(on?'예비 초'+p.level+'. '+esc(josa(p.cat,'이','가'))+' 기다려요':'눌러서 집사 되기')+'</span></span></button>'};const LC=['#FFE14D','#FF9DB8','#8CF0B4','#FFB45C','#C9B0FF','#FFE14D'];let i=0;
- return '<h1 class="logo">'+'냥이랑 내 방학'.split('').map(ch=>ch===' '?(i===3?'<br>':' '):'<span style="color:'+LC[i%6]+';transform:rotate('+[-6,4,-3,5,-5,4][i++%6]+'deg)">'+ch+'</span>').join('')+'</h1><div class="stage" style="margin-top:14px">'+cat('smug',108)+'<div class="say">집사를 구한다냥. 월급은 없고, 재미는 있다냥.</div></div><div class="lineup" role="img" aria-label="고를 수 있는 짝꿍들">'+['dragon','fox','siam','otter','bunny','panda'].map((k,i)=>catHead(['normal','smug','happy'][i%3],54,k)).join('')+'</div><div class="who">'+one('p3','3','happy','#FFF0A3','siam')+one('p5','5','normal','#FFD0DF','dragon')+'</div>'+(/KAKAOTALK/i.test(navigator.userAgent)?'<a class="kko" href="kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)+'">여기는 카톡 속 창이에요. 이 글을 눌러 인터넷 앱으로 열면 기록이 더 안전하게 남아요.</a>':'')+'<p class="sub" style="margin-top:16px">한 기기에서 두 사람이 따로 쓸 수 있어요. 기록은 이 기기 안에만 저장됩니다.</p>'}
+ return '<h1 class="logo">'+'냥이랑 내 방학'.split('').map(ch=>ch===' '?(i===3?'<br>':' '):'<span style="color:'+LC[i%6]+';transform:rotate('+[-6,4,-3,5,-5,4][i++%6]+'deg)">'+ch+'</span>').join('')+'</h1><div class="stage" style="margin-top:14px">'+cat('smug',108)+'<div class="say">집사를 구한다냥. 월급은 없고, 재미는 있다냥.</div></div><div class="lineup" role="img" aria-label="고를 수 있는 짝꿍들">'+['dragon','fox','siam','otter','bunny','panda'].map((k,i)=>catHead(['normal','smug','happy'][i%3],54,k)).join('')+'</div><div class="who">'+one('p3','3','happy','#FFF0A3','siam')+one('p5','5','normal','#FFD0DF','dragon')+'</div>'+(/KAKAOTALK/i.test(navigator.userAgent)?'<a class="kko" href="kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)+'">여기는 카톡 속 창이에요. 이 글을 눌러 인터넷 앱으로 열면 기록이 더 안전하게 남아요.</a>':'')+padCard()+'<p class="sub" style="margin-top:16px">한 기기에서 두 사람이 따로 쓸 수 있어요. 기록은 이 기기 안에만 저장됩니다.</p>'}
 function vSetup(p){const lv=p.level,f=V.f||(V.f={name:'',color:lv==='3'?'하늘':'민트',cat:'샴이',kind:'siam',photo:'',picked:{}});const n=Object.keys(f.picked).length;
  return back('처음으로')+'<h1>집사 지원서</h1><p class="sub">'+(lv==='3'?'세 가지만 적으면 합격이에요.':'면접은 없습니다. 짝꿍이 졸려서요.')+'</p><label class="lb" for="f-name">집사 이름</label><input class="field" id="f-name" maxlength="10" placeholder="이름이나 별명" value="'+esc(f.name)+'"><label class="lb">방학 짝꿍 고르기</label>'+picker(f.kind,f.photo)+'<label class="lb" for="f-cat">짝꿍 이름</label><input class="field" id="f-cat" maxlength="8" value="'+esc(f.cat)+'"><label class="lb">내 색깔</label><div class="colors">'+Object.keys(COLORS).map(k=>'<button data-a="fcolor" data-v="'+k+'" class="'+(f.color===k?'on':'')+'" style="background:'+COLORS[k][0]+'" aria-label="'+k+'"></button>').join('')+'</div><label class="lb">방학 약속 고르기</label><p class="sub">3개부터 '+MAXP[lv]+'개까지. 지금 '+n+'개 골랐어요. 욕심내면 짝꿍처럼 눕게 돼요.</p>'+BLOCKS.map(([k,l])=>'<div class="blk"><h3>'+l+'</h3><div class="chips">'+SUG[lv][k].map(([t],i)=>'<button class="chip '+(f.picked[k+'|'+i]?'on':'')+'" data-a="fpick" data-v="'+k+'|'+i+'">'+esc(t)+'</button>').join('')+'</div></div>').join('')+'<div style="margin-top:26px"><button class="btn" data-a="fdone">발도장 찍고 집사 되기</button></div>'}
 
 function vToday(p){const d=today(),ch=p.checks[d]||{},st=dayStat(p,d),lv=p.level,h=new Date().getHours(),all=st.total>0&&st.done===st.total,mo=p.mood[d];
  const msg=V.say||(all?(lv==='3'?'도장 다 찍었다냥! 오늘은 내가 집사 발을 닦아 주겠다냥. …말만 그렇다냥.':'전부 끝냈냥? 집사, 혹시 천재냥? 오늘은 내 방석을 5분 빌려준다냥.'):st.done?pick(['벌써 '+st.done+'개다냥! '+(st.total-st.done)+'개 남았다냥.','도장 '+st.done+'개! 나는 오늘 0개다냥. 존경한다냥.'],rng(st.done)):HI[lv][h<5||h>=22?'nt':h<12?'am':h<18?'pm':'ev']);
  const left=dleft(p),dt=new Date(),dk=h<6||h>=19,pals=p.habits.filter(x=>x.grad).slice(-3);const BC={morning:'#FFE58A',day:'#B5E6FF',evening:'#DCCBFF'},BI={morning:IC.sun,day:IC.ball,evening:'<path d="M30 5A20 20 0 1 0 43 32A17 17 0 0 1 30 5Z" fill="#FFE14D" '+S+'/>'};
- let o='<div class="scene '+(dk?'dk':'')+'">'+sceneBg(h)+'<div class="top"><div><h1>'+esc(p.name)+' 집사</h1><p class="sub">'+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 '+'일월화수목금토'[dt.getDay()]+'요일, '+(left>0?'개학까지 '+left+'밤':'개학했어요')+'</p></div>'+fishB(p)+'</div><div class="say" id="say">'+esc(V.say?msg:tk(msg))+'</div><div class="cast"><button class="catbtn" data-a="poke" aria-label="짝꿍 쓰다듬기">'+me(all?'happy':mo!=null?MOODS[mo][0]:st.done?'smug':'normal',112)+'</button><div class="pals">'+pals.map(x=>mon(x.k,62,0,true)).join('')+'</div></div></div>'+
- '<div class="sec">지금 내 기분은 어떤 얼굴?</div><div class="mood">'+MOODS.map((m,i)=>'<button data-a="mood" data-v="'+i+'" style="background:'+['#FFE14D','#9BE8A8','#E3DDF0','#A5D8FF','#FFA8A0'][i]+'" class="'+(mo===i?'on':'')+'" aria-pressed="'+(mo===i)+'">'+catHead(m[0],50)+m[1]+'</button>').join('')+'</div><div class="sec">오늘 약속<small>도장 '+st.done+' / '+st.total+'</small></div><div class="prog"><i style="width:'+(st.total?st.done/st.total*100:0)+'%"></i></div>';
+ let o='<div class="two"><div class="tl"><div class="scene '+(dk?'dk':'')+'">'+sceneBg(h)+'<div class="top"><div><h1>'+esc(p.name)+' 집사</h1><p class="sub">'+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 '+'일월화수목금토'[dt.getDay()]+'요일, '+(left>0?'개학까지 '+left+'밤':'개학했어요')+'</p></div>'+fishB(p)+'</div><div class="say" id="say">'+esc(V.say?msg:tk(msg))+'</div><div class="cast"><button class="catbtn" data-a="poke" aria-label="짝꿍 쓰다듬기">'+me(all?'happy':mo!=null?MOODS[mo][0]:st.done?'smug':'normal',112)+'</button><div class="pals">'+pals.map(x=>mon(x.k,62,0,true)).join('')+'</div></div></div>'+
+ '<div class="sec">지금 내 기분은 어떤 얼굴?</div><div class="mood">'+MOODS.map((m,i)=>'<button data-a="mood" data-v="'+i+'" style="background:'+['#FFE14D','#9BE8A8','#E3DDF0','#A5D8FF','#FFA8A0'][i]+'" class="'+(mo===i?'on':'')+'" aria-pressed="'+(mo===i)+'">'+catHead(m[0],50)+m[1]+'</button>').join('')+'</div></div><div class="tr"><div class="sec">오늘 약속<small>도장 '+st.done+' / '+st.total+'</small></div><div class="prog"><i style="width:'+(st.total?st.done/st.total*100:0)+'%"></i></div>';
  BLOCKS.forEach(([k,l])=>{const its=p.plan.filter(i=>i.b===k);if(its.length)o+='<div class="blk"><h3><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">'+BI[k]+'</svg>'+l+'</h3>'+its.map(i=>'<button class="item '+(ch[i.id]?'done':'')+'" data-a="check" data-v="'+i.id+'" aria-pressed="'+!!ch[i.id]+'"><span class="ic" style="background:'+BC[k]+'">'+ico(i.t)+'</span><span class="t">'+esc(i.t)+(i.time?'<span class="tm">'+esc(i.time)+'</span>':'')+'</span><span class="ck">'+PAW(28,ch[i.id]?'var(--c)':'#C9C4D8')+'</span></button>').join('')+'</div>'});
  const hs=active(p).filter(x=>x.onToday);
  if(hs.length)o+='<div class="sec">오늘 달래 줄 깨비</div>'+hs.map(x=>'<button class="duel" style="background:'+(MC[x.k]||'#fff')+'" data-a="tab" data-v="me"><span class="wob">'+mon(x.k,70,wins(x))+'</span><span class="g"><b>'+esc(x.nick)+'</b><span class="sub">'+(x.wins&&x.wins[d]?'오늘은 잘 달랬어요!':'작전: '+esc(x.swap))+'</span></span></button>').join('');
- o+='<div class="row"><button class="btn w" data-a="go" data-v="plan">약속 고치기</button><button class="btn" data-a="go" data-v="review">오늘 신문 쓰기</button></div>';return o}
+ o+='<div class="row"><button class="btn w" data-a="go" data-v="plan">약속 고치기</button><button class="btn" data-a="go" data-v="review">오늘 신문 쓰기</button></div></div></div>';return o}
 function vPlan(p){const lv=p.level,have=new Set(p.plan.map(i=>i.t));
  return back('오늘')+'<h1>약속은 내가 정해요</h1><p class="sub">지금 '+p.plan.length+'개, 많아도 '+MAXP[lv]+'개까지만. 안 지켜지는 약속은 나쁜 내가 아니라 안 맞는 약속일 수 있어요. 바꿔도 돼요.</p>'+BLOCKS.map(([k,l])=>{const its=p.plan.filter(i=>i.b===k);return '<div class="blk"><h3>'+l+'</h3>'+its.map(i=>'<div class="pit"><span class="t">'+esc(i.t)+(i.time?' <span class="sub">'+esc(i.time)+'</span>':'')+'</span><button class="x" data-a="pdel" data-v="'+i.id+'" aria-label="'+esc(i.t)+' 빼기">×</button></div>').join('')+'<div class="chips" style="margin-top:8px">'+SUG[lv][k].map(([t],i)=>have.has(t)?'':'<button class="chip" data-a="padd" data-v="'+k+'|'+i+'">+ '+esc(t)+'</button>').join('')+'</div></div>'}).join('')+
  '<label class="lb" for="np-t">내가 만든 약속</label><input class="field" id="np-t" maxlength="24" placeholder="예: 피아노 연습 20분" value="'+esc(V.npT||'')+'"><input class="field" id="np-time" maxlength="10" placeholder="몇 시에? 안 적어도 돼요" style="margin-top:8px" value="'+esc(V.npTime||'')+'"><div class="chips" style="margin-top:10px">'+BLOCKS.map(([k,l])=>'<button class="chip '+((V.npb||'day')===k?'on':'')+'" data-a="npb" data-v="'+k+'">'+l+'</button>').join('')+'</div><button class="btn" style="margin-top:12px" data-a="pnew">약속 더하기</button>'}
@@ -909,13 +970,23 @@ function vQuote(p){const i=qi(p),q=QUOTES[i];return back('놀이터')+'<div clas
 function vVideos(p){const L=VIDS[p.level];const un=L.filter(v=>!p.vids[v[0]]||p.vids[v[0]].d===today());const id=V.vid||(L.find(v=>p.vids[v[0]]&&p.vids[v[0]].d===today())||pick(un.length?un:L,rng(hash(today()+'v'+DB.current))))[0];const v=L.find(x=>x[0]===id),s=p.vids[id]||{},dr=V.vd||{};
  return back('놀이터')+'<h1>과학 극장</h1><p class="sub" style="margin-bottom:12px">한 번에 한 편. 팝콘은 어른께 여쭤보세요.</p><div class="scr"><img src="https://i.ytimg.com/vi/'+id+'/mqdefault.jpg" alt=""><div><b>'+esc(v[1])+'</b><br><small>'+esc(v[2])+', 약 '+v[3]+'분</small></div></div><label class="lb" for="v-g">보기 전에 찍어 보기: '+esc(HOOK[id]||'무슨 이야기일까?')+'</label><input class="field" id="v-g" maxlength="60" placeholder="틀려도 돼요. 틀릴수록 반전이 재미있어요" value="'+esc(dr.g!=null?dr.g:s.g||'')+'"><a class="btn" style="margin-top:10px" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener" data-a="vopen">영상 보러 가기</a><label class="lb" for="v-n">보고 나서: 진짜 답은?</label><input class="field" id="v-n" maxlength="80" placeholder="새로 알게 된 것 한 줄" value="'+esc(dr.n!=null?dr.n:s.n||'')+'"><button class="btn w" style="margin-top:10px" data-a="vsave" data-v="'+id+'">관람 도장 받기</button><div class="sec">다른 상영작</div>'+L.filter(x=>x[0]!==id).map(x=>'<button class="vrow" data-a="vpick" data-v="'+x[0]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+x[0]+'/mqdefault.jpg" alt=""><span><b>'+esc(HOOK[x[0]]||x[1])+'</b><br><span class="sub">약 '+x[3]+'분'+(p.vids[x[0]]?', 봤어요':'')+'</span></span></button>').join('')}
 
-function vShop(p){const r=rank(p);return back()+'<div class="top" style="padding-top:0"><h1>짝꿍 방</h1><span class="fish">'+FISH(30)+fishN(p)+'</span></div><div style="display:grid;place-items:center;margin:14px 0">'+me('smug',158)+'</div><p style="text-align:center;font-weight:800">'+esc(p.name)+' '+r.n+'</p><p class="sub" style="text-align:center">'+(r.next?'생선 '+(r.next[0]-r.t)+'마리를 더 모으면 '+r.next[1]:'더 오를 곳이 없어요')+(grow(p)<2?'<br>'+(grow(p)?'300마리를 모으면 무지개가 떠요':'80마리를 모으면 날개가 돋아요'):'')+'</p><div class="sec">짝꿍 바꾸기<small>언제든 바꿔도 돼요</small></div>'+picker(kd(p),p.photo)+'<div class="sec">옷 입히기</div><div class="dex" style="grid-template-columns:1fr 1fr">'+SHOP.map(s=>{const own=p.own[s[0]],on=p.wear[s[1]]===s[0];return '<button class="'+(on?'on':'')+'" data-a="wear" data-v="'+s[0]+'">'+me('normal',78,{[s[1]]:s[0]})+'<b>'+s[3]+'</b><span class="sub">'+s[4]+'</span><b>'+(on?'입는 중':own?'입히기':'생선 '+s[2]+'마리')+'</b></button>'}).join('')+'</div><p class="sub" style="margin-top:14px">생선은 약속 도장, 깨비 달래기, 놀이터, 신문 쓰기로 모아요. 옷을 사도 집사 등급은 내려가지 않아요.</p>'}
+function vShop(p){const r=rank(p);return back()+'<div class="top" style="padding-top:0"><h1>짝꿍 방</h1><span class="fish">'+FISH(30)+fishN(p)+'</span></div><div style="display:grid;place-items:center;margin:14px 0">'+me('smug',158)+'</div><p style="text-align:center;font-weight:800">'+esc(p.name)+' '+r.n+'</p><p class="sub" style="text-align:center">'+(r.next?'생선 '+(r.next[0]-r.t)+'마리를 더 모으면 '+r.next[1]:'더 오를 곳이 없어요')+(grow(p)<2?'<br>'+(grow(p)?'300마리를 모으면 무지개가 떠요':'80마리를 모으면 날개가 돋아요'):'')+'</p><div class="sec">짝꿍 바꾸기<small>언제든 바꿔도 돼요</small></div>'+picker(kd(p),p.photo)+'<div class="sec">옷 입히기</div><div class="dex" style="grid-template-columns:1fr 1fr" id="closet">'+SHOP.map(s=>{const own=p.own[s[0]],on=p.wear[s[1]]===s[0];return '<button class="'+(on?'on':'')+'" data-a="wear" data-v="'+s[0]+'">'+me('normal',78,{[s[1]]:s[0]})+'<b>'+s[3]+'</b><span class="sub">'+s[4]+'</span><b>'+(on?'입는 중':own?'입히기':'생선 '+s[2]+'마리')+'</b></button>'}).join('')+'</div><p class="sub" style="margin-top:14px">생선은 약속 도장, 깨비 달래기, 놀이터, 신문 쓰기로 모아요. 옷을 사도 집사 등급은 내려가지 않아요.</p>'}
 
 function vLog(p){const now=new Date(),mon0=new Date(now);mon0.setDate(now.getDate()-(now.getDay()+6)%7);let wk='';for(let i=0;i<7;i++){const d=new Date(mon0);d.setDate(mon0.getDate()+i);const k=dstr(d),x=p.sum[k],n=x?x.done:0;wk+='<div class="'+(k===today()?'td':'')+'">'+'월화수목금토일'[i]+PAW(36,n?['#FF6B81','#FF9D42','#E5B200','#3CCB7F','#3DB8FF','#6A7BF0','#A46BF0'][i]:'#DEDAE8')+(n||'&nbsp;')+'</div>'}
  const R=Object.entries(p.review).sort((a,b)=>b[0]<a[0]?-1:1),Q=Object.entries(p.myQuote).sort((a,b)=>b[0]<a[0]?-1:1).slice(0,3),VV=Object.entries(p.vids).filter(x=>x[1].n).sort((a,b)=>b[1].d<a[1].d?-1:1).slice(0,3),st=streak(p);
  return '<div class="top"><h1>내 신문</h1><button class="btn w s" data-a="go" data-v="settings">설정</button></div><div class="sec">이번 주 발자국<small>'+(st>1?st+'일째 이어지는 중':'')+'</small></div><div class="week">'+wk+'</div><div class="paper" style="margin-top:20px"><div class="mast">'+esc(p.name)+' 일보<small>'+(R.length?'지금까지 '+R.length+'호 발행':'창간을 기다리는 중')+'</small></div>'+(R.length?R.slice(0,V.more?99:4).map(([k,r])=>'<div class="art1"><span class="sub">'+(+k.slice(5,7))+'월 '+(+k.slice(8))+'일</span>'+(r.good?'<b>[특종] '+esc(r.good)+'</b>':'')+(r.bad?'<p>[사고] '+esc(r.bad)+'</p>':'')+(r.tmr?'<p>[예고] '+esc(r.tmr)+'</p>':'')+(r.star?'<span style="display:flex;gap:3px;margin-top:4px" role="img" aria-label="생선 '+r.star+'마리">'+FISH(22).repeat(r.star)+'</span>':'')+'</div>').join('')+(R.length>4&&!V.more?'<button class="back" data-a="more">지난 신문 더 보기</button>':''):'<p>아직 기사가 없어요. 오늘 있었던 일 한 줄이면 창간호가 나옵니다.</p>')+Q.map(([k,v])=>'<div class="art1"><span class="sub">오늘의 명언, '+esc(p.name)+' 씀</span><b>'+esc(v)+'</b></div>').join('')+VV.map(([k,v])=>'<div class="art1"><span class="sub">과학 소식</span>'+(v.g?'<p>예상: '+esc(v.g)+'</p>':'')+'<b>알고 보니: '+esc(v.n)+'</b></div>').join('')+'</div><div style="margin-top:14px"><button class="btn" data-a="go" data-v="review">오늘 신문 쓰기</button></div>'}
 
-function vSettings(p){return back('내 신문')+'<h1>설정</h1><label class="lb" for="s-name">집사 이름</label><input class="field" id="s-name" maxlength="10" value="'+esc(p.name)+'"><label class="lb" for="s-cat">짝꿍 이름</label><input class="field" id="s-cat" maxlength="8" value="'+esc(p.cat)+'"><label class="lb">내 색깔</label><div class="colors">'+Object.keys(COLORS).map(k=>'<button data-a="scolor" data-v="'+k+'" class="'+(p.color===k?'on':'')+'" style="background:'+COLORS[k][0]+'" aria-label="'+k+'"></button>').join('')+'</div><label class="lb" for="s-end">개학 날짜</label><input class="field" id="s-end" type="date" value="'+esc(p.vEnd||'2027-03-02')+'"><label class="lb">수준</label><div class="chips">'+['3','5'].map(l=>'<button class="chip '+(p.level===l?'on':'')+'" data-a="slevel" data-v="'+l+'">예비 초'+l+'</button>').join('')+'</div><label class="lb">소리</label><div class="chips"><button class="chip '+(p.mute?'':'on')+'" data-a="snd" data-v="1">켜기</button><button class="chip '+(p.mute?'on':'')+'" data-a="snd" data-v="0">끄기</button></div><div style="margin-top:24px"><button class="btn" data-a="ssave">저장하기</button></div><div class="row"><button class="btn w" data-a="switch">다른 집사로 바꾸기</button></div><button class="back" data-a="sreset" style="margin-top:20px;color:#A83255">내 기록 모두 지우기</button>'}
+function vSettings(p){return back('내 신문')+'<h1>설정</h1><label class="lb" for="s-name">집사 이름</label><input class="field" id="s-name" maxlength="10" value="'+esc(p.name)+'"><label class="lb" for="s-cat">짝꿍 이름</label><input class="field" id="s-cat" maxlength="8" value="'+esc(p.cat)+'"><label class="lb">내 색깔</label><div class="colors">'+Object.keys(COLORS).map(k=>'<button data-a="scolor" data-v="'+k+'" class="'+(p.color===k?'on':'')+'" style="background:'+COLORS[k][0]+'" aria-label="'+k+'"></button>').join('')+'</div><label class="lb" for="s-end">개학 날짜</label><input class="field" id="s-end" type="date" value="'+esc(p.vEnd||'2027-03-02')+'"><label class="lb">수준</label><div class="chips">'+['3','5'].map(l=>'<button class="chip '+(p.level===l?'on':'')+'" data-a="slevel" data-v="'+l+'">예비 초'+l+'</button>').join('')+'</div><label class="lb">소리</label><div class="chips"><button class="chip '+(p.mute?'':'on')+'" data-a="snd" data-v="1">켜기</button><button class="chip '+(p.mute?'on':'')+'" data-a="snd" data-v="0">끄기</button></div>'+padCard()+'<div style="margin-top:24px"><button class="btn" data-a="ssave">저장하기</button></div><div class="row"><button class="btn w" data-a="switch">다른 집사로 바꾸기</button></div><button class="back" data-a="sreset" style="margin-top:20px;color:#A83255">내 기록 모두 지우기</button>'}
+/* 바탕화면에 아이콘 만들기 */
+let IP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;if(!DB.current)render()});
+window.addEventListener('appinstalled',()=>{IP=null;toast('바탕화면에 아이콘이 생겼어요!')});
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function padCard(){if(isApp()||/KAKAOTALK/i.test(navigator.userAgent))return '';const open=V.inst==null?location.hash==='#pad':V.inst;
+ const ol=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>',SH='<svg viewBox="0 0 24 28" width="19" height="22" style="display:inline-block;vertical-align:-4px" aria-hidden="true"><path d="M12 17V3M7 7.500L12 2.500L17 7.500M7 11H3.500V25.500H20.500V11H17" fill="none" stroke="#1580DB" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const ios=ol(['<b>사파리</b>로 이 화면을 열어요. 메일 앱 속 작은 창이라면 나침반 모양을 눌러 사파리로 옮겨요.','공유 단추 '+SH+' 를 눌러요. 안 보이면 점 세 개 단추 안에 있어요.','목록을 내려 <b>홈 화면에 추가</b>를 누르고, <b>추가</b>를 누르면 끝!']),
+ and=IP?'<button class="btn" data-a="inst" style="margin-top:12px">바탕화면에 바로 추가하기</button>':ol(['<b>크롬</b>이나 <b>삼성 인터넷</b>으로 이 화면을 열어요.','크롬은 오른쪽 위 점 세 개, 삼성 인터넷은 줄 세 개 메뉴를 눌러요.','<b>홈 화면에 추가</b>를 눌러요. 삼성 인터넷은 <b>현재 페이지 추가</b> 다음에 <b>홈 화면</b>이에요.']);
+ return '<div class="padc"><button class="padh" data-a="padt" aria-expanded="'+!!open+'"><img src="nyang-bangak-icon-192.png" width="52" height="52" alt=""><span><b>바탕화면에 아이콘 만들기</b><span class="sub">한 번만 해 두면 앱처럼 열려요</span></span><i>'+(open?'접기':'방법 보기')+'</i></button>'+(open?'<div class="padb">'+(isIOS()?ios:/Android/i.test(navigator.userAgent)?and:'<b>아이패드</b>'+ios+'<b>갤럭시 탭</b>'+and)+'<p class="padn">아이콘을 먼저 만들고, 앞으로는 꼭 아이콘으로 열어 주세요. 인터넷 창에서 쓴 기록은 아이콘 앱에 안 보일 수 있어요.</p></div>':'')+'</div>'}
 /* 짝꿍 고르기 */
 function picker(cur,ph){return '<div class="pick">'+Object.keys(KINDS).map(k=>'<button data-a="kind" data-v="'+k+'" class="'+(cur===k?'on':'')+'" aria-pressed="'+(cur===k)+'">'+(k==='mine'&&!ph?'<svg viewBox="0 0 100 92" width="68" height="62" aria-hidden="true"><circle cx="50" cy="48" r="38" fill="#fff" stroke="#9A93AE" stroke-width="3.500" stroke-dasharray="8 7"/><path d="M50 32V64M34 48H66" stroke="#6B6488" stroke-width="7" stroke-linecap="round"/></svg>':catHead(cur===k?'happy':'normal',68,k,k==='mine'?ph:null))+'<b>'+KINDS[k].n+'</b></button>').join('')+'</div><input type="file" id="ph" accept="image/*" hidden>'+(cur==='mine'?'<button class="back" data-a="rephoto">그림 바꾸기</button>':'')+'<p class="sub">종이에 그린 그림을 찍으면 나만의 짝꿍이 돼요. 사진은 이 기기 안에만 있어요.</p>'}
 function setKind(p,v,old){if(!p.cat||p.cat===old)p.cat=KINDS[v].nm;p.kind=v}
@@ -975,11 +1046,15 @@ const A={
  lab:v=>{const p=P();if(v==='wrong'&&!Object.keys(p.lab.w).length)return;startLab(p,v);return 'top'},lablv:v=>{V.lv=v},
  kind:v=>{const f=V.f&&!P().setup?V.f:null,p=f||P(),old=KINDS[kd(p)].nm;if(v==='mine'&&!p.photo){document.getElementById('ph').click();return 'stay'}setKind(p,v,old);if(!f)save();snd('meow')},
  rephoto:()=>{document.getElementById('ph').click();return 'stay'},
+ padt:()=>{V.inst=!(V.inst==null?location.hash==='#pad':V.inst)},
+ inst:()=>{if(IP){IP.prompt();IP.userChoice.then(()=>{IP=null;render()})}return 'stay'},
  more:()=>{V.more=1},scolor:v=>{P().color=v;save()},slevel:v=>{P().level=v;save()},snd:v=>{P().mute=v==='0';save()},
  ssave:()=>{save();V={tab:'log',sub:null};toast('저장했어요');return 'top'},
  sreset:()=>{if(!confirm('정말 지울까요? 약속, 도장, 깨비, 신문이 모두 지워져요.'))return;DB.profiles[DB.current]={level:P().level,setup:false};V={tab:'today',sub:null};save();return 'top'}};
+let RW=innerWidth;window.addEventListener('resize',()=>{if(Math.abs(innerWidth-RW)<60)return;RW=innerWidth;const w=document.body.dataset.w;if(w)document.getElementById('deco').innerHTML=deco(w)});
 document.addEventListener('change',e=>{if(e.target.id==='ph'&&e.target.files[0])takePhoto(e.target.files[0])});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=A[el.dataset.a];if(!f)return;grab();const r=f(el.dataset.v);if(r==='stay')return;const y=window.scrollY;render();window.scrollTo(0,r==='top'?0:y)});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 render();
 </script>
 </body>
