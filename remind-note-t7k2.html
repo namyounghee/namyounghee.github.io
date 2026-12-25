@@ -708,13 +708,13 @@ function tone(kind){
   try{
     if(!actx)return;
     var now=actx.currentTime+0.03;
-    var list=kind==='in'?[[420,0]]:kind==='out'?[[280,0]]:[[280,0],[210,1.5]];
+    var list=kind==='in'?[[420,0]]:kind==='out'?[[280,0]]:[[280,0],[210,1.8]];
     list.forEach(function(x){
       var t0=now+x[1];var master=actx.createGain();master.gain.value=0.16;master.connect(actx.destination);
-      [[1,1,5.5],[2.76,0.45,3.2],[5.4,0.18,1.6]].forEach(function(p){
+      [[1,1,1.7],[2.76,0.45,0.8],[5.4,0.18,0.35]].forEach(function(p){
         var g=actx.createGain();g.connect(master);
-        g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(p[1],t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+p[2]);
-        [-0.7,0.7].forEach(function(d){var o=actx.createOscillator();o.type='sine';o.frequency.value=x[0]*p[0]+d*(p[0]>1?1.6:1);var og=actx.createGain();og.gain.value=0.5;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+p[2]+0.1);});
+        g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(p[1],t0+0.02);g.gain.setTargetAtTime(0,t0+0.03,p[2]);
+        [[0,0.78],[p[0]>1?1.9:1.1,0.22]].forEach(function(d){var o=actx.createOscillator();o.type='sine';o.frequency.value=x[0]*p[0]+d[0];var og=actx.createGain();og.gain.value=d[1];o.connect(og);og.connect(g);o.start(t0);o.stop(t0+p[2]*5+0.2);});
       });
     });
   }catch(er){}
