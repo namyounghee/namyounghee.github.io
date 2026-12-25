@@ -15,6 +15,7 @@
 *{box-sizing:border-box}
 html{font-size:17px;-webkit-text-size-adjust:100%}
 html.big{font-size:20px}
+html.big2{font-size:23px}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;font-size:1rem;word-break:keep-all;overflow-wrap:break-word}
 #wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);overflow-x:hidden;overflow-x:clip}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:84px 1fr 84px;align-items:center;padding:0 12px;border-bottom:1px solid var(--ln);min-height:52px}
@@ -163,7 +164,7 @@ var STEP_GROUP={
 };
 var PLACE_WORDS='아이,딸,아들,남편,아내,엄마,아빠,부모님,시어머니,시댁,친정,친구,동료,상사,팀장,회사,직장,집,학교,회의,퇴근,출근,아침,저녁,밤,새벽,주말,카톡,전화,돈,숙제,밥'.split(',');
 var VALUE_MAP={'안정':['안정'],'자유':['자유'],'인정':['인정'],'연결':['연결','함께','같이'],'성장':['성장'],'쉼':['쉼','쉬고','쉬는'],'정직':['정직','솔직'],'기여':['기여','도움'],'즐거움':['즐거움','즐겁','즐거'],'존중':['존중'],'배움':['배움','배우'],'균형':['균형']};
-var CRISIS=['죽고 싶','죽고싶','사라지고 싶','사라지고싶','살기 싫','살기싫','자해','끝내고 싶'];
+var CRISIS=['죽고 싶','사라지고 싶','살기 싫','자해','끝내고 싶','죽어버리','죽어 버리','죽었으면','자살','극단적 선택','없어지고 싶','없어져 버리고','살고 싶지 않','삶을 끝','그만 살고'];
 /* ===== 저장: 이 휴대폰 브라우저(localStorage)에만. 서버로 보내는 것 없음 ===== */
 var KEY='remind-note-v1';
 var mem=null;
@@ -342,7 +343,7 @@ function vAfter(m,e){
   if(isCrisis(e)){
     m.appendChild(h('h1',{class:'say'},CRISIS_SAY));
     m.appendChild(crisisBox());
-    m.appendChild(h('div',{class:'row'},h('a',{class:'btn two',href:'tel:109'},h('span',{},'109'),h('small',{},'자살예방상담 전화하기')),h('a',{class:'btn ghost two',href:'tel:15770199'},h('span',{},'1577-0199'),h('small',{},'정신건강위기상담 전화하기'))));
+    m.appendChild(callRow());
     tail();return;
   }
   var gs=groupsOf(e),g=gs[0]||'그 밖';
@@ -492,13 +493,14 @@ function chrome(path){
   var top=document.getElementById('top');top.textContent='';
   var home=(path==='');
   top.appendChild(home?h('span',{style:'min-width:64px'}):h('button',{class:'lnk',type:'button',onclick:function(){if(history.length>1)history.back();else go('');}},'‹ 뒤로'));
-  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기'};
+  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳'};
+  document.title=(TT[path.split('/')[0]]?TT[path.split('/')[0]]+' - ':'')+'리마인드 노트';
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'RE:mind'));
   var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
   top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath']],['기록 모음','records',['records','record','after']],['설정','settings',['settings']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help']],['기록 모음','records',['records','record','after']],['설정','settings',['settings']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
@@ -508,6 +510,34 @@ var WORDS=['맞춤법도, 예쁜 문장도 필요 없어요. 단어 몇 개면 �
 /* 인사말: 로드 초안 (코치님 확인 전) */
 function hello(){var hr=new Date().getHours();return hr<5?'밤이 깊었네요.':hr<11?'좋은 아침이에요.':hr<17?'오늘 하루, 어떻게 지나고 있나요?':hr<22?'오늘 하루도 애쓰셨어요.':'밤이 깊었네요.';}
 function todayWord(){var d=new Date();var n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000);return WORDS[n%WORDS.length];}
+/* ===== 기록 지키기, 카톡 속 창, 도움 받을 곳 ===== */
+function entryCount(){return db.entries.filter(function(e){return !e.draft;}).length;}
+function isKakao(){return /KAKAOTALK/i.test(navigator.userAgent||'');}
+function exportAll(){
+  if(isKakao()){toast('카톡 속 창에서는 파일을 내보낼 수 없어요. 다른 브라우저로 열어 주세요');return false;}
+  var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});var a=h('a',{href:URL.createObjectURL(blob),download:'리마인드노트_'+today()+'.json'});document.body.appendChild(a);a.click();a.remove();
+  db.set.lastExport=today();db.set.nudgeN=entryCount()+7;save();toast('파일로 내보냈어요');return true;
+}
+function homeBackup(m){
+  var n=entryCount();if(n<(db.set.nudgeN||7))return;
+  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'기록이 '+n+'편 모였어요'),h('p',{},'파일로 내보내 두면 휴대폰을 바꾸거나 인터넷 기록을 지워도 남아요.'),
+    h('div',{class:'row'},btn('다음에 할게요',function(){db.set.nudgeN=n+3;save();route();},'ghost'),btn('파일로 내보내기',function(){exportAll();route();}))));
+}
+function homeKakao(m){
+  if(!isKakao()||db.set.kakaoOk)return;
+  var url=location.href.split('#')[0];
+  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'지금 카톡 속 창에서 열려 있어요'),h('p',{},'여기에 쓴 기록은 사파리나 크롬에서는 보이지 않을 수 있어요. 오래 쓰실 거라면 다른 브라우저로 열어 주세요.'),
+    h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:'kakaotalk://web/openExternal?url='+encodeURIComponent(url)},'다른 브라우저로 열기')),
+    h('p',{class:'hint'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
+}
+function callRow(){return h('div',{class:'row'},h('a',{class:'btn two',href:'tel:109'},h('span',{},'109'),h('small',{},'자살예방상담 전화하기')),h('a',{class:'btn ghost two',href:'tel:15770199'},h('span',{},'1577-0199'),h('small',{},'정신건강위기상담 전화하기')));}
+function vHelp(m){
+  m.appendChild(h('h1',{},'지금 많이 힘들다면'));
+  m.appendChild(crisisBox());
+  m.appendChild(callRow());
+  m.appendChild(h('div',{class:'sep'}));
+  m.appendChild(h('a',{class:'btn ghost',href:'#/'},'첫 화면으로'));
+}
 /* ===== 숨 고르기 ===== */
 var breathT=null;
 function vBreath(m){
@@ -536,6 +566,7 @@ function vBreath(m){
 function vHome(m){
   m.appendChild(h('p',{class:'date'},fmt(today(),true)));
   m.appendChild(h('h1',{class:'hello'},hello()));
+  homeKakao(m);
   if(!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
   homeStep(m);
   m.appendChild(h('div',{class:'duo'},
@@ -545,6 +576,7 @@ function vHome(m){
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'1분 남짓'))));
   m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
+  homeBackup(m);
   var cs=sorted().filter(function(e){return e.type==='coach'&&!e.draft;});
   var due=cs.filter(function(e){var r=e.review||{};return !(r.r0||r.r1||r.r2)&&diffDays(e.date,today())>=7;})[0];
   if(due)m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'돌아볼 때가 됐어요'),h('p',{},'일주일 뒤, 나에게 다시 물어보세요'),h('a',{class:'btn small',href:'#/review/'+due.id},'돌아보기 쓰기')));
@@ -561,6 +593,7 @@ function vHome(m){
   if(!rec.length)m.appendChild(h('p',{class:'hint'},'아직 기록이 없어요. 한 줄이면 충분해요.'));
   rec.forEach(function(e){m.appendChild(recItem(e));});
   if(rec.length)m.appendChild(h('a',{class:'btn ghost',href:'#/records'},'기록 모음 보기'));
+  m.appendChild(h('div',{class:'links',style:'margin-top:22px'},h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면')));
 }
 
 /* ===== 셀프 코칭 ===== */
@@ -752,6 +785,7 @@ function saveForm(w,hasAny){
   delete w._base;
   w.updated=Date.now();var ex=getE(w.id);if(ex){if(ex.step!==undefined)w.step=ex.step;db.entries[db.entries.indexOf(ex)]=w;}else db.entries.push(w);
   if(db.tmp&&db.tmp.id===w.id)db.tmp=null;editTmp=null;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}catch(er){}
   if(save()){if(!ex&&(w.type==='diary'||w.type==='line'))location.replace('#/after/'+w.id);else{toast('저장했어요');go('record/'+w.id);}}
 }
 function vLineForm(m,w){
@@ -872,12 +906,12 @@ function vRecord(m,e){
 /* ===== 설정 ===== */
 function vSettings(m){
   m.appendChild(h('h1',{},'설정'));
-  var bg=h('button',{class:'btn ghost',type:'button','aria-pressed':db.set.big?'true':'false'},'글자 크게 '+(db.set.big?'끄기':'켜기'));
-  bg.addEventListener('click',function(){db.set.big=!db.set.big;save();applyBig();route();});m.appendChild(bg);
+  m.appendChild(h('h2',{style:'margin-top:8px'},'글자 크기'));
+  var sz=h('div',{class:'row',role:'group','aria-label':'글자 크기'});['보통','크게','아주 크게'].forEach(function(t,i){var b=h('button',{class:'btn '+(sizeOf()===i?'soft':'ghost'),type:'button','aria-pressed':sizeOf()===i?'true':'false',style:'padding:8px 6px'},t);b.addEventListener('click',function(){db.set.size=i;db.set.big=i>0;save();applyBig();route();});sz.appendChild(b);});m.appendChild(sz);
   m.appendChild(h('h2',{},'기록 지키기'));
   m.appendChild(h('p',{class:'hint'},'기록은 이 휴대폰 브라우저에만 저장돼요. 브라우저 데이터를 지우면 기록도 함께 지워지니, 가끔 파일로 내보내 두세요.'));
-  m.appendChild(btn('전체 기록 파일로 내보내기',function(){
-    var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});var a=h('a',{href:URL.createObjectURL(blob),download:'리마인드노트_'+today()+'.json'});document.body.appendChild(a);a.click();a.remove();toast('파일로 내보냈어요');},'ghost'));
+  m.appendChild(h('p',{class:'hint'},db.set.lastExport?'마지막으로 내보낸 날: '+fmt(db.set.lastExport,true):'아직 내보낸 적이 없어요.'));
+  m.appendChild(btn('전체 기록 파일로 내보내기',function(){if(exportAll())route();},'ghost'));
   m.appendChild(h('div',{style:'height:10px'}));
   var fi=h('input',{type:'file',accept:'.json,application/json',style:'display:none',id:'imp'});
   fi.addEventListener('change',function(){var f=fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(){
@@ -890,6 +924,7 @@ function vSettings(m){
   m.appendChild(fi);m.appendChild(btn('파일에서 가져오기',function(){fi.click();},'ghost'));
   m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(btn('전체 기록 지우기',function(){ask('모든 기록을 지울까요?','계속','그만둘래요').then(function(y){if(!y)return;ask('정말 모두 지울까요? 지우면 되돌릴 수 없어요.','모두 지우기','그만둘래요').then(function(y2){if(!y2)return;db.entries=[];db.set.seen=false;save();toast('모두 지웠어요');route();});});},'ghost'));
+  m.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면')));
   m.appendChild(h('h2',{},'홈 화면에 추가하는 법'));
   var ip=h('details',{},h('summary',{},'아이폰 사파리'));['사파리로 이 페이지를 열어요.','아래쪽 공유 단추를 눌러요.','‘홈 화면에 추가’를 눌러요.','오른쪽 위 ‘추가’를 눌러요.'].forEach(function(s,i){ip.appendChild(h('p',{},(i+1)+'. '+s));});
   var an=h('details',{},h('summary',{},'안드로이드 크롬'));['크롬으로 이 페이지를 열어요.','오른쪽 위 점 세 개 메뉴를 눌러요.','‘홈 화면에 추가’를 눌러요.','‘추가’를 눌러요.'].forEach(function(s,i){an.appendChild(h('p',{},(i+1)+'. '+s));});
@@ -919,7 +954,8 @@ function vSettings(m){
 }
 
 /* ===== 길 찾기 ===== */
-function applyBig(){document.documentElement.classList.toggle('big',!!db.set.big);}
+function sizeOf(){return db.set.size!=null?db.set.size:(db.set.big?1:0);}
+function applyBig(){var s=sizeOf();document.documentElement.classList.toggle('big',s===1);document.documentElement.classList.toggle('big2',s===2);}
 function route(){
   var raw=location.hash.replace(/^#\/?/,'');var p=raw.split('/').map(function(x){try{return decodeURIComponent(x);}catch(e){return x;}});
   var path=raw;var m=document.getElementById('app');m.textContent='';uid=0;
@@ -953,6 +989,7 @@ function route(){
   else if(a==='after'&&(e=getE(b))&&(e.type==='diary'||e.type==='line'))vAfter(m,e);
   else if(a==='path')vPath(m);
   else if(a==='breath')vBreath(m);
+  else if(a==='help')vHelp(m);
   else if(a==='records')vRecords(m);
   else if(a==='record'&&(e=getE(b)))vRecord(m,e);
   else if(a==='settings')vSettings(m);
@@ -963,6 +1000,10 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 applyBig();route();
+/* 인터넷이 끊겨도 열리게: 이 쪽만 맡는 도우미 파일을 등록해요. 기록은 여전히 어디로도 보내지 않아요. */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/\.html$/.test(location.pathname)){
+  window.addEventListener('load',function(){try{navigator.serviceWorker.register(location.pathname.replace(/\.html$/,'-sw.js'),{scope:location.pathname}).catch(function(){});}catch(er){}});
+}
 </script>
 </body>
 </html>
