@@ -5,6 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4F7F3">
+<link rel="apple-touch-icon" href="https://namyounghee.github.io/assets/apple-touch-icon.png">
+<link rel="icon" href="https://namyounghee.github.io/assets/favicon.png">
 <title>리마인드 노트</title>
 <!-- 바깥 요청은 글꼴 하나뿐. 안 불러와져도 시스템 글꼴로 동작해요. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -14,20 +16,20 @@
 html{font-size:17px;-webkit-text-size-adjust:100%}
 html.big{font-size:20px}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;font-size:1rem;word-break:keep-all;overflow-wrap:break-word}
-#wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);overflow-x:hidden}
+#wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);overflow-x:hidden;overflow-x:clip}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:84px 1fr 84px;align-items:center;padding:0 12px;border-bottom:1px solid var(--ln);min-height:52px}
 header.top .brand{font-weight:700;color:var(--dk);text-align:center;font-size:1.05rem}
 header.top .lnk{justify-self:start;padding:8px 4px}
 main{flex:1;padding:20px 20px 28px;outline:none}
-h1{font-size:1.5rem;line-height:1.4;margin:4px 0 12px;color:var(--dk);white-space:pre-line;font-weight:700}
+h1{font-size:1.5rem;line-height:1.4;margin:4px 0 12px;color:var(--dk);white-space:pre-line;font-weight:650}
 h2{font-size:1.15rem;margin:26px 0 8px;color:var(--dk);white-space:pre-line}
 h3{font-size:1rem;margin:14px 0 4px;color:var(--dk)}
 p{margin:8px 0;white-space:pre-line}
 .lab{font-size:1rem;color:var(--mu);font-weight:600;margin:0}
 .hint{color:var(--mu);font-size:1rem;margin:2px 0 8px}
 .card{border-top:1px solid var(--ln);padding:14px 0;margin:0}
-.card.hl{background:var(--soft);border:0;border-radius:16px;padding:16px;margin:14px 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--dk);background:var(--dk);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;width:100%}
+.card.hl{background:var(--soft);border:0;border-radius:22px;padding:16px;margin:14px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 18px;border-radius:26px;border:1.5px solid var(--dk);background:var(--dk);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;width:100%}
 .btn.ghost{background:transparent;color:var(--dk)}
 .btn.soft{background:var(--soft);border-color:var(--soft);color:var(--dk)}
 .btn.small{width:auto;min-height:44px;padding:8px 16px}
@@ -38,7 +40,7 @@ p{margin:8px 0;white-space:pre-line}
 .row{display:flex;gap:10px;margin:12px 0}
 .row>*{flex:1;min-width:0}
 label{display:block;font-weight:600;margin:16px 0 6px;color:var(--tx);font-size:1.05rem}
-textarea,input[type=text],input[type=date]{width:100%;font:inherit;font-size:1.05rem;padding:14px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--tx);min-height:48px}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;font-size:1.05rem;padding:14px;border:1.5px solid var(--bd);border-radius:16px;background:#fff;color:var(--tx);min-height:48px}
 textarea{resize:vertical;line-height:1.7}
 :focus-visible{outline:3px solid var(--dk);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
@@ -65,7 +67,7 @@ details[open]{padding-bottom:12px}
 nav.tabs{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs a{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;color:var(--mu);text-decoration:none;font-weight:600}
 nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--soft)}
-#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 18px;border-radius:22px;opacity:0;pointer-events:none;z-index:30;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 18px;border-radius:22px;opacity:0;pointer-events:none;z-index:30;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 #warn{background:var(--lime);color:var(--dk);padding:10px 20px;font-size:.95rem;display:none}
 .ov{position:fixed;inset:0;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center;z-index:40;padding:20px}
@@ -80,6 +82,29 @@ nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--s
 .links{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin:8px 0}
 .picked{color:var(--dk);font-weight:600}
 .center{text-align:center}
+.btn.big{border-radius:22px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.duo>.btn.big{margin:0;min-height:132px;justify-content:flex-start;padding:16px}
+.duo>.btn.big.alt{background:var(--lime);border-color:var(--lime)}
+.duo>.btn.big b{font-size:1.12rem;line-height:1.4}
+.duo>.btn.big small{font-size:.95rem;line-height:1.55;margin-top:4px}
+.btn.two{flex-direction:column;gap:0;line-height:1.35;padding:8px 10px}
+.btn.two small{font-weight:400;font-size:.9rem}
+.date{color:var(--mu);margin:0}
+.hello{font-size:1.45rem;font-weight:600;line-height:1.45;margin:2px 0 14px;color:var(--dk)}
+.word{background:#fff;border-radius:22px;padding:16px 20px;margin:18px 0}
+.word .qm{color:#D9785A;font-size:2.2rem;line-height:1;font-weight:700;display:block;height:24px}
+.word p{font-size:1.08rem;line-height:1.75;margin:4px 0}
+.word .sig{font-size:.95rem;font-weight:500;color:var(--mu);margin-top:8px;text-align:right}
+.mine{background:#cdeedd;border-radius:12px;padding:8px 12px;margin-top:10px}
+.breath{display:flex;flex-direction:column;align-items:center;margin:6px 0}
+.ring{width:236px;height:236px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;margin:14px 0}
+.ball{width:200px;height:200px;border-radius:50%;background:var(--lime);transform:scale(.55);transition:transform 4s ease-in-out}
+.ball.in{transform:scale(1)}
+.ball.out{transform:scale(.55);transition-duration:6s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+main.fade{animation:fade .28s ease}
+@media (prefers-reduced-motion:reduce){main.fade{animation:none}.ball{transition:none}}
 .wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .wx .chip{min-width:0;padding:6px 0;border-radius:12px}
 .note{border:1.5px solid var(--lime);border-radius:14px;padding:6px 16px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -209,7 +234,7 @@ function scale(obj,key,onch){
   return box;
 }
 var DISC='코칭은 의료적 진단이나 치료를 대신하지 않아요. 스스로를 해치고 싶은 마음이 들 만큼 힘드시다면 먼저 자살예방상담전화 109, 정신건강위기상담 1577-0199(24시간)나 가까운 병원의 도움을 받아 주세요.';
-function disc(){return h('p',{class:'disc'},DISC);}
+function disc(){var p=h('p',{class:'disc'});DISC.split(/(1577-0199)/).forEach(function(s){p.appendChild(s==='1577-0199'?h('span',{style:'white-space:nowrap'},s):document.createTextNode(s));});return p;}
 function btn(text,fn,cls){return h('button',{class:'btn '+(cls||''),type:'button',onclick:fn},text);}
 function alink(text,href,cls){return h('a',{class:'btn '+(cls||'ghost'),href:href,target:'_blank',rel:'noopener noreferrer'},text);}
 
@@ -312,15 +337,12 @@ var CRISIS_SAY='많이 힘든 마음을 적으셨네요. 지금은 혼자 견디
 function vAfter(m,e){
   var tail=function(){
     m.appendChild(h('div',{class:'sep'}));
-    m.appendChild(h('a',{class:'btn ghost',href:'#/'},'첫 화면으로'));
-    m.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/record/'+e.id},'기록 다시 보기')));
+    m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/record/'+e.id},'기록 다시 보기'),h('a',{class:'btn ghost',href:'#/'},'첫 화면으로')));
   };
   if(isCrisis(e)){
     m.appendChild(h('h1',{class:'say'},CRISIS_SAY));
     m.appendChild(crisisBox());
-    m.appendChild(h('a',{class:'btn',href:'tel:109'},'109에 전화하기'));
-    m.appendChild(h('div',{style:'height:10px'}));
-    m.appendChild(h('a',{class:'btn ghost',href:'tel:15770199'},'1577-0199에 전화하기'));
+    m.appendChild(h('div',{class:'row'},h('a',{class:'btn two',href:'tel:109'},h('span',{},'109'),h('small',{},'자살예방상담 전화하기')),h('a',{class:'btn ghost two',href:'tel:15770199'},h('span',{},'1577-0199'),h('small',{},'정신건강위기상담 전화하기'))));
     tail();return;
   }
   var gs=groupsOf(e),g=gs[0]||'그 밖';
@@ -336,6 +358,7 @@ function vAfter(m,e){
   if(bd.length)box.appendChild(h('p',{},'몸은: '+bd.join(', ')));
   if(wantOf(e).trim())box.appendChild(h('p',{},'그 아래 바람: '+wantOf(e).trim()));
   else{box.appendChild(h('p',{},DQ[0]));box.appendChild(h('a',{class:'lnk',href:'#/'+e.type+'/'+e.id+(e.type==='diary'?'/4':'')},'바람 칸 이어 쓰기'));}
+  if(e.f&&(e.f.words||'').trim())box.appendChild(h('p',{class:'mine'},'오늘 나에게 한 말: '+e.f.words.trim()));
   m.appendChild(box);
   /* 오늘의 작은 한 걸음: 고르면 바로 저장 */
   m.appendChild(h('h2',{},'오늘의 작은 한 걸음'));
@@ -350,8 +373,9 @@ function vAfter(m,e){
     if(st.mode==='pick'){
       sb.appendChild(h('p',{class:'hint'},STEP_Q));
       sb.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},pool[st.idx])));
-      sb.appendChild(btn('이걸로 해 볼게요',function(){keepStep(pool[st.idx],'제안');}));
-      sb.appendChild(h('div',{class:'links'},pool.length>1?lnkb('다른 것 보기',function(){st.idx=(st.idx+1)%pool.length;draw();}):null,lnkb('내가 직접 적을게요',function(){st.mode='write';draw();})));
+      var okb=btn('이걸로 해 볼게요',function(){keepStep(pool[st.idx],'제안');});okb.style.flex='1.5';
+      sb.appendChild(h('div',{class:'row'},pool.length>1?btn('다른 것 보기',function(){st.idx=(st.idx+1)%pool.length;draw();},'ghost'):null,okb));
+      sb.appendChild(h('div',{class:'links'},lnkb('내가 직접 적을게요',function(){st.mode='write';draw();})));
     }else if(st.mode==='write'){
       var w=oneLine('내가 정한 작은 한 걸음','');sb.appendChild(w.box);
       sb.appendChild(h('div',{class:'row'},btn('이전',function(){st.mode='pick';draw();},'ghost'),btn('이걸로 정하기',function(){var v=w.input.value.trim();if(!v){toast('한 줄만 적어 주세요');return;}keepStep(v,'직접');})));
@@ -360,6 +384,7 @@ function vAfter(m,e){
       wh.input.addEventListener('input',function(){e.step.when=wh.input.value.trim();touch(e);});
       sb.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},e.step.text),wh.box));
       sb.appendChild(h('p',{},'스스로 고른 작은 약속은 지킬 힘도 내 안에서 나와요.'));
+      if(/숨을 길게/.test(e.step.text))sb.appendChild(h('a',{class:'btn',href:'#/breath'},'지금 같이 해 보기'));
       sb.appendChild(h('div',{class:'links'},lnkb('다른 걸음으로 바꾸기',function(){e.step=null;touch(e);st.mode='pick';draw();})));
     }
   };
@@ -467,23 +492,59 @@ function chrome(path){
   var top=document.getElementById('top');top.textContent='';
   var home=(path==='');
   top.appendChild(home?h('span',{style:'min-width:64px'}):h('button',{class:'lnk',type:'button',onclick:function(){if(history.length>1)history.back();else go('');}},'‹ 뒤로'));
-  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길'};
+  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기'};
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'RE:mind'));
-  top.appendChild(h('span',{style:'min-width:64px'}));
-  var t=document.getElementById('tabs');t.textContent='';
+  var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
+  top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
+  var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path']],['기록 모음','records',['records','record','after']],['설정','settings',['settings']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath']],['기록 모음','records',['records','record','after']],['설정','settings',['settings']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
 /* ===== 첫 화면 ===== */
+/* 오늘의 한마디: 무료 노트 두 권에 있는 코치님 문장 그대로 */
+var WORDS=['맞춤법도, 예쁜 문장도 필요 없어요. 단어 몇 개면 충분해요.','이름을 붙이면, 감정이 조금 작아져요.','잘 쓰려고 하지 않으셔도 돼요. 정리되지 않은 한 줄이면 충분해요.','감정 아래에는 바람이 있어요.','“모르겠다”도 답이에요.','다 못 해도 괜찮아요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.','지나온 경험은 실패가 아니라 다음 선택을 위한 자원이에요.','잘 안 된 날도 괜찮아요. 왜 막혔는지가 다음 설계의 재료가 되거든요.','한 걸음이 너무 클 때는 반으로 줄이세요. 그래도 크면 또 반으로요.','하루 일기는 점이고, 일주일은 선이에요.','빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.','스스로 고른 작은 약속은 지킬 힘도 내 안에서 나와요.'];
+/* 인사말: 로드 초안 (코치님 확인 전) */
+function hello(){var hr=new Date().getHours();return hr<5?'밤이 깊었네요.':hr<11?'좋은 아침이에요.':hr<17?'오늘 하루, 어떻게 지나고 있나요?':hr<22?'오늘 하루도 애쓰셨어요.':'밤이 깊었네요.';}
+function todayWord(){var d=new Date();var n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000);return WORDS[n%WORDS.length];}
+/* ===== 숨 고르기 ===== */
+var breathT=null;
+function vBreath(m){
+  m.appendChild(h('h1',{},'잠깐 숨 고르기'));
+  m.appendChild(h('p',{},'동그라미가 커질 때 들이쉬고, 작아질 때 길게 내쉬어요. 열 번이면 돼요.'));
+  var READY='준비되면 시작하기를 눌러 주세요';
+  var ball=h('div',{class:'ball'});var lab=h('p',{class:'big-t center','aria-live':'polite'},READY);var cnt=h('p',{class:'hint center'},'어지러우면 멈추고 편하게 숨 쉬세요.');
+  m.appendChild(h('div',{class:'breath'},h('div',{class:'ring'},ball),lab,cnt));
+  var ctl=h('div',{});m.appendChild(ctl);
+  var n=0;
+  function stop(){clearTimeout(breathT);breathT=null;}
+  function idle(){stop();ball.className='ball';lab.textContent=READY;cnt.textContent='어지러우면 멈추고 편하게 숨 쉬세요.';ctl.textContent='';ctl.appendChild(btn('시작하기',start));}
+  function endV(){stop();ball.className='ball';lab.textContent='여기까지 하셨어요.';cnt.textContent='';ctl.textContent='';
+    ctl.appendChild(h('div',{class:'row'},btn('한 번 더',start,'ghost'),h('a',{class:'btn',href:'#/'},'첫 화면으로')));
+    ctl.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/line/new'},'지금 마음 한 줄 쓰기')));}
+  function cyc(){
+    if(n>=10){endV();return;}
+    n++;cnt.textContent='열 번 중 '+n+'번째';
+    ball.className='ball in';lab.textContent='들이쉬고';
+    breathT=setTimeout(function(){ball.className='ball out';lab.textContent='길게 내쉬고';breathT=setTimeout(cyc,6000);},4000);
+  }
+  function start(){stop();n=0;ctl.textContent='';ctl.appendChild(btn('그만하기',idle,'ghost'));cyc();}
+  ctl.appendChild(btn('시작하기',start));
+}
+
 function vHome(m){
-  m.appendChild(h('h1',{},fmt(today(),true)));
+  m.appendChild(h('p',{class:'date'},fmt(today(),true)));
+  m.appendChild(h('h1',{class:'hello'},hello()));
   if(!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
   homeStep(m);
-  m.appendChild(h('a',{class:'btn big',href:'#/coach'},h('b',{},'셀프 코칭 30분'),h('small',{},'지금의 나를 다시 정리하는 30분')));
-  m.appendChild(h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기 10분'),h('small',{},'마음이 흐릿한 날, 10분 감정 일기')));
-  m.appendChild(h('a',{class:'btn ghost',href:'#/line/new'},'30초, 한 줄만 쓰기'));
+  m.appendChild(h('div',{class:'duo'},
+    h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'마음이 흐릿한 날, 10분 감정 일기')),
+    h('a',{class:'btn big alt',href:'#/coach'},h('b',{},'셀프 코칭'),h('small',{},'지금의 나를 다시 정리하는 30분'))));
+  m.appendChild(h('div',{class:'row'},
+    h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
+    h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'1분 남짓'))));
+  m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
   var cs=sorted().filter(function(e){return e.type==='coach'&&!e.draft;});
   var due=cs.filter(function(e){var r=e.review||{};return !(r.r0||r.r1||r.r2)&&diffDays(e.date,today())>=7;})[0];
   if(due)m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'돌아볼 때가 됐어요'),h('p',{},'일주일 뒤, 나에게 다시 물어보세요'),h('a',{class:'btn small',href:'#/review/'+due.id},'돌아보기 쓰기')));
@@ -614,10 +675,10 @@ function vReview(m,e){
 /* ===== 감정 일기 ===== */
 function vDiaryHome(m){
   m.appendChild(h('h1',{},'마음이 흐릿한 날,\n10분 감정 일기'));
-  m.appendChild(h('a',{class:'btn big',href:'#/diary/new'},h('b',{},'다섯 칸으로 쓰기'),h('small',{},'10분, 한 장면을 다섯 칸에'))); 
-  m.appendChild(h('a',{class:'btn big',href:'#/line/new'},h('b',{},'한 줄만 쓰기'),h('small',{},'다섯 칸이 버거운 날은 여기에 한 줄만.'))); 
-  m.appendChild(h('a',{class:'btn big',href:'#/week/new'},h('b',{},'일주일 돌아보기'),h('small',{},'일주일 뒤 모아 읽고 돌아보기')));
-  m.appendChild(h('a',{class:'btn ghost',href:'#/diary-guide'},'쓰는 법과 코치의 예시 보기'));
+  m.appendChild(h('div',{class:'duo'},
+    h('a',{class:'btn big',href:'#/diary/new'},h('b',{},'다섯 칸으로 쓰기'),h('small',{},'10분, 한 장면을 다섯 칸에')),
+    h('a',{class:'btn big alt',href:'#/line/new'},h('b',{},'한 줄만 쓰기'),h('small',{},'다섯 칸이 버거운 날은 여기에 한 줄만.'))));
+  m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/week/new'},'일주일 돌아보기'),h('a',{class:'btn ghost',href:'#/diary-guide'},'쓰는 법과 예시')));
   m.appendChild(disc());
 }
 var D_STEPS=['그 순간','감정 이름과 세기','몸의 신호','감정 아래 바람','나에게 한마디'];
@@ -650,7 +711,7 @@ function vDiaryForm(m,w,step,isNew){
     var gd=h('details',{class:'box'},h('summary',{},'감정 단어 모음 펼치기'));
     gd.appendChild(h('p',{class:'big-t'},'“짜증 나”라는 말 아래,\n다른 이름이 있어요'));
     gd.appendChild(h('p',{},'“짜증 나”, “피곤해”로만 말하던 마음도 한 번 더 들여다보면 서운함, 걱정, 외로움일 때가 많아요.'));
-    EMO.forEach(function(g){gd.appendChild(h('h3',{},g[0]));gd.appendChild(chips(g[1],w.emotions,function(){showPk();keep();}));});
+    EMO.forEach(function(g){gd.appendChild(h('h3',{},g[0]));gd.appendChild(chips(g[1],w.emotions,function(){[].forEach.call(gd.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',w.emotions.indexOf(c.textContent)>=0?'true':'false');});showPk();keep();}));});
     m.appendChild(gd);m.appendChild(pk);showPk();
     m.appendChild(line1('직접 쓰기',w.f,'emoText'));
     m.appendChild(h('label',{},'세기 0~10'));m.appendChild(scale(w,'intensity',keep));
@@ -691,7 +752,7 @@ function saveForm(w,hasAny){
   delete w._base;
   w.updated=Date.now();var ex=getE(w.id);if(ex){if(ex.step!==undefined)w.step=ex.step;db.entries[db.entries.indexOf(ex)]=w;}else db.entries.push(w);
   if(db.tmp&&db.tmp.id===w.id)db.tmp=null;editTmp=null;
-  if(save()){toast('저장했어요');if(!ex&&(w.type==='diary'||w.type==='line'))location.replace('#/after/'+w.id);else go('record/'+w.id);}
+  if(save()){if(!ex&&(w.type==='diary'||w.type==='line'))location.replace('#/after/'+w.id);else{toast('저장했어요');go('record/'+w.id);}}
 }
 function vLineForm(m,w){
   m.appendChild(h('h1',{},'하루 한 줄이면 돼요'));
@@ -864,6 +925,7 @@ function route(){
   var path=raw;var m=document.getElementById('app');m.textContent='';uid=0;
   var a=p[0],b=p[1],c=p[2];
   if(a!=='diary'&&a!=='diary-guide')editTmp=null;
+  clearTimeout(breathT);breathT=null;
   chrome(a?path:'');
   var e;
   try{
@@ -890,12 +952,13 @@ function route(){
   else if(a==='week'&&(e=getE(b))&&e.type==='week')vWeek(m,JSON.parse(JSON.stringify(e)));
   else if(a==='after'&&(e=getE(b))&&(e.type==='diary'||e.type==='line'))vAfter(m,e);
   else if(a==='path')vPath(m);
+  else if(a==='breath')vBreath(m);
   else if(a==='records')vRecords(m);
   else if(a==='record'&&(e=getE(b)))vRecord(m,e);
   else if(a==='settings')vSettings(m);
   else{m.appendChild(h('h1',{},'찾을 수 없어요'));m.appendChild(h('p',{},'기록이 지워졌거나 주소가 달라요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));}
   }catch(err){m.textContent='';m.appendChild(h('h1',{},'화면을 열지 못했어요'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(window.console)console.error(err);}
-  if(route.last!==path){window.scrollTo(0,0);}
+  if(route.last!==path){window.scrollTo(0,0);m.classList.remove('fade');void m.offsetWidth;m.classList.add('fade');try{m.focus({preventScroll:true});}catch(er){}}
   route.last=path;
 }
 window.addEventListener('hashchange',route);
