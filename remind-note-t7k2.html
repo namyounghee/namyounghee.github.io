@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#F4F7F3">
 <link rel="apple-touch-icon" href="https://namyounghee.github.io/assets/apple-touch-icon.png">
 <link rel="icon" href="https://namyounghee.github.io/assets/favicon.png">
+<link rel="manifest" href="remind-note-t7k2.webmanifest">
+<meta name="apple-mobile-web-app-title" content="리마인드 노트">
 <title>리마인드 노트</title>
 <!-- 바깥 요청은 글꼴 하나뿐. 안 불러와져도 시스템 글꼴로 동작해요. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -129,6 +131,15 @@ details.box,details.box:first-of-type{border:1.5px solid var(--bd);border-radius
 .track i{display:block;height:100%;background:var(--dk);min-width:0}
 a.lnk{display:inline-flex;align-items:center;text-decoration:underline}
 main a.lnk{padding-left:0}
+.steps{list-style:none;margin:14px 0;padding:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--ln)}
+.steps li:last-child{border-bottom:1px solid var(--ln)}
+.steps .n{width:32px;height:32px;border-radius:50%;background:var(--dk);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.steps p{margin:0;line-height:2.05}
+.steps .sub{color:var(--mu);font-size:.95rem;margin-top:4px;line-height:1.6}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--dk);vertical-align:middle;margin:0 2px}
+.ico svg,.menu svg{width:22px;height:22px;flex:none}
+.menu{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:2px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--dk);font-weight:600;vertical-align:middle;line-height:1.5;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -502,14 +513,14 @@ function chrome(path){
   var top=document.getElementById('top');top.textContent='';
   var home=(path==='');
   top.appendChild(home?h('span',{style:'min-width:64px'}):h('button',{class:'lnk',type:'button',onclick:function(){if(history.length>1)history.back();else go('');}},'‹ 뒤로'));
-  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳','letter':'전하는 말'};
+  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳','letter':'전하는 말','install':'홈 화면에 두기'};
   document.title=(TT[path.split('/')[0]]?TT[path.split('/')[0]]+' - ':'')+'리마인드 노트';
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'RE:mind'));
   var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
   top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help']],['기록 모음','records',['records','record','after']],['설정','settings',['settings']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help']],['기록 모음','records',['records','record','after']],['설정','settings',['settings','install']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
@@ -532,6 +543,7 @@ function vWelcome(m,again){
     h('p',{},'빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'),
     h('p',{class:'sig'},'마음코치 남영희')));
   m.appendChild(h('p',{class:'hint center'},'여기에 쓰는 기록은 내 휴대폰에만 저장돼요. 저도 볼 수 없어요.'));
+  if(!again&&isStandalone()&&isIos())m.appendChild(h('p',{class:'hint center'},'사파리에서 쓰던 기록이 있다면, 사파리에서 파일로 내보낸 뒤 설정의 ‘파일에서 가져오기’로 옮길 수 있어요.'));
   m.appendChild(btn(again?'첫 화면으로':'시작할게요',function(){db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();}));
 }
 function vDiaryHello(m){
@@ -567,6 +579,92 @@ function homeKakao(m){
   m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'지금 카톡 속 창에서 열려 있어요'),h('p',{},'여기에 쓴 기록은 사파리나 크롬에서는 보이지 않을 수 있어요. 오래 쓰실 거라면 다른 브라우저로 열어 주세요.'),
     h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:'kakaotalk://web/openExternal?url='+encodeURIComponent(url)},'다른 브라우저로 열기')),
     h('p',{class:'hint'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
+}
+/* ===== 홈 화면에 두기 (안내 문장은 로드 초안) ===== */
+var instEv=null;
+function isStandalone(){try{return navigator.standalone===true||!!(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: fullscreen)').matches));}catch(e){return false;}}
+function isIos(){var u=navigator.userAgent||'';return /iPhone|iPad|iPod/i.test(u)||(/Macintosh/i.test(u)&&navigator.maxTouchPoints>1);}
+function plat(){var u=navigator.userAgent||'';
+  if(isKakao())return 'kakao';
+  if(/NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|BAND\//i.test(u))return 'inapp';
+  if(isIos())return /CriOS|FxiOS|EdgiOS|Whale/i.test(u)?'ios2':'ios';
+  if(/Android/i.test(u))return /SamsungBrowser/i.test(u)?'samsung':'android';
+  return 'pc';}
+var ICO={share:[2,'M12 3v12','M8 7l4-4 4 4','M7 11H5v9h14v-9h-2'],plus:[2,'M5 5h14v14H5z','M12 9v6','M9 12h6'],dotsV:[3.2,'M12 5v.01','M12 12v.01','M12 19v.01'],dotsH:[3.2,'M5 12h.01','M12 12h.01','M19 12h.01'],lines:[2,'M5 7h14','M5 12h14','M5 17h14']};
+function svgI(n){var NS='http://www.w3.org/2000/svg',d=ICO[n],s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width',String(d[0]));s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');for(var i=1;i<d.length;i++){var p=document.createElementNS(NS,'path');p.setAttribute('d',d[i]);s.appendChild(p);}return s;}
+function ico(n,label){return h('span',{class:'ico',role:'img','aria-label':label},svgI(n));}
+function menu(t,n){return h('span',{class:'menu'},t,n?svgI(n):null);}
+function steps(list){var ol=h('ol',{class:'steps',role:'list'});list.forEach(function(x,i){ol.appendChild(h('li',{},h('span',{class:'n','aria-hidden':'true'},String(i+1)),h('div',{},h('p',{},x[0]),x[1]?h('p',{class:'sub'},x[1]):null)));});return ol;}
+var GUIDE={
+  ios:function(){return steps([
+    [['공유 단추 ',ico('share','공유 단추'),' 를 눌러요.'],'화면 아래나 위에 있어요. 안 보이면 주소 칸 옆의 점 세 개를 먼저 누르고 ‘공유’를 눌러요.'],
+    [[menu('홈 화면에 추가','plus'),' 를 눌러요.'],'목록을 아래로 내리면 보여요. 없으면 맨 아래 ‘동작 편집’에서 찾을 수 있어요.'],
+    [['오른쪽 위 ',menu('추가'),' 를 눌러요.'],'‘웹 앱으로 열기’가 보이면 켜진 그대로 두세요.']]);},
+  ios2:function(){return steps([
+    [['공유 단추 ',ico('share','공유 단추'),' 를 눌러요.'],'주소 칸 오른쪽에 있어요.'],
+    [[menu('홈 화면에 추가','plus'),' 를 눌러요.'],'목록을 아래로 내리면 보여요.'],
+    [[menu('추가'),' 를 눌러요.'],null]]);},
+  samsung:function(){return steps([
+    [['줄 세 개 ',ico('lines','줄 세 개 메뉴'),' 를 눌러요.'],'화면 아래 오른쪽에 있어요. 점 세 개로 보이는 휴대폰도 있어요.'],
+    [[menu('현재 페이지 추가'),' 를 눌러요.'],null],
+    [[menu('홈 화면'),' 을 고르고 ',menu('추가'),' 를 눌러요.'],'메뉴 이름은 휴대폰마다 조금 다를 수 있어요.']]);},
+  android:function(){return steps([
+    [['점 세 개 ',ico('dotsV','점 세 개 메뉴'),' 를 눌러요.'],'주소 칸 옆에 있어요.'],
+    [[menu('홈 화면에 추가'),' 를 눌러요.'],'안 보이면 ‘설치 및 바로가기 만들기’나 ‘앱 설치’를 찾아 주세요.'],
+    [[menu('설치'),' 나 ',menu('추가'),' 를 눌러요.'],'‘설치’라고 나와도 이 노트의 아이콘이 생기는 거예요.']]);}
+};
+var GNAME={ios:'아이폰 사파리',ios2:'아이폰 크롬',samsung:'갤럭시 삼성 인터넷',android:'안드로이드 크롬'};
+function copyAddr(){var u=location.href.split('#')[0];var no=function(){toast('복사가 안 됐어요. 주소 칸을 길게 눌러 복사해 주세요');};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast('주소를 복사했어요');},no);return;}}catch(e){}no();}
+function otherGuides(m,skip,title,keys){m.appendChild(h('h2',{},title));(keys||['samsung','android','ios','ios2']).forEach(function(k){if(k===skip)return;m.appendChild(h('details',{},h('summary',{},GNAME[k]),GUIDE[k]()));});}
+function vInstall(m){
+  var pf=plat();
+  m.appendChild(h('h1',{},'홈 화면에 두기'));
+  if(isStandalone()){m.appendChild(h('p',{},'이미 홈 화면에서 열고 계세요. 따로 하실 일은 없어요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));return;}
+  if(db.set.instDone){m.appendChild(h('p',{},'홈 화면에 추가했어요. 이제 홈 화면의 아이콘으로 열어 주세요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(GUIDE[pf])m.appendChild(h('details',{style:'margin-top:22px'},h('summary',{},'아이콘이 안 보인다면'),GUIDE[pf]()));return;}
+  m.appendChild(h('p',{},'휴대폰 홈 화면(바탕화면)에 이 노트의 아이콘을 두면, 다음부터는 주소를 찾지 않고 바로 열 수 있어요.'));
+  if(pf==='kakao'){
+    m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'먼저 다른 브라우저로 열어 주세요'),h('p',{},'지금은 카톡 속 창이라 홈 화면에 둘 수 없어요. 아래 단추를 누르면 이 안내가 다른 브라우저에서 다시 열려요.'),
+      h('a',{class:'btn',href:'kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]+'#/install')},'다른 브라우저로 열기'),
+      h('p',{class:'hint',style:'margin-top:10px'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
+    return;
+  }
+  if(pf==='inapp'){
+    m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'먼저 다른 브라우저로 열어 주세요'),h('p',{},'지금은 다른 앱 속 창이라 홈 화면에 둘 수 없어요. 주소를 복사해서 사파리, 크롬, 삼성 인터넷 가운데 하나에 붙여 열어 주세요.'),btn('주소 복사하기',copyAddr)));
+    return;
+  }
+  if(instEv&&(pf==='samsung'||pf==='android')){
+    m.appendChild(btn('홈 화면에 추가하기',function(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('홈 화면에 추가했어요');}route();});}));
+    m.appendChild(h('p',{class:'hint',style:'margin-top:10px'},'누르면 ‘설치’를 묻는 창이 떠요. ‘설치’라고 나와도 이 노트의 아이콘이 생기는 거예요.'));
+    otherGuides(m,null,'단추가 안 될 때',[pf]);
+    return;
+  }
+  if(pf==='ios'||pf==='ios2'){
+    m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'아이폰은 먼저 두고 쓰는 게 좋아요'),h('p',{},'홈 화면 아이콘으로 연 노트와 사파리로 연 노트는 기록을 따로 가져요. 그리고 사파리는 오래 열지 않은 사이트의 기록을 스스로 지우기도 해요. 홈 화면에 둔 노트는 그렇지 않아요.')));
+    m.appendChild(GUIDE[pf]());
+    m.appendChild(h('p',{},'이제 홈 화면의 아이콘으로 열어 주세요.'));
+    var n=entryCount();
+    if(n>0){m.appendChild(h('div',{class:'sep'}));m.appendChild(h('h2',{style:'margin-top:8px'},'지금까지 쓴 기록 '+n+'편 옮기기'));
+      m.appendChild(steps([['여기서 기록을 파일로 내보내요.',null],['위 순서대로 홈 화면에 둬요.',null],['홈 화면 노트의 설정에서 ‘파일에서 가져오기’를 눌러요.',null]]));
+      m.appendChild(btn('파일로 내보내기',function(){exportAll();},'ghost'));}
+    return;
+  }
+  if(pf==='samsung'||pf==='android'){
+    m.appendChild(GUIDE[pf]());
+    m.appendChild(h('p',{class:'hint'},'어려우면 안 하셔도 돼요. 받은 주소를 눌러 열어도 똑같이 쓸 수 있어요.'));
+    otherGuides(m,pf,'화면이 다르게 생겼다면');
+    return;
+  }
+  m.appendChild(h('p',{},'휴대폰에서 이 주소를 열면 내 휴대폰에 맞는 순서가 나와요.'));
+  m.appendChild(btn('주소 복사하기',copyAddr,'ghost'));
+  otherGuides(m,null,'휴대폰별 순서');
+}
+function homeInstall(m,top){
+  if(isStandalone()||db.set.instNo||db.set.instDone)return;var pf=plat();if(pf==='kakao'||pf==='inapp'||pf==='pc')return;
+  var ios=(pf==='ios'||pf==='ios2');
+  if(ios!==top)return;
+  if(!ios&&(entryCount()<1||entryCount()>=(db.set.nudgeN||7)))return;
+  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},ios?'아이폰은 홈 화면에 먼저 두고 쓰는 게 좋아요':'홈 화면에 두면 바로 열 수 있어요'),h('p',{},ios?'사파리에서 쓴 기록은 홈 화면 노트로 따라가지 않아요. 세 번쯤 누르면 돼요.':'다음부터는 주소를 찾지 않아도 돼요. 세 번쯤 누르면 돼요.'),
+    h('div',{class:'row'},btn('다음에 할게요',function(){db.set.instNo=true;save();route();},'ghost'),h('a',{class:'btn',href:'#/install'},'방법 보기'))));
 }
 function callRow(){return h('div',{class:'row'},h('a',{class:'btn two',href:'tel:109'},h('span',{},'109'),h('small',{},'자살예방상담 전화하기')),h('a',{class:'btn ghost two',href:'tel:15770199'},h('span',{},'1577-0199'),h('small',{},'정신건강위기상담 전화하기')));}
 function vHelp(m){
@@ -607,6 +705,7 @@ function vHome(m){
   m.appendChild(h('h1',{class:'hello',style:'margin-bottom:4px'},hello()));
   m.appendChild(h('p',{class:'hint',style:'margin:0 0 14px'},helloSub()));
   homeKakao(m);
+  homeInstall(m,true);
   if(!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
   homeStep(m);
   m.appendChild(h('div',{class:'duo'},
@@ -617,6 +716,7 @@ function vHome(m){
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'1분 남짓'))));
   m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
   homeMine(m);
+  homeInstall(m,false);
   homeBackup(m);
   var cs=sorted().filter(function(e){return e.type==='coach'&&!e.draft;});
   var due=cs.filter(function(e){var r=e.review||{};return !(r.r0||r.r1||r.r2)&&diffDays(e.date,today())>=7;})[0];
@@ -967,10 +1067,9 @@ function vSettings(m){
   m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(btn('전체 기록 지우기',function(){ask('모든 기록을 지울까요?','계속','그만둘래요').then(function(y){if(!y)return;ask('정말 모두 지울까요? 지우면 되돌릴 수 없어요.','모두 지우기','그만둘래요').then(function(y2){if(!y2)return;db.entries=[];db.set.seen=false;save();toast('모두 지웠어요');route();});});},'ghost'));
   m.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/letter'},'전하는 말 다시 보기'),h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면')));
-  m.appendChild(h('h2',{},'홈 화면에 추가하는 법'));
-  var ip=h('details',{},h('summary',{},'아이폰 사파리'));['사파리로 이 페이지를 열어요.','아래쪽 공유 단추를 눌러요.','‘홈 화면에 추가’를 눌러요.','오른쪽 위 ‘추가’를 눌러요.'].forEach(function(s,i){ip.appendChild(h('p',{},(i+1)+'. '+s));});
-  var an=h('details',{},h('summary',{},'안드로이드 크롬'));['크롬으로 이 페이지를 열어요.','오른쪽 위 점 세 개 메뉴를 눌러요.','‘홈 화면에 추가’를 눌러요.','‘추가’를 눌러요.'].forEach(function(s,i){an.appendChild(h('p',{},(i+1)+'. '+s));});
-  m.appendChild(ip);m.appendChild(an);
+  m.appendChild(h('h2',{},'홈 화면에 두기'));
+  m.appendChild(h('p',{class:'hint'},isStandalone()?'이미 홈 화면에서 열고 계세요.':'휴대폰 홈 화면(바탕화면)에 아이콘을 두면 바로 열 수 있어요.'));
+  if(!isStandalone())m.appendChild(h('a',{class:'btn ghost',href:'#/install'},'홈 화면에 두는 법 보기'));
   m.appendChild(h('h2',{},'안내와 코치 소개'));
   m.appendChild(h('p',{},'이 기록은 내 휴대폰에만 저장돼요'));
   m.appendChild(h('p',{class:'hint'},'이 노트는 개인 용도로 자유롭게 쓰실 수 있어요. 다른 곳에 옮기거나 판매하는 것은 삼가 주세요.'));
@@ -1036,6 +1135,7 @@ function route(){
   else if(a==='records')vRecords(m);
   else if(a==='record'&&(e=getE(b)))vRecord(m,e);
   else if(a==='settings')vSettings(m);
+  else if(a==='install')vInstall(m);
   else{m.appendChild(h('h1',{},'찾을 수 없어요'));m.appendChild(h('p',{},'기록이 지워졌거나 주소가 달라요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));}
   }catch(err){m.textContent='';m.appendChild(h('h1',{},'화면을 열지 못했어요'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(window.console)console.error(err);}
   if(route.last!==path){window.scrollTo(0,0);m.classList.remove('fade');void m.offsetWidth;m.classList.add('fade');try{m.focus({preventScroll:true});}catch(er){}}
@@ -1043,6 +1143,8 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 applyBig();route();
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install')route();});
+window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 인터넷이 끊겨도 열리게: 이 쪽만 맡는 도우미 파일을 등록해요. 기록은 여전히 어디로도 보내지 않아요. */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/\.html$/.test(location.pathname)){
   window.addEventListener('load',function(){try{navigator.serviceWorker.register(location.pathname.replace(/\.html$/,'-sw.js'),{scope:location.pathname}).catch(function(){});}catch(er){}});

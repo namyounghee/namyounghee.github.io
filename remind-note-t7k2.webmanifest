@@ -1,0 +1,23 @@
+{
+ "name": "리마인드 노트",
+ "short_name": "리마인드 노트",
+ "id": "/remind-note-t7k2.html",
+ "start_url": "/remind-note-t7k2.html",
+ "scope": "/remind-note-t7k2.html",
+ "display": "standalone",
+ "background_color": "#F4F7F3",
+ "theme_color": "#F4F7F3",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/logo-mark.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
