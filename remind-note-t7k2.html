@@ -704,7 +704,7 @@ var BMODES=[
 ];
 function soundOn(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;if(!actx)actx=new AC();if(actx.state==='suspended'&&actx.resume)actx.resume();try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e2){}return true;}catch(er){return false;}}
 function soundOff(){try{if(navigator.audioSession)navigator.audioSession.type='auto';}catch(er){}}
-function tone(kind){
+function toneSynth(kind){
   try{
     if(!actx)return;
     var now=actx.currentTime+0.03;
@@ -719,7 +719,37 @@ function tone(kind){
     });
   }catch(er){}
 }
-function buzz(kind){try{if(navigator.vibrate)navigator.vibrate(kind==='in'?1100:kind==='out'?[1100,300,1100]:[1100,300,1100,300,1100]);}catch(er){}}
+var bowls={},bowlReq=false,bowlCbs=[];
+var BOWL={'in':{url:'assets/bowl-high-t7k2.mp3',gain:1.5,hold:4,dur:7.6,off:0.03},'out':{url:'assets/bowl-low-t7k2.mp3',gain:0.72,hold:6,dur:9.6,off:0.08}};
+function bowlFlush(){var c=bowlCbs;bowlCbs=[];c.forEach(function(f){try{f();}catch(er){}});}
+function loadBowls(cb){
+  try{
+    if(!actx){if(cb)cb();return;}
+    if(bowls['in']&&bowls['out']){if(cb)cb();return;}
+    if(cb)bowlCbs.push(cb);
+    if(bowlReq)return;bowlReq=true;var left=2;
+    ['in','out'].forEach(function(k){
+      var fail=function(){bowlReq=false;bowlFlush();};
+      fetch(BOWL[k].url).then(function(r){if(!r.ok)throw new Error('x');return r.arrayBuffer();}).then(function(ab){
+        actx.decodeAudioData(ab,function(buf){bowls[k]=buf;left--;if(left===0){bowlReq=false;bowlFlush();}},fail);
+      }).catch(fail);
+    });
+  }catch(er){if(cb)cb();}
+}
+function tone(kind){
+  try{
+    if(!actx)return;
+    if(!(bowls['in']&&bowls['out'])){toneSynth(kind);return;}
+    var now=actx.currentTime+0.03;
+    var list=kind==='in'?[['in',0]]:kind==='out'?[['out',0]]:[['out',0],['out',2.4]];
+    list.forEach(function(x){
+      var B=BOWL[x[0]],t0=now+x[1],hold=kind==='end'?6:B.hold,dur=kind==='end'?9.6:B.dur;
+      var s=actx.createBufferSource();s.buffer=bowls[x[0]];var g=actx.createGain();
+      g.gain.setValueAtTime(B.gain,t0);g.gain.setValueAtTime(B.gain,t0+hold);g.gain.linearRampToValueAtTime(0.0001,t0+dur);
+      s.connect(g);g.connect(actx.destination);s.start(t0,B.off);s.stop(t0+dur+0.05);
+    });
+  }catch(er){}
+}
 function breathQuit(){clearTimeout(breathT);breathT=null;try{if(wakeL){wakeL.release();wakeL=null;}}catch(er){}soundOff();}
 function vBreath(m){
   if(bMode>=BMODES.length)bMode=0;
@@ -736,14 +766,15 @@ function vBreath(m){
   m.appendChild(h('div',{class:'breath'},h('div',{class:'ring'},ball),lab,tip,cnt));
   var ctl=h('div',{});m.appendChild(ctl);
   var eyeBox=h('div',{class:'eyes'});m.appendChild(eyeBox);
-  eyeBox.appendChild(h('button',{class:'chip',type:'button','aria-pressed':eyes?'true':'false',onclick:function(){stop();db.set.eyes=!eyes;save();if(db.set.eyes){if(soundOn())tone('in');buzz('in');}route();}},eyes?'소리로 알려 주기 켜짐':'소리로 알려 주기'));
-  eyeBox.appendChild(h('p',{class:'hint'},eyes?('높은 소리에 들이쉬고, 낮은 소리에 내쉽니다. 끝나면 소리가 두 번 나요. 화면을 보지 않고 눈을 감은 채 따라 할 수 있습니다. 소리가 안 들리면 휴대폰의 미디어 소리를 키워 주세요.'+(navigator.vibrate&&!isIos()?' 진동도 함께 옵니다. 들이쉴 때 한 번, 내쉴 때 두 번이에요. 휴대폰이 무음이거나 진동을 꺼 두면 안 올 수 있습니다.':'')):'켜면 숨이 바뀔 때마다 소리가 납니다. 화면을 보지 않고 눈을 감은 채 따라 할 수 있어요.'));
+  eyeBox.appendChild(h('button',{class:'chip',type:'button','aria-pressed':eyes?'true':'false',onclick:function(){stop();db.set.eyes=!eyes;save();if(db.set.eyes&&soundOn())loadBowls(function(){tone('in');});route();}},eyes?'싱잉볼 소리로 알려 주기 켜짐':'싱잉볼 소리로 알려 주기'));
+  eyeBox.appendChild(h('p',{class:'hint'},eyes?'높은 싱잉볼 소리에 들이쉬고, 낮은 소리에 내쉽니다. 끝나면 두 번 울려요. 소리가 안 들리면 휴대폰의 미디어 소리를 키워 주세요.':'켜면 숨이 바뀔 때마다 싱잉볼이 울립니다. 화면을 보지 않고 눈을 감은 채 따라 할 수 있어요.'));
+  if(eyes){try{var AC0=window.AudioContext||window.webkitAudioContext;if(AC0&&!actx)actx=new AC0();loadBowls();}catch(er){}}
   var n=0;
   function awake(on){try{if(on){if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(w){wakeL=w;},function(){});}else if(wakeL){wakeL.release();wakeL=null;}}catch(er){}}
   function stop(){clearTimeout(breathT);breathT=null;awake(false);}
   function rest(){ball.style.transitionDuration='';ball.className='ball';if(tip)tip.textContent='';}
   function idle(){stop();rest();lab.textContent=READY;cnt.textContent=CARE;ctl.textContent='';ctl.appendChild(btn('시작하기',start));eyeBox.hidden=false;}
-  function endV(){stop();rest();if(eyes){tone('end');buzz('end');}lab.textContent='잘하셨어요. 여기까지면 충분합니다.';cnt.textContent='';ctl.textContent='';
+  function endV(){stop();rest();if(eyes)tone('end');lab.textContent='잘하셨어요. 여기까지면 충분합니다.';cnt.textContent='';ctl.textContent='';
     ctl.appendChild(h('a',{class:'btn',href:'#/line/new'},'지금 마음 한 줄 쓰기'));
     ctl.appendChild(h('div',{class:'row after'},btn('한 번 더',start,'ghost'),h('a',{class:'btn ghost',href:'#/'},'첫 화면으로')));}
   function run(i){
@@ -751,7 +782,7 @@ function vBreath(m){
     var s=M.steps[i];
     if(!RM)ball.style.transitionDuration=s[2]+'s';
     ball.className='ball '+s[0];lab.textContent=s[1];
-    if(eyes){tone(s[0]);buzz(s[0]);}
+    if(eyes)tone(s[0]);
     breathT=setTimeout(function(){run(i+1);},s[2]*1000);
   }
   function cyc(){
@@ -760,7 +791,7 @@ function vBreath(m){
     if(tip)tip.textContent=M.tips[Math.min(M.tips.length-1,Math.floor((n-1)/Math.ceil(M.n/M.tips.length)))];
     run(0);
   }
-  function start(){stop();n=0;ctl.textContent='';ctl.appendChild(btn('그만하기',idle,'ghost'));eyeBox.hidden=true;if(eyes)soundOn();awake(true);cyc();}
+  function start(){stop();n=0;ctl.textContent='';ctl.appendChild(btn('그만하기',idle,'ghost'));eyeBox.hidden=true;if(eyes&&soundOn())loadBowls();awake(true);cyc();}
   ctl.appendChild(btn('시작하기',start));
 }
 
