@@ -716,7 +716,7 @@ function tone(kind){
     });
   }catch(er){}
 }
-function buzz(kind){try{if(navigator.vibrate)navigator.vibrate(kind==='in'?70:kind==='out'?[70,130,70]:[70,130,70,130,220]);}catch(er){}}
+function buzz(kind){try{if(navigator.vibrate)navigator.vibrate(kind==='in'?1100:kind==='out'?[1100,300,1100]:[1100,300,1100,300,1100]);}catch(er){}}
 function breathQuit(){clearTimeout(breathT);breathT=null;try{if(wakeL){wakeL.release();wakeL=null;}}catch(er){}soundOff();}
 function vBreath(m){
   if(bMode>=BMODES.length)bMode=0;
@@ -733,8 +733,8 @@ function vBreath(m){
   m.appendChild(h('div',{class:'breath'},h('div',{class:'ring'},ball),lab,tip,cnt));
   var ctl=h('div',{});m.appendChild(ctl);
   var eyeBox=h('div',{class:'eyes'});m.appendChild(eyeBox);
-  eyeBox.appendChild(h('button',{class:'chip',type:'button','aria-pressed':eyes?'true':'false',onclick:function(){stop();db.set.eyes=!eyes;save();if(db.set.eyes&&soundOn())tone('in');route();}},eyes?'눈 감고 하기 켜짐':'눈 감고 하기'));
-  eyeBox.appendChild(h('p',{class:'hint'},eyes?'높은 소리에 들이쉬고, 낮은 소리에 내쉽니다. 끝나면 소리가 두 번 나요. 갤럭시는 진동도 함께 옵니다. 소리가 안 들리면 휴대폰의 미디어 소리를 키워 주세요.':'켜면 숨이 바뀔 때 소리로 알려 줍니다. 눈을 감고 따라 할 수 있어요.'));
+  eyeBox.appendChild(h('button',{class:'chip',type:'button','aria-pressed':eyes?'true':'false',onclick:function(){stop();db.set.eyes=!eyes;save();if(db.set.eyes){if(soundOn())tone('in');buzz('in');}route();}},eyes?'소리로 알려 주기 켜짐':'소리로 알려 주기'));
+  eyeBox.appendChild(h('p',{class:'hint'},eyes?('높은 소리에 들이쉬고, 낮은 소리에 내쉽니다. 끝나면 소리가 두 번 나요. 화면을 보지 않고 눈을 감은 채 따라 할 수 있습니다. 소리가 안 들리면 휴대폰의 미디어 소리를 키워 주세요.'+(navigator.vibrate&&!isIos()?' 진동도 함께 옵니다. 들이쉴 때 한 번, 내쉴 때 두 번이에요. 휴대폰이 무음이거나 진동을 꺼 두면 안 올 수 있습니다.':'')):'켜면 숨이 바뀔 때마다 소리가 납니다. 화면을 보지 않고 눈을 감은 채 따라 할 수 있어요.'));
   var n=0;
   function awake(on){try{if(on){if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(w){wakeL=w;},function(){});}else if(wakeL){wakeL.release();wakeL=null;}}catch(er){}}
   function stop(){clearTimeout(breathT);breathT=null;awake(false);}
