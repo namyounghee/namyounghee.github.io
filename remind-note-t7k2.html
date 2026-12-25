@@ -140,6 +140,13 @@ main a.lnk{padding-left:0}
 .ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--dk);vertical-align:middle;margin:0 2px}
 .ico svg,.menu svg{width:22px;height:22px;flex:none}
 .menu{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:2px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;color:var(--dk);font-weight:600;vertical-align:middle;line-height:1.5;white-space:nowrap}
+.find{margin:4px 0 6px}
+.find label{margin-top:8px}
+details.mon>summary{justify-content:space-between;font-size:1.05rem}
+details.mon>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--dk);border-bottom:2px solid var(--dk);transform:rotate(45deg);margin:0 8px 4px 12px;flex:none}
+details.mon[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.mon[open]{padding-bottom:4px}
+details.mon .li:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -1001,16 +1008,42 @@ function vWeek(m,w){
 }
 
 /* ===== 기록 모음 ===== */
-var filt='all';
+var filt='all',qRec='',openM={},qT=null;
+function recText(e){return rowsOf(e).map(function(x){return x[1];}).join(' \n ').toLowerCase();}
+function monLabel(k){var y=+k.slice(0,4),mo=+k.slice(5,7);return (y&&mo)?y+'년 '+mo+'월':'날짜 없음';}
 function vRecords(m){
   m.appendChild(h('h1',{},'기록 모음'));
   if(db.entries.some(function(e){return !e.draft;}))m.appendChild(h('a',{class:'lnk',href:'#/path'},'마음의 길 보기'));
+  var qi=h('input',{id:'recq',type:'text',autocomplete:'off',enterkeyhint:'search',placeholder:'예: 서운, 회사'});qi.value=qRec;
+  if(db.entries.length)m.appendChild(h('div',{class:'find'},h('label',{for:'recq'},'기록에서 찾기'),qi));
   var fb=h('div',{class:'chips',role:'group','aria-label':'종류별 보기'});
   [['all','전체'],['coach','셀프 코칭'],['diary','감정 일기'],['line','한 줄 기록'],['week','일주일 돌아보기']].forEach(function(x){var b=h('button',{class:'chip',type:'button','aria-pressed':filt===x[0]?'true':'false',onclick:function(){filt=x[0];route();}},x[1]);fb.appendChild(b);});
   m.appendChild(fb);
-  var l=sorted().filter(function(e){return filt==='all'||e.type===filt;});
-  if(!l.length)m.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));
-  l.forEach(function(e){m.appendChild(recItem(e));});
+  var stat=h('p',{class:'hint','aria-live':'polite',style:'margin:10px 0 0'});
+  var clr=h('button',{class:'lnk',type:'button',style:'display:none;padding-left:0'},'찾기 지우기');
+  clr.addEventListener('click',function(){qRec='';qi.value='';draw();try{qi.focus();}catch(er){}});
+  m.appendChild(stat);m.appendChild(clr);
+  var box=h('div',{});m.appendChild(box);
+  function draw(){
+    box.textContent='';
+    var raw=qRec.trim(),q=raw.toLowerCase(),q2=q.replace(/\s+/g,'');
+    var l=sorted().filter(function(e){return filt==='all'||e.type===filt;});
+    if(!l.length){stat.textContent='';clr.style.display='none';box.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));return;}
+    if(q){l=l.filter(function(e){var t=recText(e);return t.indexOf(q)>=0||t.replace(/\s+/g,'').indexOf(q2)>=0;});
+      stat.textContent=l.length?'‘'+raw+'’'+ij(raw)+' 들어간 기록 '+l.length+'편을 찾았습니다.':'‘'+raw+'’'+ij(raw)+' 들어간 기록이 없습니다. 다른 낱말로 찾아 보세요.';clr.style.display='';}
+    else{stat.textContent='';clr.style.display='none';}
+    var groups=[],cur=null;
+    l.forEach(function(e){var k=String(e.date||'').slice(0,7);if(!cur||cur.k!==k){cur={k:k,items:[]};groups.push(cur);}cur.items.push(e);});
+    groups.forEach(function(g,i){
+      var d=h('details',{class:'mon'},h('summary',{},monLabel(g.k)+' ('+g.items.length+'편)'));
+      if(q||(openM[g.k]!==undefined?openM[g.k]:i===0))d.setAttribute('open','');
+      d.addEventListener('toggle',function(){if(!qRec.trim())openM[g.k]=d.open;});
+      g.items.forEach(function(e){d.appendChild(recItem(e));});
+      box.appendChild(d);
+    });
+  }
+  qi.addEventListener('input',function(){qRec=qi.value;clearTimeout(qT);qT=setTimeout(draw,150);});
+  draw();
   m.appendChild(disc());
 }
 function delEntry(id){ask('이 기록을 지울까요? 지우면 되돌릴 수 없습니다.','지우기','그만둘래요').then(function(y){if(!y)return;var e=getE(id);if(e){db.entries.splice(db.entries.indexOf(e),1);save();}toast('지웠어요');go('records');});}
