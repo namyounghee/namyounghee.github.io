@@ -527,7 +527,7 @@ function chrome(path){
   top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help']],['기록 모음','records',['records','record','after']],['설정','settings',['settings','install']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive']],['기록 모음','records',['records','record','after']],['설정','settings',['settings','install']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
@@ -583,8 +583,8 @@ function homeBackup(m){
 function homeKakao(m){
   if(!isKakao()||db.set.kakaoOk)return;
   var url=location.href.split('#')[0];
-  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'지금 카톡 속 창에서 열려 있어요'),h('p',{},'여기에 쓴 기록은 사파리나 크롬에서는 보이지 않을 수 있습니다. 오래 쓰실 거라면 다른 브라우저로 열어 주세요.'),
-    h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:'kakaotalk://web/openExternal?url='+encodeURIComponent(url)},'다른 브라우저로 열기')),
+  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'지금 카톡 속 창에서 열려 있어요'),h('p',{},'카톡 속 창과 다른 브라우저(크롬, 삼성 인터넷, 사파리)는 글을 따로 보관합니다.'),h('p',{},'오래 쓰실 분, 전에 다른 브라우저에서 쓰신 분은 아래 단추로 가 주세요.'),
+    h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:extUrl()},'다른 브라우저로 열기')),
     h('p',{class:'hint'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
 }
 /* ===== 홈 화면에 두기 (안내 문장은 로드 초안) ===== */
@@ -631,8 +631,8 @@ function vInstall(m){
   m.appendChild(h('p',{},'안 하셔도 괜찮아요. 받은 주소를 눌러 열면 똑같이 쓰고 기록할 수 있습니다.'));
   m.appendChild(h('p',{},'자주 여는 분은 홈 화면(바탕화면)에 아이콘을 두면 주소를 찾지 않고 바로 열 수 있어요.'));
   if(pf==='kakao'){
-    m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'먼저 다른 브라우저로 열어 주세요'),h('p',{},'지금은 카톡 속 창이라 홈 화면에 둘 수 없어요. 아래 단추를 누르면 이 안내가 다른 브라우저에서 다시 열립니다.'),
-      h('a',{class:'btn',href:'kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]+'#/install')},'다른 브라우저로 열기'),
+    m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'먼저 다른 브라우저로 열어 주세요'),h('p',{},'지금은 카톡 속 창이라 홈 화면에 둘 수 없어요. 아래 단추를 누르면 다른 브라우저에서 아이콘 만들기 안내가 열립니다.'),
+      h('a',{class:'btn',href:extUrl()},'다른 브라우저로 열기'),
       h('p',{class:'hint',style:'margin-top:10px'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
     return;
   }
@@ -664,6 +664,24 @@ function vInstall(m){
   m.appendChild(h('p',{},'휴대폰에서 이 주소를 열면 내 휴대폰에 맞는 순서가 나옵니다.'));
   m.appendChild(btn('주소 복사하기',copyAddr,'ghost'));
   otherGuides(m,null,'휴대폰별 순서');
+}
+/* 카톡 속 창에서 다른 브라우저로 넘어온 사람에게: 다시 오는 길(아이콘)부터 (문장은 로드 초안) */
+function extUrl(){var u=location.href.split('#')[0].split('?')[0];return 'kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?from=kakao');}
+function installNow(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('홈 화면에 추가했습니다');}route();});}
+function vArrive(m){
+  var pf=plat();
+  m.appendChild(h('h1',{},'이제 이 브라우저에서 씁니다'));
+  m.appendChild(h('p',{},'쓴 글은 이 브라우저에 저장됩니다. 창을 닫아도 지워지지 않아요.'));
+  if(isStandalone()){m.appendChild(h('a',{class:'btn',href:'#/'},'쓰러 가기'));return;}
+  if(db.set.instDone){m.appendChild(h('p',{},'홈 화면에 아이콘을 만들었습니다. 다음부터는 그 아이콘을 눌러 열어 주세요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'쓰러 가기'));return;}
+  m.appendChild(h('h2',{},'다시 오는 길 만들어 두기'));
+  m.appendChild(h('p',{},'홈 화면(바탕화면)에 아이콘을 만들어 두면, 창을 닫아도 아이콘만 누르면 바로 돌아옵니다.'));
+  var one=!!instEv&&(pf==='samsung'||pf==='android');
+  if(one){m.appendChild(btn('홈 화면에 아이콘 만들기',installNow));m.appendChild(h('p',{class:'hint',style:'margin-top:10px'},'누르면 ‘설치’를 묻는 창이 떠요. ‘설치’라고 나와도 이 노트의 아이콘이 생기는 겁니다.'));}
+  else if(GUIDE[pf])m.appendChild(GUIDE[pf]());
+  m.appendChild(h('div',{class:'sep'}));
+  m.appendChild(h('p',{class:'hint'},'아이콘을 만들지 않아도 됩니다. 카톡에서 받은 주소를 다시 누르고 ‘다른 브라우저로 열기’를 누르면 이곳으로 와요.'));
+  m.appendChild(btn(one?'아이콘 없이 쓸게요':'쓰러 가기',function(){db.set.arriveNo=true;save();go('');},one?'ghost':''));
 }
 function callRow(){return h('div',{class:'row'},h('a',{class:'btn two',href:'tel:109'},h('span',{},'109'),h('small',{},'자살예방상담 전화하기')),h('a',{class:'btn ghost two',href:'tel:15770199'},h('span',{},'1577-0199'),h('small',{},'정신건강위기상담 전화하기')));}
 function vHelp(m){
@@ -1160,14 +1178,16 @@ function route(){
   else if(a==='record'&&(e=getE(b)))vRecord(m,e);
   else if(a==='settings')vSettings(m);
   else if(a==='install')vInstall(m);
+  else if(a==='arrive')vArrive(m);
   else{m.appendChild(h('h1',{},'찾을 수 없어요'));m.appendChild(h('p',{},'기록이 지워졌거나 주소가 다릅니다.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));}
   }catch(err){m.textContent='';m.appendChild(h('h1',{},'화면을 열지 못했어요'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(window.console)console.error(err);}
   if(route.last!==path){window.scrollTo(0,0);m.classList.remove('fade');void m.offsetWidth;m.classList.add('fade');try{m.focus({preventScroll:true});}catch(er){}}
   route.last=path;
 }
 window.addEventListener('hashchange',route);
+try{if(/[?&]from=kakao/.test(location.search)&&!isKakao()){var showA=!db.set.arriveNo&&!db.set.instDone&&!isStandalone();history.replaceState(null,'',location.pathname+(showA?'#/arrive':'#/'));}}catch(er){}
 applyBig();route();
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install')route();});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 인터넷이 끊겨도 열리게: 이 쪽만 맡는 도우미 파일을 등록해요. 기록은 여전히 어디로도 보내지 않아요. */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/\.html$/.test(location.pathname)){
