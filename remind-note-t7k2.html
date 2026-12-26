@@ -362,7 +362,7 @@ var STUCK=[['“모르겠어요”가 나올 때','“만약 안다면, 뭐라�
 var REVIEW=[['해 본 것','나는 무엇을 해 보았나요?'],['알게 된 것','해 보니 무엇을 알게 되었나요?'],['다음 한 걸음','이번에는 무엇을 해 볼까요?']];
 var WEATHER=['맑음','구름','흐림','비','천둥'];
 var EMO=[['편안하고 기쁠 때',['기쁨','감사','설렘','뿌듯함','고마움','편안함','안도','든든함','즐거움','홀가분함']],['슬프고 아플 때',['서운함','속상함','외로움','허전함','그리움','막막함','실망','아쉬움']],['불안할 때',['걱정','불안','초조함','두려움','긴장','조급함','망설임']],['화가 날 때',['짜증','억울함','답답함','분함','불편함','서러움','질투']],['지쳤을 때',['지침','무기력','공허함','버거움','귀찮음','멍함']],['나를 향할 때',['미안함','부끄러움','죄책감','민망함','자책','아쉬움']]];
-var BODY=['어깨가 뭉쳐요','가슴이 답답해요','목이 메어요','배가 더부룩해요','머리가 무거워요','얼굴이 달아올라요','숨이 얕아요','손이 차가워요'];
+var BODY=['어깨가 뭉쳐요','가슴이 답답해요','목이 메어요','배가 더부룩해요','머리가 무거워요','얼굴이 달아올라요','숨이 얕아요','손이 차가워요','가슴이 따뜻해요','몸이 가벼워요','숨이 편안해요'];
 var DQ=['그 감정은 나에게 무엇을 지켜 달라고 말하고 있나요?','그 순간, 누군가 어떤 말을 해 주었다면 좋았을까요?','그 바람이 채워졌다면, 오늘은 어떤 하루였을까요?','그 바람은 나에게 어떤 것이 중요하다는 뜻일까요?','“모르겠다”는 마음이 든다면, 만약 안다면 뭐라고 답할 것 같나요?','그 바람을 위해 오늘 나에게 해 줄 수 있는 가장 작은 것은?'];
 var KAKAO='https://pf.kakao.com/_BxjFNn',BOOK='https://booking.naver.com/booking/6/bizes/1789776',BLOG='https://blog.naver.com/mindcoaching_123',BRUNCH='https://brunch.co.kr/@nowthanks123';
 var TYPE={coach:'셀프 코칭',diary:'감정 일기',line:'한 줄 기록',week:'일주일 돌아보기'};
@@ -973,7 +973,7 @@ function vHome(m){
   if(!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
   homeStep(m);
   m.appendChild(h('div',{class:'duo'},
-    h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'마음이 흐릿한 날, 10분 감정 일기')),
+    h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'흐린 날도 기쁜 날도, 10분 감정 일기')),
     h('a',{class:'btn big alt',href:'#/coach'},h('b',{},'셀프 코칭'),h('small',{},'지금의 나를 다시 정리하는 30분'))));
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
@@ -1116,6 +1116,7 @@ function vReview(m,e){
 /* ===== 감정 일기 ===== */
 function vDiaryHome(m){
   m.appendChild(h('h1',{},'마음이 흐릿한 날,\n10분 감정 일기'));
+  m.appendChild(h('p',{},'기쁜 날에도 적어 보세요. 좋았던 마음에도 이름이 있습니다.'));
   m.appendChild(h('div',{class:'duo'},
     h('a',{class:'btn big',href:'#/diary/new'},h('b',{},'다섯 칸으로 쓰기'),h('small',{},'10분, 한 장면을 다섯 칸에')),
     h('a',{class:'btn big alt',href:'#/line/new'},h('b',{},'한 줄만 쓰기'),h('small',{},'다섯 칸이 버거운 날은 여기에 한 줄만.'))));
@@ -1163,7 +1164,7 @@ function vDiaryForm(m,w,step,isNew){
     m.appendChild(field('직접 쓰기','',w.f,'body',3));
   }else if(step===4){
     m.appendChild(h('p',{},'이 노트에서 가장 중요한 칸이에요. 감정은 내가 바라는 것이 있다는 신호예요.'));
-    m.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 바라는 것을 적어도 좋아요.',w.f,'want',5));
+    m.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 바라는 것을 적어도 좋아요. 기쁜 날이라면, 무엇이 채워져서 기뻤는지 적어 보세요.',w.f,'want',5));
     var qd=h('details',{class:'box'},h('summary',{},'막히면 코치의 질문 보기'));
     qd.appendChild(h('p',{},'하나만 골라 천천히 물어보세요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.'));
     DQ.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});
