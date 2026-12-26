@@ -324,7 +324,7 @@ function rowsOf(e){
     p('감정 이름과 세기',em+(e.intensity!=null?(em?' · ':'')+'세기 '+e.intensity:''));
     var bd=(e.bodies||[]).join(', ');if((f.body||'').trim())bd+=(bd?'\n':'')+f.body;p('몸의 신호',bd);
     p('감정 아래 바람',f.want);p('나에게 한마디',f.words);
-  }else if(e.type==='line'){var g=e.f||{};p('오늘의 한 장면',g.scene);p('감정 · 세기',(g.emo||'')+(e.intensity!=null?((g.emo||'').trim()?' · ':'')+'세기 '+e.intensity:''));p('그때의 바람',g.want);}
+  }else if(e.type==='line'){var g=e.f||{};p('오늘의 한 장면',g.scene);p('감정 · 세기',(g.emo||'')+(e.intensity!=null?((g.emo||'').trim()?' · ':'')+'세기 '+e.intensity:''));p('감정 아래 바람',g.want);}
   else if(e.type==='week'){var w=e.f||{};p('기간',fmt(e.from,true)+' ~ '+fmt(e.to,true));p('가장 많이 고른 감정 낱말',e.top);p('가장 자주 만난 감정',w.a);p('그 감정이 알려 준 바람',w.b);p('반복된 장면',w.c);p('다음 주 나를 위한 한 가지',w.d);}
   if((e.type==='diary'||e.type==='line')&&e.step&&e.step.text)p('오늘의 작은 한 걸음',e.step.text+(e.step.when?'\n'+e.step.when:'')+(e.step.done?'\n해 봤어요 '+fmt(e.step.done,true):'')+(e.step.note?'\n'+e.step.note:''));
   return r;
@@ -988,7 +988,7 @@ function vDiaryForm(m,w,step,isNew){
     m.appendChild(h('details',{},sm,di));
   }else if(step===2){
     m.appendChild(h('p',{},'그때 내 마음에 이름을 붙인다면?'));
-    m.appendChild(h('p',{class:'hint'},'감정 단어 모음에서 골라도 좋아요. 세기는 0에서 10까지.'));
+    m.appendChild(h('p',{class:'hint'},'감정 단어 모음에서 골라도 좋아요.'));
     var pk=h('p',{class:'picked'});var showPk=function(){pk.textContent=w.emotions.length?'고른 마음: '+w.emotions.join(', '):'';};
     var gd=h('details',{class:'box'},h('summary',{},'감정 단어 모음 펼치기'));
     gd.appendChild(h('p',{class:'big-t'},'“짜증 나”라는 말 아래,\n다른 이름이 있어요'));
@@ -996,7 +996,7 @@ function vDiaryForm(m,w,step,isNew){
     EMO.forEach(function(g){gd.appendChild(h('h3',{},g[0]));gd.appendChild(chips(g[1],w.emotions,function(){[].forEach.call(gd.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',w.emotions.indexOf(c.textContent)>=0?'true':'false');});showPk();keep();}));});
     m.appendChild(gd);m.appendChild(pk);showPk();
     m.appendChild(line1('직접 쓰기',w.f,'emoText'));
-    m.appendChild(h('label',{},'세기 0~10'));m.appendChild(scale(w,'intensity',keep));
+    m.appendChild(h('label',{},'감정의 세기 (0~10)'));m.appendChild(h('p',{class:'hint'},'그 마음이 얼마나 컸는지를 숫자로 고릅니다. 0은 거의 없음, 10은 가장 큼이에요.'));m.appendChild(scale(w,'intensity',keep));
   }else if(step===3){
     m.appendChild(h('p',{},'몸은 마음보다 먼저 알아요.'));
     m.appendChild(h('p',{class:'hint'},'어깨, 가슴, 배, 목. 그때 어디가 반응했나요?'));
@@ -1004,7 +1004,7 @@ function vDiaryForm(m,w,step,isNew){
     m.appendChild(field('직접 쓰기','',w.f,'body',3));
   }else if(step===4){
     m.appendChild(h('p',{},'이 노트에서 가장 중요한 칸이에요. 감정은 내가 바라는 것이 있다는 신호예요.'));
-    m.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','',w.f,'want',5));
+    m.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 바라는 것을 적어도 좋아요.',w.f,'want',5));
     var qd=h('details',{class:'box'},h('summary',{},'막히면 코치의 질문 보기'));
     qd.appendChild(h('p',{},'하나만 골라 천천히 물어보세요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.'));
     DQ.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});
@@ -1044,9 +1044,9 @@ function vLineForm(m,w){
   m.appendChild(h('label',{for:did},'날짜'));m.appendChild(di);
   w.f=w.f||{};
   m.appendChild(field('오늘의 한 장면','',w.f,'scene',2));
-  m.appendChild(field('감정 · 세기','',w.f,'emo',2));
-  m.appendChild(h('label',{},'세기 0~10'));m.appendChild(scale(w,'intensity'));
-  m.appendChild(field('그때의 바람','',w.f,'want',2));
+  m.appendChild(field('감정','',w.f,'emo',2));
+  m.appendChild(h('label',{},'감정의 세기 (0~10)'));m.appendChild(h('p',{class:'hint'},'그 마음이 얼마나 컸는지를 숫자로 고릅니다. 0은 거의 없음, 10은 가장 큼이에요.'));m.appendChild(scale(w,'intensity'));
+  m.appendChild(field('감정 아래 바람','그때 바랐던 것도, 지금 이 순간 바라는 것도 좋습니다.',w.f,'want',2));
   m.appendChild(h('div',{class:'row'},btn('저장하기',function(){saveForm(w,function(x){return x.f.scene||x.f.emo||x.f.want||x.intensity!=null;});})));
   if(getE(w.id))m.appendChild(btn('이 기록 지우기',function(){delEntry(w.id);},'ghost'));
   m.appendChild(disc());
