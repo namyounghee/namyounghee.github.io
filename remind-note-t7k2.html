@@ -209,6 +209,12 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .stamp{width:112px;height:112px;border-radius:50%;margin:6px auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B84A30;border:3px solid #B84A30;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #B84A30;transform:rotate(-10deg)}
 .stamp b{font-size:2.3rem;line-height:1.05}
 .stamp span{font-size:.95rem;font-weight:700}
+.yr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.ym{min-height:50px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;font-size:.95rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:4px 0;cursor:pointer}
+.ym small{font-size:.85rem;font-weight:500;color:var(--mu)}
+.ym.cur{background:var(--dk);border-color:var(--dk);color:#fff}
+.ym.cur small{color:#fff}
+.ym:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -580,17 +586,33 @@ function cheerCheck(a){
   db.set.cheer=key;save();cheerShow(n);
 }
 var calM='';
+function ymAdd(ym,k){var dd=new Date(+ym.slice(0,4),+ym.slice(5,7)-1+k,1);return dd.getFullYear()+'-'+(dd.getMonth()<9?'0':'')+(dd.getMonth()+1);}
+/* 달력 범위: 2026년 12월(또는 첫 기록이 있는 달)부터 내년 12월까지. 해가 바뀌면 끝도 한 해씩 늘어난다 */
+function calRange(){var t=today(),lo='2026-12';db.entries.forEach(function(e){if(!e.draft&&e.date&&e.date.slice(0,7)<lo)lo=e.date.slice(0,7);});if(t.slice(0,7)<lo)lo=t.slice(0,7);return [lo,(+t.slice(0,4)+1)+'-12'];}
 function calBox(){
-  var t=today();if(!calM)calM=t.slice(0,7);
+  var t=today(),now=t.slice(0,7),rg=calRange();if(!calM)calM=now;if(calM<rg[0])calM=rg[0];if(calM>rg[1])calM=rg[1];
   var dm=dayMap(),y=+calM.slice(0,4),mo=+calM.slice(5,7),nd=new Date(y,mo,0).getDate(),lead=(new Date(y,mo-1,1).getDay()+6)%7,cnt=0;
+  function mvTo(ym){calM=ym;route();}
   var g=h('div',{class:'cal'});'월화수목금토일'.split('').forEach(function(x){g.appendChild(h('small',{'aria-hidden':'true'},x));});
   for(var i=0;i<lead;i++)g.appendChild(h('span',{}));
   for(var d=1;d<=nd;d++){(function(d){var ds=calM+'-'+(d<10?'0':'')+d,es=dm[ds];
     if(es){cnt++;es.sort(function(p,q){return (q.created||0)-(p.created||0);});g.appendChild(h('a',{class:'d on'+(ds===t?' td':''),href:'#/record/'+es[0].id,'aria-label':mo+'월 '+d+'일, 기록 '+es.length+'편 보기'},String(d)));}
     else g.appendChild(h('span',{class:'d'+(ds===t?' td':'')},String(d)));})(d);}
-  function mv(k){var dd=new Date(y,mo-1+k,1);calM=dd.getFullYear()+'-'+(dd.getMonth()<9?'0':'')+(dd.getMonth()+1);route();}
-  var hd=h('div',{class:'calh'},h('button',{class:'lnk',type:'button',onclick:function(){mv(-1);}},'‹ 이전 달'),h('b',{},y+'년 '+mo+'월'),calM<t.slice(0,7)?h('button',{class:'lnk',type:'button',onclick:function(){mv(1);}},'다음 달 ›'):h('span',{style:'min-width:84px'}));
-  return h('div',{class:'card hl'},h('h2',{style:'margin:0 0 6px'},'도장 달력'),hd,g,h('p',{class:'hint',style:'margin:10px 0 0'},(calM===t.slice(0,7)?'이번 달에 ':mo+'월에 ')+cnt+'일 적었어요. 도장을 누르면 그날 기록이 열립니다.'));
+  var hd=h('div',{class:'calh'},calM>rg[0]?h('button',{class:'lnk',type:'button',onclick:function(){mvTo(ymAdd(calM,-1));}},'‹ 이전 달'):h('span',{style:'min-width:84px'}),h('b',{},y+'년 '+mo+'월'),calM<rg[1]?h('button',{class:'lnk',type:'button',onclick:function(){mvTo(ymAdd(calM,1));}},'다음 달 ›'):h('span',{style:'min-width:84px'}));
+  var say=calM>now?'아직 오지 않은 달입니다. 그날이 오면 여기에 도장이 찍혀요.':(calM===now?'이번 달에 ':mo+'월에 ')+cnt+'일 적었어요.'+(cnt?' 도장을 누르면 그날 기록이 열립니다.':'');
+  var box=h('div',{class:'card hl'},h('h2',{style:'margin:0 0 6px'},'도장 달력'),hd,g,h('p',{class:'hint',style:'margin:10px 0 0'},say));
+  if(calM!==now)box.appendChild(h('button',{class:'lnk',type:'button',style:'padding-left:0',onclick:function(){mvTo(now);}},'이번 달로 돌아가기'));
+  box.appendChild(h('h3',{style:'margin-top:14px'},y+'년 한눈에 보기'));
+  var yg=h('div',{class:'yr',role:'group','aria-label':y+'년 달마다 적은 날 수'});
+  for(var k=1;k<=12;k++){(function(k){var ym=y+'-'+(k<10?'0':'')+k,c=0;for(var key in dm)if(key.slice(0,7)===ym)c++;
+    var b=h('button',{class:'ym'+(ym===calM?' cur':''),type:'button','aria-pressed':ym===calM?'true':'false','aria-label':k+'월, '+(c?c+'일 적음':'적은 날 없음')},h('span',{},k+'월'),h('small',{},c?c+'일':'·'));
+    if(ym<rg[0]||ym>rg[1])b.disabled=true;else b.addEventListener('click',function(){mvTo(ym);});yg.appendChild(b);})(k);}
+  box.appendChild(yg);
+  var yb=h('div',{class:'calh',style:'margin-top:6px'});var py=(y-1)+'-12',ny=(y+1)+'-01';
+  yb.appendChild(py>=rg[0]?h('button',{class:'lnk',type:'button',onclick:function(){mvTo(py);}},'‹ '+(y-1)+'년'):h('span',{}));
+  yb.appendChild(ny<=rg[1]?h('button',{class:'lnk',type:'button',onclick:function(){mvTo(ny);}},(y+1)+'년 ›'):h('span',{}));
+  box.appendChild(yb);
+  return box;
 }
 function homeWeek(m){
   if(!db.entries.some(function(e){return !e.draft;}))return;
