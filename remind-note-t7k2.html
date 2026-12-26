@@ -168,7 +168,7 @@ details.mon .li:last-child{border-bottom:0}
 .by{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--dk);border-radius:22px;text-decoration:none;color:var(--tx);min-height:56px}
 .by img,.whohead img{border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:var(--soft)}
 .by img{width:56px;height:56px}
-.whohead img{width:72px;height:72px}
+.whohead img{width:88px;height:88px}
 .by .tx{flex:1;min-width:0;line-height:1.45}
 .by b{display:block;color:var(--dk);font-size:1.05rem}
 .by .cr{display:block;color:var(--mu);font-size:.95rem}
@@ -180,6 +180,18 @@ details.mon .li:last-child{border-bottom:0}
 .word.top p{font-size:1.05rem;line-height:1.65;margin:2px 0}
 .word.top .sig{margin-top:4px}
 .ws{display:inline-block;text-wrap:balance}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chips2 span{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:3px 11px;font-size:.92rem;color:var(--dk);font-weight:600}
+.motto{font-size:1.28rem;font-weight:650;line-height:1.5;color:var(--dk);margin:18px 0 4px}
+.duo>.btn.big.tile{min-height:112px;background:#fff;border-color:#fff}
+.duo>.btn.big.tile b{font-size:1.05rem}
+ul.ck{list-style:none;padding:0;margin:4px 0}
+ul.ck li{position:relative;padding:7px 0 7px 28px}
+ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height:6px;border-left:2.5px solid var(--dk);border-bottom:2.5px solid var(--dk);transform:rotate(-45deg)}
+.pg{margin:4px 0 18px}
+.pg>div{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid var(--ln)}
+.pg b{color:var(--dk)}
+.pg span{color:var(--mu)}
 </style>
 </head>
 <body>
@@ -668,34 +680,26 @@ function copyAddr(){var u=location.href.split('#')[0];var no=function(){toast('�
 function otherGuides(m,skip,title,keys){m.appendChild(h('h2',{},title));(keys||['samsung','android','ios','ios2']).forEach(function(k){if(k===skip)return;m.appendChild(h('details',{},h('summary',{},GNAME[k]),GUIDE[k]()));});}
 function iconShow(text){return h('div',{class:'appicon'},h('img',{src:'https://namyounghee.github.io/assets/icon-192.png',alt:'',width:'60',height:'60',onerror:function(){this.style.display='none';}}),h('div',{},h('b',{},'리마인드 노트'),h('span',{},text)));}
 var ICON_WHERE='홈 화면에 안 보이면 맨 마지막 쪽이나 앱 목록에서 ‘리마인드 노트’를 찾아 보세요.';
-function coachCards(m){
-  var rd=h('div',{class:'card'});rd.appendChild(h('p',{class:'big-t'},'코치의 글 읽기'));
-  rd.appendChild(alink('네이버 블로그에서 글 읽기',BLOG,'soft'));rd.appendChild(h('div',{style:'height:10px'}));
-  rd.appendChild(alink('브런치에서 에세이 읽기',BRUNCH,'ghost'));
-  m.appendChild(rd);
-  var co=h('div',{class:'card'});
-  co.appendChild(h('p',{class:'lab'},'RE:mind 코칭센터 대표 코치'));co.appendChild(h('p',{class:'big-t'},'마음코치 남영희'));
-  co.appendChild(h('p',{},'초등학생 두 아이를 키우는 엄마이자 라이프 코치입니다. 코치이지만 집에서는 여전히 서툰 [아마추어 엄마]이기도 하고요. 빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'));
-  ['국제코칭연맹(ICF) PCC · 한국코치협회 전문코치(KPC)','코칭 수련 1,500시간 이상','KAC·KPC 시험 대비 멘토코치','MBTI 전문강사 · 국제공인 NLP Practitioner','전) 한양대·동덕여대 취업·진로 코치','상담심리지도사 1급 · 직업상담사 2급','공저 『오늘도 나를 보다』 『행복이라 말해요』'].forEach(function(s){co.appendChild(h('p',{style:'margin:2px 0'},s));});
-  m.appendChild(co);
-  var jt=h('div',{class:'card'});
-  jt.appendChild(h('p',{class:'big-t'},'이럴 땐 코치와 함께해 보세요'));
-  ['같은 질문 앞에서 몇 주째 같은 자리를 맴돌 때','답은 알 것 같은데 결정을 계속 미루고 있을 때','한 걸음은 뗐는데 이어지지 않을 때','내 이야기를 끝까지 들어 줄 사람이 필요할 때'].forEach(function(s){jt.appendChild(h('p',{style:'margin:4px 0'},s));});
-  jt.appendChild(h('h3',{},'1:1 라이프 코칭'));jt.appendChild(h('p',{},'ZOOM 또는 전화, 1회 60분, 매회 코칭 일지'));
-  jt.appendChild(h('h3',{},'엄마 감정 그룹코칭 RE:Birth'));jt.appendChild(h('p',{},'4주, 기수당 5명'));
-  jt.appendChild(h('h3',{},'코치 더 코치'));jt.appendChild(h('p',{},'KAC·KPC 실기 준비 멘토 코칭'));
-  jt.appendChild(h('div',{style:'height:8px'}));
-  jt.appendChild(alink('1:1 라이프 코칭 신청과 자세한 안내',BOOK,'soft'));jt.appendChild(h('div',{style:'height:10px'}));
-  jt.appendChild(alink('카카오톡 채널 ‘리마인드 마음코칭’',KAKAO,'ghost'));
-  m.appendChild(jt);
-}
 var CRED='국제코칭연맹(ICF) PCC · 한국코치협회 KPC';
 function coachPic(n){return h('img',{src:'https://namyounghee.github.io/assets/coach-namyounghee.jpg',alt:'',width:String(n),height:String(n),onerror:function(){this.style.display='none';}});}
 function coachBy(){return h('a',{class:'by',href:'#/who'},coachPic(56),h('span',{class:'tx'},h('b',{},'마음코치 남영희'),h('span',{class:'cr'},CRED),h('span',{class:'go'},'코치 소개 · 글 · 1:1 코칭 안내')),h('span',{class:'ar','aria-hidden':'true'},'›'));}
+function tile(t,s,href){return h('a',{class:'btn big tile',href:href,target:'_blank',rel:'noopener noreferrer'},h('b',{},t),h('small',{},s));}
 function vWho(m){
-  m.appendChild(h('div',{class:'whohead'},coachPic(72),h('div',{},h('h1',{style:'margin:0'},'마음코치 남영희'),h('p',{class:'hint',style:'margin:2px 0 0'},CRED))));
-  m.appendChild(h('p',{},'남의 기준 말고, 내 답을 찾는 라이프코칭'));
-  coachCards(m);
+  m.appendChild(h('div',{class:'whohead'},coachPic(88),h('div',{},h('p',{class:'lab'},'RE:mind 코칭센터 대표 코치'),h('h1',{style:'margin:0'},'마음코치 남영희'))));
+  m.appendChild(h('div',{class:'chips2'},h('span',{},'국제코칭연맹(ICF) PCC'),h('span',{},'한국코치협회 KPC'),h('span',{},'코칭 수련 1,500시간 이상')));
+  m.appendChild(h('p',{class:'motto'},'남의 기준 말고,\n내 답을 찾는 라이프코칭'));
+  var co=h('div',{class:'word',style:'margin:14px 0 6px'},h('p',{},'초등학생 두 아이를 키우는 엄마이자 라이프 코치입니다. 코치이지만 집에서는 여전히 서툰 [아마추어 엄마]이기도 하고요. 빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'));
+  var dt=h('details',{style:'margin-top:10px'},h('summary',{},'이력 자세히 보기'));
+  ['국제코칭연맹(ICF) PCC · 한국코치협회 전문코치(KPC)','코칭 수련 1,500시간 이상','KAC·KPC 시험 대비 멘토코치','MBTI 전문강사 · 국제공인 NLP Practitioner','전) 한양대·동덕여대 취업·진로 코치','상담심리지도사 1급 · 직업상담사 2급','공저 『오늘도 나를 보다』 『행복이라 말해요』'].forEach(function(s){dt.appendChild(h('p',{style:'margin:2px 0;font-size:1rem'},s));});co.appendChild(dt);
+  m.appendChild(co);
+  m.appendChild(h('h2',{},'코치의 글'));
+  m.appendChild(h('div',{class:'duo'},tile('블로그 읽기','하루\u00a0독서 · 마음\u00a0글쓰기 · 성장\u00a0노트',BLOG),tile('브런치 읽기','에세이 《전문코치이지만 엄마는\u00a0아마추어》',BRUNCH)));
+  m.appendChild(h('h2',{},'이럴 땐 코치와 함께해 보세요'));
+  var ul=h('ul',{class:'ck'});['같은 질문 앞에서 몇 주째 같은 자리를 맴돌 때','답은 알 것 같은데 결정을 계속 미루고 있을 때','한 걸음은 뗐는데 이어지지 않을 때','내 이야기를 끝까지 들어 줄 사람이 필요할 때'].forEach(function(s){ul.appendChild(h('li',{},s));});m.appendChild(ul);
+  m.appendChild(h('h2',{},'함께하는 방법'));
+  var pg=h('div',{class:'pg'});[['1:1 라이프 코칭','ZOOM 또는 전화, 1회 60분, 매회 코칭 일지'],['엄마 감정 그룹코칭 RE:Birth','4주, 기수당 5명'],['코치 더 코치','KAC·KPC 실기 준비 멘토 코칭']].forEach(function(x){pg.appendChild(h('div',{},h('b',{},x[0]),h('span',{},x[1])));});m.appendChild(pg);
+  m.appendChild(alink('1:1 라이프 코칭 신청과 자세한 안내',BOOK,'pri'));m.appendChild(h('div',{style:'height:10px'}));
+  m.appendChild(alink('카카오톡 채널 ‘리마인드 마음코칭’',KAKAO,'ghost'));
   m.appendChild(disc());
 }
 function vInstall(m){
@@ -1280,12 +1284,11 @@ function vSettings(m){
   m.appendChild(h('h2',{},'홈 화면에 바로가기 아이콘 만들기'));
   m.appendChild(h('p',{class:'hint'},isStandalone()?'지금 홈 화면의 아이콘으로 들어와 계십니다.':'안 해도 똑같이 쓸 수 있습니다. 자주 여는 분만 해 두세요.'));
   if(!isStandalone())m.appendChild(h('a',{class:'btn ghost',href:'#/install'},'아이콘 만드는 법 보기'));
-  m.appendChild(h('h2',{},'안내와 코치 소개'));
+  m.appendChild(h('h2',{},'안내'));
   m.appendChild(h('p',{},'이 기록은 내 휴대폰에만 저장돼요'));
   m.appendChild(h('p',{class:'hint'},'이 노트는 개인 용도로 자유롭게 쓰실 수 있어요. 다른 곳에 옮기거나 판매하는 것은 삼가 주세요.'));
   m.appendChild(h('a',{class:'btn ghost',href:'#/coach-intro/0/view'},'셀프 코칭 여는 글과 쓰는 법'));m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(h('a',{class:'btn ghost',href:'#/diary-guide'},'감정 일기 쓰는 법과 예시'));
-  coachCards(m);
   m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터'));
   m.appendChild(disc());
 }
