@@ -689,7 +689,7 @@ function vDiaryHello(m){
   m.appendChild(btn('쓰러 가기',function(){db.set.dHello=true;save();route();}));
 }
 /* 인사 아래 한 줄, 내가 나에게 한 말: 로드 초안 문장 포함 */
-function helloSub(){var l=recentLogs(0);if(!l.length)return '';var g=diffDays(l[0].date,today());return g<=0?'오늘의 마음을 적어 두셨네요.':g<=2?'다시 오셨네요. 반갑습니다.':'오랜만입니다. 쉬었다 와도 괜찮아요.';}
+function helloSub(){var ds=Object.keys(dayMap()).filter(function(d){return d<=today();}).sort();if(!ds.length)return '';var g=diffDays(ds[ds.length-1],today());return g<=0?'오늘의 마음을 적어 두셨네요.':g<=2?'다시 오셨네요. 반갑습니다.':'오랜만입니다. 쉬었다 와도 괜찮아요.';}
 function homeMine(m){var e=recentLogs(0).filter(function(x){return x.f&&(x.f.words||'').trim();})[0];if(!e)return;
   m.appendChild(h('div',{class:'mine',style:'padding:14px 18px;border-radius:22px;margin:0 0 18px'},h('p',{class:'lab'},fmt(e.date)+', 내가 나에게 한 말'),h('p',{style:'font-size:1.08rem'},e.f.words.trim())));}
 /* ===== 기록 지키기, 카톡 속 창, 도움 받을 곳 ===== */
@@ -898,10 +898,11 @@ function tone(kind,sec,gap){
     if(!actx)return;
     if(!(bowls['in']&&bowls['out'])){toneSynth(kind);return;}
     var now=actx.currentTime+0.03;
-    var list=kind==='in'?[['in',0]]:kind==='out'?[['out',0]]:[['out',0],['out',2.4]];
+    /* 한 숨에 한 번: 들이쉴 때 낮은 싱잉볼(녹음이 더 긴 쪽)을 치고, 녹음 끝까지 저절로 잦아들게 둔다 */
+    var list=kind==='in'?[['out',0]]:kind==='out'?[['out',0]]:[['out',0],['out',2.4]];
     list.forEach(function(x){
       var B=BOWL[x[0]],buf=bowls[x[0]],t0=now+x[1];
-      var ph=kind==='end'?6:(sec||B.hold);
+      var ph=kind==='end'?6:kind==='in'?60:(sec||B.hold);
       var dur=Math.min(buf.duration-B.off-0.1,ph+3.6);var hold=Math.min(ph,dur-1.5);
       var s=actx.createBufferSource();s.buffer=buf;var g=actx.createGain();
       g.gain.setValueAtTime(B.gain,t0);g.gain.setValueAtTime(B.gain,t0+hold);
@@ -935,7 +936,7 @@ function vBreath(m){
   eyeBox.appendChild(pc);
   eyeBox.appendChild(h('p',{class:'hint'},'들이쉬기 '+P.i+'초, 내쉬기 '+P.o+'초이고, 사이사이 '+P.r+'초씩 쉬어 갑니다. 내 숨에 맞는 빠르기를 골라 주세요. 숨이 차면 더 빠른 쪽으로 바꾸면 돼요.'));
   eyeBox.appendChild(h('div',{class:'bowlrow'},h('button',{class:'chip',type:'button','aria-pressed':eyes?'true':'false',onclick:function(){stop();db.set.eyes=!eyes;save();if(db.set.eyes&&soundOn())loadBowls(function(){tone('in');});route();}},eyes?'싱잉볼 소리로 알려 주기 켜짐':'싱잉볼 소리로 알려 주기')));
-  eyeBox.appendChild(h('p',{class:'hint'},eyes?'높은 싱잉볼 소리에 들이쉬고, 낮은 소리에 내쉽니다. 소리가 잦아드는 동안은 잠시 쉬어 가요. 끝나면 두 번 울려요. 소리가 안 들리면 휴대폰의 미디어 소리를 키워 주세요.':'켜면 숨이 바뀔 때마다 싱잉볼이 울립니다. 화면을 보지 않고 눈을 감은 채 따라 할 수 있어요.'));
+  eyeBox.appendChild(h('p',{class:'hint'},eyes?'싱잉볼이 울리면 들이쉬고, 소리가 잦아드는 것을 따라 길게 내쉽니다. 한 숨에 한 번만 울려요. 끝나면 두 번 울립니다. 소리가 안 들리면 휴대폰의 미디어 소리를 키워 주세요.':'켜면 숨을 들이쉴 때마다 싱잉볼이 한 번 울립니다. 화면을 보지 않고 눈을 감은 채 따라 할 수 있어요.'));
   if(eyes){try{var AC0=window.AudioContext||window.webkitAudioContext;if(AC0&&!actx)actx=new AC0();loadBowls();}catch(er){}}
   var n=0;
   function awake(on){try{if(on){if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(w){wakeL=w;},function(){});}else if(wakeL){wakeL.release();wakeL=null;}}catch(er){}}
@@ -950,7 +951,7 @@ function vBreath(m){
     var s=STEPS[i];
     if(!RM)ball.style.transitionDuration=s[2]+'s';
     ball.className='ball '+s[0];lab.textContent=s[1];
-    if(eyes)tone(s[0],s[2],P.r);
+    if(eyes&&s[0]==='in')tone('in');
     breathT=setTimeout(function(){lab.textContent=s[3];breathT=setTimeout(function(){run(i+1);},P.r*1000);},s[2]*1000);
   }
   function cyc(){
