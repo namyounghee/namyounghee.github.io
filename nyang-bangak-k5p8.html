@@ -221,6 +221,31 @@ body[data-w=me] .dots i.y{background:var(--c)}
 .gbar{display:block;height:12px;background:#ECE9F4;border-radius:9px;margin:6px 0 4px;overflow:hidden}
 .gbar i{display:block;height:100%;border-radius:9px}
 .duel:disabled{cursor:default}
+.askb{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:5px 20px 5px 8px;min-height:52px;font-weight:900;box-shadow:0 5px 0 var(--edge);color:var(--ink);margin:10px 0 4px;max-width:100%}
+.askb:active{transform:translateY(5px);box-shadow:none}
+.whyb{display:block;width:100%;background:#FFF3B8;border-radius:16px;min-height:50px;font-weight:900;margin-top:12px;padding:8px 14px}
+.dex>button{color:var(--ink)}
+#talk{position:fixed;inset:0;z-index:12;background:linear-gradient(rgba(43,37,64,.35),rgba(43,37,64,.82));display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);cursor:pointer;animation:fadein .2s}
+@keyframes fadein{from{opacity:0}}
+.tin{width:100%;max-width:640px;margin:0 auto;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+.tac{display:flex;align-items:flex-end;justify-content:space-between;padding:0 6px;gap:8px}
+.tme{flex:none;margin-bottom:-14px;animation:nod .5s ease-in-out 3}
+@keyframes nod{50%{transform:translateY(-6px)}}
+.tar{margin-bottom:16px;display:grid;place-items:center;min-width:0;animation:pop .3s}
+.tar.cd{flex:0 1 205px;background:#fff;border-radius:24px;padding:7px}
+.tar svg{max-width:100%}.hs{display:flex;gap:3px;background:#fff;border-radius:99px;padding:12px 14px}
+.tbx{position:relative;background:#FFFDF2;border-radius:32px;padding:32px 24px 18px;min-height:182px;box-shadow:0 7px 0 rgba(0,0,0,.25);display:flex;flex-direction:column}
+.tnm{position:absolute;left:22px;top:-19px;background:var(--c);color:var(--ct);font-weight:900;border-radius:99px;padding:6px 20px;transform:rotate(-3deg);box-shadow:0 4px 0 var(--cd)}
+.tt{font-weight:800;font-size:1.1em;line-height:1.6;min-height:4.8em}
+.srt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tnx{align-self:flex-end;display:flex;align-items:center;gap:7px;background:#FF5C86;color:#fff;font-weight:900;border-radius:99px;min-height:46px;padding:6px 18px;animation:hop 1.6s infinite}
+.tnx[hidden]{display:none}
+.tc{display:flex;flex-wrap:wrap;gap:9px}.tc button{background:var(--yel);border-radius:99px;font-weight:900;min-height:48px;padding:8px 17px;box-shadow:0 4px 0 #D9B100}
+.tc button[data-g=""]{background:#E9E5F5;box-shadow:0 4px 0 #C9C2DD}
+.ch .tt{min-height:0;margin-bottom:12px}
+.tsk{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));background:#fff;border-radius:99px;font-weight:800;min-height:46px;padding:6px 18px}
+@media (max-height:700px){.tme svg{width:104px;height:auto}.tar>svg{width:96px;height:auto}.tar.cd{flex-basis:130px}.tc button{min-height:44px;padding:6px 13px}}
+@media (max-height:460px){.tme{display:none}.tar{margin:0 0 22px auto}.tar.cd{flex:0 0 130px}.tac{min-height:20px}.tbx{min-height:0;padding:26px 20px 12px}.tt{min-height:3.2em}.tsk{z-index:2}}
 .padc{background:#fff;border-radius:24px;margin-top:16px;box-shadow:0 5px 0 var(--edge);color:var(--ink);--fg:#2B2540;--fgs:#4B4563}
 .padh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;min-height:76px}
 .padh img{border-radius:13px;flex:none}
@@ -231,7 +256,8 @@ body[data-w=me] .dots i.y{background:var(--c)}
 .padn{background:#FFF3B8;border-radius:14px;padding:10px 13px;font-weight:700}
 /* ---------- 패드 ---------- */
 @media (min-width:700px) and (min-height:560px){
- #app,.toast{zoom:var(--z)}
+ #app,.toast,.tin,.tsk{zoom:var(--z)}
+ .tt{font-size:1.24em}.tin{max-width:660px}.tbx{padding:36px 30px 20px}
  :root{--z:1.22}
  #app{max-width:620px;min-height:calc(100vh / var(--z));padding-top:env(safe-area-inset-top)}
  .who{grid-template-columns:1fr 1fr}
@@ -881,7 +907,7 @@ const MIS={'3':['로봇 말투로 "밥. 주세요. 삐빅." 하고 말하기','�
 '5':['가족에게 넌센스 퀴즈를 내서 웃기기','내 방을 집 파는 광고처럼 소개하기','오늘 하루를 영화 예고편 세 줄로 쓰기','안 쓰던 손으로 내 이름 쓰기','부모님께 "초등학생 때 제일 웃긴 일" 취재하기','냉장고 속 재료로 세상에 없는 메뉴 이름 짓기','플랭크 30초 하면서 웃지 않기','외계인에게 "숙제"가 무엇인지 설명하기','가족 말투 하나를 흉내 내고 누군지 맞히게 하기','미래의 나에게 세 줄 편지 쓰기','속담 하나를 몸짓으로만 표현해서 맞히게 하기','집안일 하나를 첩보원처럼 몰래 끝내기','내 물건 하나의 자서전 두 문장 쓰기(예: 나는 지우개다)','10분 동안 "진짜?"라는 말 안 쓰기']};
 
 /* ---------- 계산 도우미 ---------- */
-function fix(p){['checks','mood','review','quiz','math','vids','sum','quoteSeen','myQuote','earn','wear','own','mis'].forEach(k=>{if(!p[k])p[k]={}});p.habits=p.habits||[];p.plan=p.plan||[];p.spent=p.spent||0;p.lab=p.lab||{ok:{},w:{},d:{}};p.kind=kd(p);const RN={'이불귀신':'이불콕 깨비','양말괴물':'양말 깨비','편식대왕':'골라 먹깨비','포기 슬라임':'흐물 슬라임'},RB={'정리를 잘 안 해요':'정리가 어려워요','싫어하는 반찬은 안 먹어요':'안 먹고 싶은 반찬이 있어요'};p.habits.forEach(x=>{if(RN[x.nick])x.nick=RN[x.nick];if(RB[x.bad])x.bad=RB[x.bad];if(x.fr==='한입대왕')x.fr='한입 먹깨비'});if(!COLORS[p.color])p.color='하늘'}
+function fix(p){['checks','mood','review','quiz','math','vids','sum','quoteSeen','myQuote','earn','wear','own','mis'].forEach(k=>{if(!p[k])p[k]={}});p.habits=p.habits||[];p.plan=p.plan||[];p.spent=p.spent||0;p.seen=p.seen||{};p.lab=p.lab||{ok:{},w:{},d:{}};p.kind=kd(p);const RN={'이불귀신':'이불콕 깨비','양말괴물':'양말 깨비','편식대왕':'골라 먹깨비','포기 슬라임':'흐물 슬라임'},RB={'정리를 잘 안 해요':'정리가 어려워요','싫어하는 반찬은 안 먹어요':'안 먹고 싶은 반찬이 있어요'};p.habits.forEach(x=>{if(RN[x.nick])x.nick=RN[x.nick];if(RB[x.bad])x.bad=RB[x.bad];if(x.fr==='한입대왕')x.fr='한입 먹깨비'});if(!COLORS[p.color])p.color='하늘'}
 const wins=h=>Object.keys(h.wins||{}).length;
 const active=p=>p.habits.filter(h=>!h.grad);
 function dayStat(p,d){const ch=p.checks[d]||{};return{done:p.plan.filter(i=>ch[i.id]).length,total:p.plan.length}}
@@ -900,7 +926,7 @@ function render(){const p0=P();if(p0)fix(p0);const c=COLORS[(p0&&p0.color)||'하
  const w=!DB.current?'home':!p0.setup?'today':({plan:'today',review:'log',settings:'log',habit:'me',breath:'me'}[V.sub]||V.sub||V.tab);
  if(document.body.dataset.w!==w){document.body.dataset.w=w;document.getElementById('deco').innerHTML=deco(w)}
  const app=document.getElementById('app');if(!DB.current){app.innerHTML=vWho();return}if(!p0.setup){app.innerHTML=vSetup(p0);return}
- app.innerHTML=V.sub?SUB[V.sub](p0):({today:vToday,me:vMe,play:vPlay,log:vLog}[V.tab])(p0)+nav()}
+ app.innerHTML=V.sub?SUB[V.sub](p0):({today:vToday,me:vMe,play:vPlay,log:vLog}[V.tab])(p0)+nav();firstTalk()}
 function nav(){return '<nav class="nav"><div>'+[['today','<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">'+IC.home+'</svg>','오늘'],['me',mon('blob',32),'깨비 도감'],['play',ROCK(32),'놀이터'],['log',NEWS(32),'내 신문']].map(x=>'<button data-a="tab" data-v="'+x[0]+'" class="'+(V.tab===x[0]?'on':'')+'"'+(V.tab===x[0]?' aria-current="page"':'')+'>'+x[1]+x[2]+'</button>').join('')+'</div></nav>'}
 const back=l=>'<button class="back" data-a="back">‹ '+(l||'돌아가기')+'</button>';
 const fishB=p=>'<button class="fish" data-a="go" data-v="shop" aria-label="생선 '+fishN(p)+'마리, 짝꿍 방 열기">'+FISH(30)+fishN(p)+'</button>';
@@ -915,7 +941,7 @@ function vSetup(p){const lv=p.level,f=V.f||(V.f={name:'',color:lv==='3'?'하늘'
 function vToday(p){const d=today(),ch=p.checks[d]||{},st=dayStat(p,d),lv=p.level,h=new Date().getHours(),all=st.total>0&&st.done===st.total,mo=p.mood[d];
  const msg=V.say||(all?(lv==='3'?'도장 다 찍었다냥! 오늘은 내가 집사 발을 닦아 주겠다냥. …말만 그렇다냥.':'전부 끝냈냥? 집사, 혹시 천재냥? 오늘은 내 방석을 5분 빌려준다냥.'):st.done?pick(['벌써 '+st.done+'개다냥! '+(st.total-st.done)+'개 남았다냥.','도장 '+st.done+'개! 나는 오늘 0개다냥. 존경한다냥.'],rng(st.done)):HI[lv][h<5||h>=22?'nt':h<12?'am':h<18?'pm':'ev']);
  const left=dleft(p),dt=new Date(),dk=h<6||h>=19,pals=p.habits.filter(x=>x.grad).slice(-3);const BC={morning:'#FFE58A',day:'#B5E6FF',evening:'#DCCBFF'},BI={morning:IC.sun,day:IC.ball,evening:'<path d="M30 5A20 20 0 1 0 43 32A17 17 0 0 1 30 5Z" fill="#FFE14D" '+S+'/>'};
- let o='<div class="two"><div class="tl"><div class="scene '+(dk?'dk':'')+'">'+sceneBg(h)+'<div class="top"><div><h1>'+esc(p.name)+' 집사</h1><p class="sub">'+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 '+'일월화수목금토'[dt.getDay()]+'요일, '+(left>0?'개학까지 '+left+'밤':'개학했어요')+'</p></div>'+fishB(p)+'</div><div class="say" id="say">'+esc(V.say?msg:tk(msg))+'</div><div class="cast"><button class="catbtn" data-a="poke" aria-label="짝꿍 쓰다듬기">'+me(all?'happy':mo!=null?MOODS[mo][0]:st.done?'smug':'normal',112)+'</button><div class="pals">'+pals.map(x=>mon(x.k,62,0,true)).join('')+'</div></div></div>'+
+ let o='<div class="two"><div class="tl"><div class="scene '+(dk?'dk':'')+'">'+sceneBg(h)+'<div class="top"><div><h1>'+esc(p.name)+' 집사</h1><p class="sub">'+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 '+'일월화수목금토'[dt.getDay()]+'요일, '+(left>0?'개학까지 '+left+'밤':'개학했어요')+'</p></div>'+fishB(p)+'</div><div class="say" id="say">'+esc(V.say?msg:tk(msg))+'</div><div class="cast"><button class="catbtn" data-a="poke" aria-label="짝꿍 쓰다듬기">'+me(all?'happy':mo!=null?MOODS[mo][0]:st.done?'smug':'normal',112)+'</button><div class="pals">'+pals.map(x=>mon(x.k,62,0,true)).join('')+'</div></div></div>'+askB(p)+
  '<div class="sec">지금 내 기분은 어떤 얼굴?</div><div class="mood">'+MOODS.map((m,i)=>'<button data-a="mood" data-v="'+i+'" style="background:'+['#FFE14D','#9BE8A8','#E3DDF0','#A5D8FF','#FFA8A0'][i]+'" class="'+(mo===i?'on':'')+'" aria-pressed="'+(mo===i)+'">'+catHead(m[0],50)+m[1]+'</button>').join('')+'</div></div><div class="tr"><div class="sec">오늘 약속<small>도장 '+st.done+' / '+st.total+'</small></div><div class="prog"><i style="width:'+(st.total?st.done/st.total*100:0)+'%"></i></div>';
  BLOCKS.forEach(([k,l])=>{const its=p.plan.filter(i=>i.b===k);if(its.length)o+='<div class="blk"><h3><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">'+BI[k]+'</svg>'+l+'</h3>'+its.map(i=>'<button class="item '+(ch[i.id]?'done':'')+'" data-a="check" data-v="'+i.id+'" aria-pressed="'+!!ch[i.id]+'"><span class="ic" style="background:'+BC[k]+'">'+ico(i.t)+'</span><span class="t">'+esc(i.t)+(i.time?'<span class="tm">'+esc(i.time)+'</span>':'')+'</span><span class="ck">'+PAW(28,ch[i.id]?'var(--c)':'#C9C4D8')+'</span></button>').join('')+'</div>'});
  const hs=active(p).filter(x=>x.onToday);
@@ -929,12 +955,12 @@ function vReview(p){const r=V.rv||(V.rv=Object.assign({star:0,good:'',bad:'',tmr
  return back('오늘')+'<h1>오늘의 기자는 바로 나</h1><p class="sub">'+(l?'한 줄이면 돼요. 말로 하고 어른이 적어 줘도 좋아요.':'솔직한 기사가 제일 재미있어요. 한 줄도 괜찮습니다.')+'</p><label class="lb" for="rv-good">오늘의 특종: 내가 잘한 일</label><textarea class="field" id="rv-good" placeholder="'+(l?'예: 이불을 혼자 갰다! 이불도 놀람':'예: 수학 3쪽 완료, 연필심이 먼저 항복')+'">'+esc(r.good)+'</textarea><label class="lb" for="rv-bad">오늘의 사고: 삐끗한 일</label><textarea class="field" id="rv-bad" placeholder="'+(l?'예: 양말 한 짝이 사라짐':'예: 영상 한 편이 다섯 편으로 늘어난 사건')+'">'+esc(r.bad)+'</textarea><label class="lb" for="rv-tmr">내일 예고: 하나만 바꾼다면</label><textarea class="field" id="rv-tmr" placeholder="'+(l?'예: 양말을 벗자마자 빨래통으로':'예: 타이머 먼저 맞추고 시작')+'">'+esc(r.tmr)+'</textarea><label class="lb">오늘 하루는 생선 몇 마리?</label><div class="stars">'+[1,2,3,4,5].map(n=>'<button data-a="star" data-v="'+n+'" class="'+(r.star>=n?'on':'')+'" aria-label="생선 '+n+'마리">'+FISH(44)+'</button>').join('')+'</div><div style="margin-top:20px"><button class="btn" data-a="rvsave">신문 찍어 내기</button></div>'}
 
 function vMe(p){const d=today(),ac=active(p),fr=p.habits.filter(h=>h.grad);
- let o='<div class="top"><h1>버릇 깨비 도감</h1>'+fishB(p)+'</div>'+(ac.length?'':say('smug',tk(p.level==='3'?'깨비는 장난꾸러기 꼬마 도깨비다냥. 심심해서 자꾸 장난친다냥. 놀아 주면 친구가 된다냥!':'버릇은 집사가 아니다냥. 가끔 놀러 오는 장난꾸러기 깨비다냥. 이름을 불러 주면 금방 친해진다냥.')));
- o+=ac.map(x=>{const w=wins(x),won=x.wins&&x.wins[d],lost=x.loss&&x.loss[d],hit=V.hit===x.id;return '<div class="mcard"><div class="arena" style="background:'+(MC[x.k]||'#D4F0A8')+'"><div class="'+(hit?'shake':'wob')+'">'+mon(x.k,124,hit?'ouch':w)+'</div><div class="g"><h2>'+esc(x.nick)+'</h2><p class="sub">'+esc(x.bad)+(x.when?'. '+esc(x.when)+' 나타남':'')+'</p><div class="hp" role="img" aria-label="친해진 만큼 하트 '+w+'칸">'+[0,1,2,3,4].map(i=>HEART(i<w)).join('')+'</div></div></div><div class="mbody"><p class="quo">'+esc(hit?V.hitL:won?'오늘은 얌전히 있을게. 내일 또 놀자!':lost?'오늘은 내 마음대로 놀았다! 내일은 네 차례야.':x.line||'심심해. 나랑 놀아 줄래?')+'</p><p class="plan">내 작전 <b>'+esc(x.swap)+'</b>'+(x.str&&x.str.length?'<br><span class="sub">내 힘: '+x.str.map(esc).join(', ')+'</span>':'')+'</p>'+(won?'<div class="row"><button class="btn" disabled>오늘은 잘 달랬어요</button><button class="btn w s" data-a="hundo" data-v="'+x.id+'" style="flex:none;min-height:58px">되돌리기</button></div>':'<div class="row"><button class="btn" data-a="hwin" data-v="'+x.id+'">잘 달랬어요!</button><button class="btn w" data-a="hlose" data-v="'+x.id+'">못 달랬어요</button></div>')+'<div class="row" style="margin-top:4px;justify-content:space-between"><button class="back" data-a="hedit" data-v="'+x.id+'">작전 바꾸기</button><button class="back" data-a="hdel" data-v="'+x.id+'" style="padding:0">보내 주기</button></div></div></div>'}).join('');
+ let o='<div class="top"><h1>버릇 깨비 도감</h1>'+fishB(p)+'</div><p class="sub">버릇에 얼굴을 그려 준 꼬마 도깨비들이에요. 달래면 친구가 돼요.</p>'+askB(p)+(ac.length?'':say('smug',tk(p.level==='3'?'깨비는 장난꾸러기 꼬마 도깨비다냥. 심심해서 자꾸 장난친다냥. 놀아 주면 친구가 된다냥!':'버릇은 집사가 아니다냥. 가끔 놀러 오는 장난꾸러기 깨비다냥. 이름을 불러 주면 금방 친해진다냥.')));
+ o+=ac.map(x=>{const w=wins(x),won=x.wins&&x.wins[d],lost=x.loss&&x.loss[d],hit=V.hit===x.id;return '<div class="mcard"><div class="arena" style="background:'+(MC[x.k]||'#D4F0A8')+'"><div class="'+(hit?'shake':'wob')+'">'+mon(x.k,124,hit?'ouch':w)+'</div><div class="g"><h2>'+esc(x.nick)+'</h2><p class="sub">'+esc(x.bad)+(x.when?'. '+esc(x.when)+' 나타남':'')+'</p><div class="hp" role="img" aria-label="친해진 만큼 하트 '+w+'칸">'+[0,1,2,3,4].map(i=>HEART(i<w)).join('')+'</div></div></div><div class="mbody"><p class="quo">'+esc(hit?V.hitL:won?'오늘은 얌전히 있을게. 내일 또 놀자!':lost?'오늘은 내 마음대로 놀았다! 내일은 네 차례야.':x.line||'심심해. 나랑 놀아 줄래?')+'</p><p class="plan">내 작전 <b>'+esc(x.swap)+'</b>'+(x.str&&x.str.length?'<br><span class="sub">내 힘: '+x.str.map(esc).join(', ')+'</span>':'')+'</p>'+(won?'<div class="row"><button class="btn" disabled>오늘은 잘 달랬어요</button><button class="btn w s" data-a="hundo" data-v="'+x.id+'" style="flex:none;min-height:58px">되돌리기</button></div>':'<div class="row"><button class="btn" data-a="hwin" data-v="'+x.id+'">잘 달랬어요!</button><button class="btn w" data-a="hlose" data-v="'+x.id+'">못 달랬어요</button></div>')+'<button class="whyb" data-a="hwhy" data-v="'+x.id+'">이 깨비는 왜 왔을까?</button><div class="row" style="margin-top:4px;justify-content:space-between"><button class="back" data-a="hedit" data-v="'+x.id+'">작전 바꾸기</button><button class="back" data-a="hdel" data-v="'+x.id+'" style="padding:0">보내 주기</button></div></div></div>'}).join('');
  o+='<div style="margin-top:16px"><button class="btn '+(ac.length?'w':'')+'" data-a="go" data-v="habit">'+(ac.length?'다른 깨비 만나기':'깨비 만나러 가기')+'</button></div>';
  if(ac.length)o+='<p class="sub" style="margin-top:10px">하트 다섯 칸이 차면 깨비가 친구가 되어 첫 화면에 놀러 와요. 못 달랜 날을 솔직하게 적는 것도 용감한 일이에요.</p>';
  const seen=new Set(fr.map(x=>x.k));
- o+='<div class="sec">친구가 된 깨비<small>'+fr.length+'마리</small></div><div class="dex">'+fr.map(x=>'<div style="background:'+(MC[x.k]||'#fff')+'">'+mon(x.k,76,0,true)+esc(x.fr||x.nick)+'</div>').join('')+BAD[p.level].filter(b=>!seen.has(b.k)).slice(0,Math.max(0,6-fr.length)).map(b=>'<div class="hd"><span class="hid">'+mon(b.k,76)+'</span>누구일까?</div>').join('')+'</div>';
+ o+='<div class="sec">친구가 된 깨비<small>'+fr.length+'마리</small></div><div class="dex">'+fr.map(x=>'<button data-a="hwhy" data-v="'+x.id+'" style="background:'+(MC[x.k]||'#fff')+'">'+mon(x.k,76,0,true)+esc(x.fr||x.nick)+'</button>').join('')+BAD[p.level].filter(b=>!seen.has(b.k)).slice(0,Math.max(0,6-fr.length)).map(b=>'<div class="hd"><span class="hid">'+mon(b.k,76)+'</span>누구일까?</div>').join('')+'</div>';
  return o+'<div class="sec">마음이 부글부글할 때</div><button class="duel" data-a="go" data-v="breath">'+catHead('sleepy',62)+'<span class="g"><b>마법의 숨 세 번</b><span class="sub">'+esc(p.cat)+'랑 천천히 쉬어요</span></span></button>'}
 function vHabit(p){const B=BAD[p.level],w=V.h||(V.h={st:1,bad:'',nick:'',when:'',str:[],swap:'',pi:-1,k:'blob'});const T=['어떤 깨비가 놀러 왔나요?','이름을 붙여 줘요','언제 나타나요?','내가 가진 힘은?','작전을 세워요'];
  let o=back('깨비 도감')+'<div class="dots" role="img" aria-label="'+w.st+'번째, 모두 5단계">'+[1,2,3,4,5].map(i=>'<i class="'+(i<w.st?'y':i===w.st?'now':'')+'"></i>').join('')+'</div>'+(w.st>1?'<div class="mhead" style="margin-bottom:12px">'+mon(w.k,104)+'<div class="g"><p class="quo" style="background:#fff">'+esc(w.pi>=0?B[w.pi].l:'심심해. 나랑 놀아 줄래?')+'</p></div></div>':'')+'<h1>'+(w.st===3?esc(josa(w.nick,'은','는'))+' ':'')+T[w.st-1]+'</h1>';
@@ -977,6 +1003,83 @@ function vLog(p){const now=new Date(),mon0=new Date(now);mon0.setDate(now.getDat
  return '<div class="top"><h1>내 신문</h1><button class="btn w s" data-a="go" data-v="settings">설정</button></div><div class="sec">이번 주 발자국<small>'+(st>1?st+'일째 이어지는 중':'')+'</small></div><div class="week">'+wk+'</div><div class="paper" style="margin-top:20px"><div class="mast">'+esc(p.name)+' 일보<small>'+(R.length?'지금까지 '+R.length+'호 발행':'창간을 기다리는 중')+'</small></div>'+(R.length?R.slice(0,V.more?99:4).map(([k,r])=>'<div class="art1"><span class="sub">'+(+k.slice(5,7))+'월 '+(+k.slice(8))+'일</span>'+(r.good?'<b>[특종] '+esc(r.good)+'</b>':'')+(r.bad?'<p>[사고] '+esc(r.bad)+'</p>':'')+(r.tmr?'<p>[예고] '+esc(r.tmr)+'</p>':'')+(r.star?'<span style="display:flex;gap:3px;margin-top:4px" role="img" aria-label="생선 '+r.star+'마리">'+FISH(22).repeat(r.star)+'</span>':'')+'</div>').join('')+(R.length>4&&!V.more?'<button class="back" data-a="more">지난 신문 더 보기</button>':''):'<p>아직 기사가 없어요. 오늘 있었던 일 한 줄이면 창간호가 나옵니다.</p>')+Q.map(([k,v])=>'<div class="art1"><span class="sub">오늘의 명언, '+esc(p.name)+' 씀</span><b>'+esc(v)+'</b></div>').join('')+VV.map(([k,v])=>'<div class="art1"><span class="sub">과학 소식</span>'+(v.g?'<p>예상: '+esc(v.g)+'</p>':'')+'<b>알고 보니: '+esc(v.n)+'</b></div>').join('')+'</div><div style="margin-top:14px"><button class="btn" data-a="go" data-v="review">오늘 신문 쓰기</button></div>'}
 
 function vSettings(p){return back('내 신문')+'<h1>설정</h1><label class="lb" for="s-name">집사 이름</label><input class="field" id="s-name" maxlength="10" value="'+esc(p.name)+'"><label class="lb" for="s-cat">짝꿍 이름</label><input class="field" id="s-cat" maxlength="8" value="'+esc(p.cat)+'"><label class="lb">내 색깔</label><div class="colors">'+Object.keys(COLORS).map(k=>'<button data-a="scolor" data-v="'+k+'" class="'+(p.color===k?'on':'')+'" style="background:'+COLORS[k][0]+'" aria-label="'+k+'"></button>').join('')+'</div><label class="lb" for="s-end">개학 날짜</label><input class="field" id="s-end" type="date" value="'+esc(p.vEnd||'2027-03-02')+'"><label class="lb">수준</label><div class="chips">'+['3','5'].map(l=>'<button class="chip '+(p.level===l?'on':'')+'" data-a="slevel" data-v="'+l+'">예비 초'+l+'</button>').join('')+'</div><label class="lb">소리</label><div class="chips"><button class="chip '+(p.mute?'':'on')+'" data-a="snd" data-v="1">켜기</button><button class="chip '+(p.mute?'on':'')+'" data-a="snd" data-v="0">끄기</button></div>'+padCard()+'<div style="margin-top:24px"><button class="btn" data-a="ssave">저장하기</button></div><div class="row"><button class="btn w" data-a="switch">다른 집사로 바꾸기</button></div><button class="back" data-a="sreset" style="margin-top:20px;color:#A83255">내 기록 모두 지우기</button>'}
+
+/* ---------- 냥이의 이야기 ---------- */
+/* 깨비마다: w 왜 태어났나, n 속마음, t 달래는 법, s 개학하면 */
+const STORY={
+'3blanket':{w:'밤에 늦게 누우면 아침에 잠이 모자란다냥. 그럴 때 이불 속에서 태어난 깨비다냥.',n:'이 깨비가 진짜 바라는 건 늦잠이 아니라 푹 자는 거다냥.',t:'그래서 아침보다 밤이 중요하다냥. 조금 일찍 누우면 깨비도 일찍 졸려 한다냥.',s:'개학날 아침에 알람이 울려도 눈이 조금 더 쉽게 떠질 거다냥.'},
+'3tv':{w:'영상은 하나가 끝나면 다음 것이 또 나온다냥. 멈출 곳이 잘 안 보인다냥. 거기서 태어난 깨비다냥.',n:'이 깨비가 바라는 건 영상 백 개가 아니다냥. 심심하지 않은 거다냥.',t:'보기 전에 끝을 정해 두면 덜 조른다냥. "두 편 보고 끝!" 이렇게 말이다냥.',s:'개학하면 놀 시간이 짧아진다냥. 스스로 멈출 줄 알면 숙제하고도 놀 시간이 남는다냥.'},
+'3snail':{w:'숙제가 커다란 산처럼 보일 때 태어난 깨비다냥. 너무 커 보이면 내일로 밀고 싶어진다냥.',n:'게으름뱅이가 아니라 겁쟁이다냥. 어디부터 할지 몰라서 숨는 거다냥.',t:'딱 10분만 먼저 해 본다냥. 막상 시작하면 산이 언덕만 해진다냥.',s:'개학 전날 밤에 밀린 숙제를 붙잡고 있지 않아도 된다냥. 그날은 푹 자면 된다냥.'},
+'3sock':{w:'물건에 집이 없으면 아무 데나 눕는다냥. 그때 태어난 깨비다냥.',n:'이 깨비도 사실은 짝을 찾고 싶어 한다냥. 한 짝은 외롭다냥.',t:'물건마다 집을 하나씩 정해 준다냥. 노래 한 곡 동안 들여보내면 된다냥.',s:'개학날 아침에 "내 필통 어디 갔어!" 하고 뛰어다닐 일이 줄어든다냥.'},
+'3dragon':{w:'속상하고 억울한 마음이 꽉 찼을 때 태어난 깨비다냥. 화가 나는 건 나쁜 게 아니다냥.',n:'이 깨비는 "내 마음 좀 알아 줘!" 하고 싶은 거다냥. 목소리만 큰 거다냥.',t:'숨을 세 번 쉬고 "나 지금 화났어"라고 말해 본다냥. 그럼 불꽃이 조금 작아진다냥.',s:'새 반에서 친구랑 부딪혀도 소리 대신 말로 할 수 있다냥. 그럼 화해하기도 쉽다냥.'},
+'3king':{w:'처음 보는 맛은 조금 무섭다냥. 조심하느라 태어난 깨비다냥.',n:'까다로운 게 아니라 겁이 많은 거다냥. 자꾸 만나면 낯이 익는다냥.',t:'딱 한 입이면 된다냥. 한 번에 안 친해져도 괜찮다냥. 아, 몸에 안 맞는 음식은 빼고다냥.',s:'급식에 모르는 반찬이 나와도 "한 입은 해 보지 뭐" 할 수 있다냥.'},
+'5owl':{w:'밤에 화면을 보다 보면 잘 때를 놓친다냥. 그렇게 조금씩 밀린 밤에 태어난 깨비다냥.',n:'이 깨비가 바라는 건 혼자만의 조용한 시간이다냥.',t:'그 시간을 초저녁에 미리 챙겨 준다냥. 그리고 눕는 시간을 15분씩만 당겨 본다냥.',s:'개학 첫 주에 1교시부터 졸 일이 줄어든다냥. 몸시계를 미리 맞춰 뒀기 때문이다냥.'},
+'5tv':{w:'짧은 영상은 끝나자마자 다음 것이 나온다냥. 그만 볼 틈을 안 준다냥. 거기서 태어난 깨비다냥.',n:'이 깨비는 심심한 게 무섭다냥. 1초도 못 기다린다냥.',t:'꾹 참는 것보다 미리 정하는 게 쉽다냥. 몇 편 볼지 정하고, 끝나면 폰은 거실에서 재운다냥.',s:'개학하면 하루가 짧아진다냥. 멈출 줄 알면 진짜 하고 싶은 걸 할 시간이 생긴다냥.'},
+'5snail':{w:'할 일이 너무 크거나, 잘 못할까 봐 걱정될 때 태어난 깨비다냥.',n:'게으른 게 아니라 부담스러운 거다냥. 그래서 내일의 나에게 슬쩍 떠넘긴다냥.',t:'할 일을 세 조각으로 쪼갠다냥. 첫 조각은 5분이면 끝나게 아주 작게 만든다냥.',s:'학년이 올라가면 스스로 챙길 일이 늘어난다냥. 쪼개는 법을 알면 덜 막막하다냥.'},
+'5cloud':{w:'생각이 많은 머리에서 몽글몽글 피어난 깨비다냥. 궁금한 게 많다는 뜻이기도 하다냥.',n:'이 깨비는 방금 떠오른 생각을 잊어버릴까 봐 조급한 거다냥.',t:'떠오른 생각은 종이에 적어 둔다냥. 그리고 이따가 만나자고 약속한다냥.',s:'수업 시간에 생각이 딴 데로 놀러 가도, 다시 돌아오는 길을 알게 된다냥.'},
+'5hog':{w:'피곤하거나 배고프거나, 아무도 안 건드렸으면 싶을 때 태어난 깨비다냥.',n:'가시는 찌르려는 게 아니라 나를 지키려고 세운 거다냥.',t:'"잠깐 혼자 있을게"라고 먼저 말한다냥. 그럼 가시를 세울 일이 줄어든다냥.',s:'새 친구를 만날 때 가시 대신 말을 먼저 꺼낼 수 있다냥.'},
+'5slime':{w:'열심히 했는데 틀려서 속상했던 날에 태어난 깨비다냥.',n:'이 깨비는 또 틀릴까 봐 미리 녹아 버리는 거다냥.',t:'"나는 못해" 앞에 "아직"을 붙인다냥. "아직은 못해." 봐라냥, 뒷이야기가 남았다냥.',s:'새 학년 공부는 처음이라 누구나 틀린다냥. 틀려도 다시 해 보는 힘을 들고 가는 거다냥.'},
+x:{w:'이 깨비는 나도 처음 본다냥. 집사가 처음 찾아낸 깨비다냥!',n:'깨비가 나타나는 데는 까닭이 있다냥. 심심하거나, 졸리거나, 걱정되거나.',t:'언제 나타나는지 잘 살펴보고, 대신할 일을 하나 정해 두면 된다냥.',s:'개학한 뒤에는 덜 불쑥 나타날 거다냥. 나타나도 이제는 안 놀란다냥.'}};
+const storyOf=(bad,k)=>{const l=['3','5'].find(l=>BAD[l].some(b=>b.b===bad));return l&&STORY[l+k]||STORY.x};
+/* 풀밭 길 그림: 0 처음, 1 길이 남, 2 새 길 내기, 3 옛길에 풀이 자람 */
+const PATHART=n=>{const g=(x,y,s)=>'<path transform="translate('+x+' '+y+') scale('+(s||1)+')" d="M-6 0Q-5-9-9-13M0 0V-16M6 0Q5-9 9-13" fill="none" stroke="#3E9E3A" stroke-width="3.500" stroke-linecap="round"/>',old='M30 122Q34 84 66 70Q96 56 92 22',nw='M44 122Q86 108 104 82Q122 56 134 30',ln=(d,w,c)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>',ft=(P)=>P.map(q=>'<ellipse cx="'+q[0]+'" cy="'+q[1]+'" rx="3" ry="4.500" fill="#5AA84B"/>').join('');
+ return '<svg viewBox="0 0 160 130" width="100%" aria-hidden="true"><rect width="160" height="130" rx="18" fill="#A8E27A"/>'+(n===0?ft([[34,112],[40,100],[42,88],[54,82],[62,70],[74,66],[84,56],[86,44],[94,36]]):ln(old,n===3?9:20,n===3?'#C4D98A':'#E8C98C'))+(n===2?ln(nw,9,'#F3DDA6'):n===3?ln(nw,21,'#F0D08E'):'')+[[14,52],[24,30],[120,112],[146,98],[52,30],[118,18],[146,62],[14,88]].map(q=>g(q[0],q[1],.9)).join('')+(n===3?g(38,96)+g(60,76)+g(84,54):'')+'<circle cx="138" cy="20" r="7" fill="#FFE14D" '+S+'/>'+(n>1?'<path d="M138 27V40" '+S+' fill="none"/>':'')+'</svg>'};
+const SCHOOL='<svg viewBox="0 0 160 130" width="100%" aria-hidden="true"><rect width="160" height="130" rx="18" fill="#9BDDFF"/><circle cx="26" cy="26" r="12" fill="#FFE14D" '+S+'/><path d="M0 104Q80 92 160 104V112Q160 130 142 130H18Q0 130 0 112Z" fill="#8FDB5A"/><rect x="26" y="56" width="108" height="50" fill="#FFF6DE" '+S+'/><path d="M58 56V40L80 24L102 40V56" fill="#FF8C7A" '+S+'/><circle cx="80" cy="42" r="8" fill="#fff" '+S+'/><path d="M80 37V42H84" fill="none" '+S+'/><path d="M70 106V82H90V106Z" fill="#7BC4F5" '+S+'/><g fill="#7BC4F5" '+S+'><rect x="36" y="68" width="20" height="16"/><rect x="104" y="68" width="20" height="16"/></g><path d="M80 24V10L94 15L80 20" fill="#FF5C86" '+S+'/></svg>';
+const BOOKC='<svg viewBox="0 0 160 130" width="100%" aria-hidden="true"><rect width="160" height="130" rx="18" fill="#FFF3B8"/>'+[0,1,2].map(i=>'<g transform="translate('+(12+i*48)+' 34)"><rect width="42" height="58" rx="10" fill="#fff" '+S+'/><g transform="translate(5 14) scale(.8)">'+PAW(40,['#FF6B81','#3DB8FF','#3CCB7F'][i])+'</g></g>').join('')+'</svg>';
+const MENU=[['이 방학 놀이는 왜 해?','why'],['깨비가 뭐야?','what'],['깨비는 왜 생겨?','born'],['어떻게 달래?','how'],['개학하면 뭐가 달라져?','school'],['생선은 어디에 써?','fish']];
+const SCENE={
+ ask:p=>[{m:'normal',t:'무엇이 궁금하냥? 아는 만큼 말해 주겠다냥.',c:MENU.concat([['이제 다 알아!',null]])}],
+ why:p=>[{m:'happy',t:'집사, 왔냥? 잠깐 앉아 봐라냥. 이 방학 놀이를 왜 하는지 알려 주겠다냥.'},
+  {m:'normal',t:'방학에는 학교 종이 안 울린다냥. 언제 일어나고 언제 놀지, 스스로 정할 일이 많아진다냥.'},
+  {m:'smug',t:'좋은 점은 자유다냥! 어려운 점은… 그것도 자유다냥.'},
+  {m:'normal',t:'그래서 작은 약속을 몇 개 골라 두고, 지키면 발도장을 찍는 거다냥. 집사가 직접 고른 약속이다냥.',a:BOOKC},
+  {m:'wow',t:'그런데 자꾸 딴 길로 새게 하는 장난꾸러기가 있다냥. 그 녀석 이름이 깨비다냥!',a:mon('blob',150)},
+  {m:'smug',t:'하기 싫은 날은 놀이터만 들러도 된다냥. 나도 거의 매일 그렇게 산다냥.',c:[['깨비가 뭐야?','what'],['개학하면 뭐가 달라져?','school'],['알겠어, 시작할래!',null]]}],
+ what:p=>[{m:'normal',t:'깨비는 버릇에 얼굴을 그려 준 꼬마 도깨비다냥. 진짜로 있는 건 아니고, 우리끼리 부르는 별명이다냥.',a:mon('blob',150)},
+  {m:'smug',t:'버릇은 눈에 안 보인다냥. 안 보이면 달래기도 어렵다냥. 그래서 얼굴이랑 이름을 붙여 준 거다냥.',a:mon('snail',150)},
+  {m:'happy',t:'깨비는 누구에게나 있다냥. 어른한테도 있다냥. 나한테는 "컵 밀기 깨비"가 산다냥.',a:mon('sock',150)},
+  {m:'normal',t:'그러니까 버릇이 있다고 나쁜 집사가 아니다냥. 그래도 깨비를 달랠 수 있는 건 집사뿐이다냥.',c:[['깨비는 왜 생겨?','born'],['어떻게 달래?','how'],['이제 만나 볼래!',null]]}],
+ born:p=>[{m:'normal',t:'깨비가 어떻게 태어나는지 보여 주겠다냥. 풀밭을 한 번 지나가면 티도 안 난다냥.',a:PATHART(0)},
+  {m:'wow',t:'그런데 날마다 같은 데로 지나가면? 길이 생긴다냥! 다음부터는 발이 저절로 그리로 간다냥.',a:PATHART(1)},
+  {m:'normal',t:'머릿속도 비슷하다냥. 심심할 때마다 영상을 켜면, 나중에는 심심하기만 해도 손이 먼저 간다냥. 그때 깨비가 뿅 태어난다냥.',a:mon('tv',150)},
+  {m:'happy',t:'좋은 버릇도 똑같이 생긴다냥. 신발 신을 때 "왼발 먼저!" 하고 고민하지 않는 것처럼 말이다냥.',a:PATHART(1)},
+  {m:'smug',t:'그러니까 길은 새로 낼 수도 있다냥.',a:PATHART(2),c:[['새 길은 어떻게 내?','how'],['개학하면 뭐가 달라져?','school'],['알겠어!',null]]}],
+ how:p=>[{m:'normal',t:'깨비를 달래는 건 세 걸음이면 된다냥. 하나! 언제 나타나는지 본다냥. 심심할 때? 졸릴 때?',a:mon('owl',150)},
+  {m:'normal',t:'둘! 대신할 일을 미리 정한다냥. "심심하면 영상 대신 노래 한 곡." 이게 작전이다냥.',a:PATHART(2)},
+  {m:'happy',t:'셋! 해 본 날은 "잘 달랬어요"를 누른다냥. 하트 다섯 칸이 차면 깨비가 친구가 된다냥.',a:'<div class="hs">'+[1,1,1,0,0].map(x=>HEART(x)).join('')+'</div>'},
+  {m:'normal',t:'못 달랜 날은 "못 달랬어요"를 누르면 된다냥. 하루 빠졌다고 새 길이 없어지지 않는다냥.',a:PATHART(2)},
+  {m:'smug',t:'친구가 됐다고 끝은 아니다냥. 새 길을 자꾸 걸으면, 옛길에는 풀이 자란다냥. 얼마나 걸리는지는 사람마다 다르다냥.',a:PATHART(3),c:[['개학하면 뭐가 달라져?','school'],['해 볼래!',null]]}],
+ school:p=>{const n=dleft(p),H=p.habits.slice(-2),ds=Object.values(p.sum).reduce((a,x)=>a+x.done,0);
+  return [{m:'normal',t:(n>0?'개학까지 '+n+'밤 남았다냥. ':'벌써 개학했다냥! ')+'개학날의 집사를 미리 보여 주겠다냥. 눈 감아라냥. 아니다냥, 떠라냥. 글씨를 읽어야 한다냥.',a:SCHOOL}].concat(
+  H.length?H.map(x=>({m:'happy',t:'{n이랑} 친해지면 말이다냥… '+storyOf(x.bad,x.k).s,n:x.nick,a:mon(x.k,150,0,true)})):[{m:'normal',t:'아침에 일어나기, 물건 챙기기, 놀다가 멈추기. 방학에 조금씩 해 두면 개학 첫 주가 덜 힘들다냥.',a:SCHOOL}],
+  [{m:'smug',t:ds?'지금까지 찍은 도장이 '+ds+'개다냥. 이건 "나는 하기로 한 걸 해 본 사람"이라는 증거다냥. 개학해도 안 없어진다냥.':'약속을 지켜 본 날이 쌓이면 "어, 나 하면 되네?" 하는 마음이 생긴다냥. 그건 개학해도 안 없어진다냥.',a:BOOKC},
+  {m:'normal',t:'그렇다고 개학날 갑자기 로봇처럼 완벽해지지는 않는다냥. 깨비도 가끔 또 놀러 온다냥.',a:mon('blob',150,0,true)},
+  {m:'happy',t:'그래도 괜찮다냥. 이제 이름도 알고 달래는 법도 안다냥. 그게 이 방학에 얻는 진짜 보물이다냥.',a:SCHOOL,c:[['어떻게 달래?','how'],['좋아, 해 볼래!',null]]}])},
+ fish:p=>[{m:'happy',t:'생선은 약속 도장을 찍거나, 깨비를 달래거나, 놀이터에서 놀면 생긴다냥.',a:FISH(140,'#FF9D42')},
+  {m:'smug',t:'모으면 내 옷을 살 수 있다냥. 많이 모으면 날개도 돋는다냥. 다 집사가 노력한 덕분이다냥. 나는 입기만 한다냥.',a:FISH(140,'#6CC6FF')}],
+ play:p=>[{m:'happy',t:'여기는 놀이터다냥! 퀴즈, 낚시, 엉뚱 미션이 있다냥. 다 안 해도 된다냥. 끌리는 것 하나만 골라라냥.',a:ROCK(130)},
+  {m:'smug',t:'틀려도 생선은 준다냥. 틀리면 새로 하나 알게 된 거니까 오히려 이득이다냥.',a:FISH(140,'#FF9D42')}],
+ log:p=>[{m:'normal',t:'여기는 집사가 기자가 되는 곳이다냥. 잘한 일은 특종, 삐끗한 일은 사고, 내일은 예고다냥.',a:NEWS(130)},
+  {m:'smug',t:'하루를 돌아보면 깨비가 언제 왔다 갔는지 보인다냥. 한 줄이면 된다냥. 길게 쓰면 나는 존다냥.',a:NEWS(130)}]};
+const FIRST={today:'why',me:'what',play:'play',log:'log'};
+function meetTalk(w){const s=storyOf(w.bad,w.k),a=mon(w.k,150);return [{m:'wow',t:s.w,a},{m:'normal',t:s.n,a},{m:'happy',t:'이름을 불러 주면 더 빨리 친해진다냥. 뭐라고 부를 거냥?',a}]}
+function planTalk(x){const s=storyOf(x.bad,x.k),a=mon(x.k,150);return [{m:'happy',t:'작전은 "{n}"! 좋다냥.',n:x.swap,a},{m:'normal',t:s.t,a},{m:'normal',t:'달랜 날마다 하트가 한 칸 찬다냥. 못 달랜 날도 솔직하게 누르면 생선을 준다냥.',a:'<div class="hs">'+[1,0,0,0,0].map(x=>HEART(x)).join('')+'</div>'},{m:'happy',t:s.s,a:SCHOOL}]}
+function whyTalk(x){const s=storyOf(x.bad,x.k),a=mon(x.k,150,x.grad?0:wins(x),x.grad);return [{m:'normal',t:'{n} 이야기를 들려주겠다냥. '+s.w,n:x.nick,a},{m:'smug',t:s.n,a},{m:'normal',t:s.t,a},{m:'happy',t:s.s,a:SCHOOL}]}
+const fillN=(s,n)=>s.replace(/\{n(이랑)?\}/g,(m,j)=>j?josa(n,'이랑','랑'):n);
+let TW=null;
+function blip(i){const p=P();if(!p||p.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.value=({siam:560,dragon:380,fox:620,otter:470,bunny:700,panda:320,mine:520}[kd(p)])*(1+((i*7)%5)*.05);v.gain.setValueAtTime(.045,t);v.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+.07)}catch(e){}}
+function closeTalk(){if(!TW)return;clearInterval(TW.tm);TW.el.remove();document.body.style.overflow='';const d=TW.done;TW=null;if(d)d()}
+function talk(L,done){if(TW){clearInterval(TW.tm);TW.el.remove()}const el=document.createElement('div');el.id='talk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','짝꿍 이야기');document.body.appendChild(el);document.body.style.overflow='hidden';TW={L,i:0,el,done};
+ el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b&&b.dataset.k==='x')return closeTalk();if(b&&b.dataset.g!=null){if(Date.now()-TW.at<450)return;const g=b.dataset.g;if(!g)return closeTalk();return talk(SCENE[g](P()),TW.done)}nextTalk()});line()}
+function nextTalk(){if(TW.tm)return fullLine();if(TW.L[TW.i].c)return;if(TW.i<TW.L.length-1){TW.i++;line()}else closeTalk()}
+function fullLine(){clearInterval(TW.tm);TW.tm=null;TW.at=Date.now();const q=TW.L[TW.i],e=TW.el;e.querySelector('.tt').textContent=TW.s;if(q.c){e.querySelector('.tc').innerHTML=q.c.map(c=>'<button data-g="'+(c[1]||'')+'">'+c[0]+'</button>').join('');e.querySelector('.tbx').classList.add('ch')}else{const n=e.querySelector('.tnx');n.hidden=false}}
+function line(){const q=TW.L[TW.i],p=P(),s=fillN(tk(q.t),q.n);TW.s=s;TW.el.innerHTML='<button class="tsk" data-k="x">그만 듣기</button><div class="tin"><div class="tac"><div class="tme">'+me(q.m,170)+'</div>'+(q.a?'<div class="tar'+(q.a.includes('width="100%"')?' cd':'')+'">'+q.a+'</div>':'')+'</div><div class="tbx"><span class="tnm">'+esc(p.cat)+'</span><p class="tt" aria-hidden="true"></p><p class="srt" aria-live="polite">'+esc(s)+'</p><div class="tc"></div><button class="tnx" hidden>'+(TW.i<TW.L.length-1?'다음':'알겠어!')+PAW(22,'#fff')+'</button></div></div>';
+ const t=TW.el.querySelector('.tt');if(matchMedia('(prefers-reduced-motion: reduce)').matches){fullLine();return}let n=0;TW.tm=setInterval(()=>{if(!TW)return;n++;t.textContent=s.slice(0,n);if(n%3===1&&/\S/.test(s[n-1]))blip(n);if(n>=s.length)fullLine()},32)}
+document.addEventListener('keydown',e=>{if(!TW)return;if(e.key==='Escape')closeTalk();else if((e.key==='Enter'||e.key===' ')&&!(e.target.closest&&e.target.closest('#talk button'))){e.preventDefault();nextTalk()}});
+/* 처음 온 곳에서는 짝꿍이 먼저 말을 건다 */
+function firstTalk(){const p=P(),t=V.tab;if(TW||!p||!p.setup||V.sub||!FIRST[t]||p.seen[t])return;clearTimeout(firstTalk.h);firstTalk.h=setTimeout(()=>{const q=P();if(TW||!q||q!==p||V.sub||V.tab!==t||q.seen[t])return;q.seen[t]=1;save();talk(SCENE[FIRST[t]](q))},document.querySelector('.fall')?1700:500)}
+const askB=p=>'<button class="askb" data-a="ask">'+catHead('normal',38)+'<span>'+esc(p.cat)+'에게 물어보기</span></button>';
+
 /* 바탕화면에 아이콘 만들기 */
 let IP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;if(!DB.current)render()});
 window.addEventListener('appinstalled',()=>{IP=null;toast('바탕화면에 아이콘이 생겼어요!')});
@@ -1008,6 +1111,8 @@ const A={
  pick:v=>{DB.current=v;if(!DB.profiles[v])DB.profiles[v]={level:v==='p3'?'3':'5',setup:false};V={tab:'today',sub:null};save();return 'top'},
  switch:()=>{DB.current=null;V={tab:'today',sub:null};save();return 'top'},
  go:v=>{const p=P();if(v==='quiz')startQuiz(p);if(v==='math')startMath(p);if(v==='quote'){p.quoteSeen[today()]=1;earn(p,'quote',1);save()}V.sub=v;V.say=null;return 'top'},
+ ask:()=>{talk(SCENE.ask(P()));return 'stay'},
+ hwhy:v=>{talk(whyTalk(hb(v)));return 'stay'},
  poke:()=>{const t=tk(pick(TALK[P().level]));const e=document.getElementById('say');if(e)e.textContent=t;snd('meow');return 'stay'},
  fcolor:v=>{V.f.color=v;P().color=v},
  fpick:v=>{const f=V.f.picked;if(f[v])delete f[v];else if(Object.keys(f).length>=MAXP[P().level])toast('약속은 '+MAXP[P().level]+'개까지만!');else f[v]=1},
@@ -1022,7 +1127,7 @@ const A={
  hb:v=>{const b=BAD[P().level][+v];Object.assign(V.h,{pi:+v,bad:b.b,nick:b.n,k:b.k,swap:''})},hw:v=>{V.h.when=v},hsw:v=>{V.h.swap=v},
  hs:v=>{const s=V.h.str,i=s.indexOf(v);if(i>=0)s.splice(i,1);else if(s.length<3)s.push(v);else toast('세 개까지만 고를 수 있어요')},
  hprev:()=>{V.h.st--;return 'top'},
- hnext:()=>{const w=V.h,p=P();if(w.st===1&&!w.bad)return void toast('깨비를 하나 골라 주세요');if(w.st===2&&!w.nick)return void toast('이름을 붙여 주세요');if(w.st===3&&!w.when)return void toast('언제 나타나는지 골라 주세요');if(w.st===4&&!w.str.length)return void toast('하나는 꼭 있어요. 골라 봐요');if(w.st===5){if(!w.swap)return void toast('작전을 하나 골라 주세요');const b=w.pi>=0?BAD[p.level][w.pi]:null;if(w.edit){Object.assign(hb(w.edit),{swap:w.swap,str:w.str,when:w.when,nick:w.nick})}else p.habits.push({id:uid(),bad:w.bad,nick:w.nick,when:w.when,str:w.str,swap:w.swap,k:w.k,line:b?b.l:'',fr:b&&w.nick===b.n?b.f:'착한 '+w.nick,onToday:true,wins:{},loss:{},grad:false,c:today()});V={tab:'me',sub:null};save();toast(w.edit?'새 작전을 세웠어요':'깨비랑 친해지기 시작!');return 'top'}w.st++;return 'top'},
+ hnext:()=>{const w=V.h,p=P();if(w.st===1&&!w.bad)return void toast('깨비를 하나 골라 주세요');if(w.st===2&&!w.nick)return void toast('이름을 붙여 주세요');if(w.st===3&&!w.when)return void toast('언제 나타나는지 골라 주세요');if(w.st===4&&!w.str.length)return void toast('하나는 꼭 있어요. 골라 봐요');if(w.st===5){if(!w.swap)return void toast('작전을 하나 골라 주세요');const b=w.pi>=0?BAD[p.level][w.pi]:null;if(w.edit){Object.assign(hb(w.edit),{swap:w.swap,str:w.str,when:w.when,nick:w.nick})}else p.habits.push({id:uid(),bad:w.bad,nick:w.nick,when:w.when,str:w.str,swap:w.swap,k:w.k,line:b?b.l:'',fr:b&&w.nick===b.n?b.f:'착한 '+w.nick,onToday:true,wins:{},loss:{},grad:false,c:today()});V={tab:'me',sub:null};save();toast(w.edit?'새 작전을 세웠어요':'깨비랑 친해지기 시작!');const nx=p.habits[p.habits.length-1];if(!w.edit)setTimeout(()=>talk(planTalk(nx)),350);return 'top'}w.st++;if(w.st===2){const c=Object.assign({},w);setTimeout(()=>{if(V.h&&V.h.st===2)talk(meetTalk(c))},250)}return 'top'},
  hwin:v=>{const p=P(),x=hb(v);x.wins=x.wins||{};x.wins[today()]=1;if(x.loss)delete x.loss[today()];earn(p,'w'+v,2);if(wins(x)>=5){x.grad=true;x.onToday=false;save();party();toast(josa(x.nick,'이','가')+' 친구가 됐어요! 새 이름은 '+(x.fr||x.nick));return 'top'}V.hit=v;V.hitL=pick(OUCH);snd('ok');save();toast('마음이 통했어요! 생선 두 마리');setTimeout(()=>{if(V.hit===v){V.hit=null;if(!V.sub&&V.tab==='me')render()}},1800)},
  hundo:v=>{const x=hb(v);delete x.wins[today()];delete P().earn[today()+'|w'+v];V.hit=null;save()},
  hlose:v=>{const p=P(),x=hb(v);x.loss=x.loss||{};x.loss[today()]=1;earn(p,'w'+v,1);save();toast('솔직함 점수로 생선 한 마리. 내일 다시 붙어요')},
