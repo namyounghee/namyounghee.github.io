@@ -712,11 +712,12 @@ function homeIcon(m){
   return true;
 }
 function homeKakao(m){
-  if(!isKakao()||db.set.kakaoOk)return;
+  if(!isKakao()||db.set.kakaoOk)return false;
   var url=location.href.split('#')[0];
   m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'지금 카톡 속 창에서 열려 있어요'),h('p',{},'카톡 속 창과 다른 브라우저(크롬, 삼성 인터넷, 사파리)는 글을 따로 보관합니다.'),h('p',{},'오래 쓰실 분, 전에 다른 브라우저에서 쓰신 분은 아래 단추로 가 주세요.'),
     h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:extUrl()},'다른 브라우저로 열기')),
     h('p',{class:'hint'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
+  return true;
 }
 /* ===== 홈 화면에 바로가기 아이콘 만들기 (안내 문장은 로드 초안) ===== */
 var instEv=null;
@@ -970,8 +971,9 @@ function vHome(m){
   m.appendChild(h('h1',{class:'hello',style:'margin-bottom:4px'},hello()));
   var hs=helloSub();if(hs)m.appendChild(h('p',{class:'hint',style:'margin:0 0 6px'},hs));
   m.appendChild(h('div',{class:'word top'},h('span',{class:'qm','aria-hidden':'true'},'“'),wordP(todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
-  homeKakao(m);
-  if(!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
+  /* 안내 칸은 한 번에 하나만: 카톡 속 창 > 기록 내보내기 > 아이콘 만들기 */
+  var kk=homeKakao(m);
+  if(!kk&&!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
   homeStep(m);
   m.appendChild(h('div',{class:'duo'},
     h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'흐린 날도 기쁜 날도, 10분 감정 일기')),
@@ -979,9 +981,10 @@ function vHome(m){
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
-  var icShown=homeIcon(m);
+  var needBk=entryCount()>=(db.set.nudgeN||7);
+  var icShown=(!kk&&!needBk)?homeIcon(m):false;
   homeMine(m);
-  homeBackup(m);
+  if(!kk)homeBackup(m);
   var cs=sorted().filter(function(e){return e.type==='coach'&&!e.draft;});
   var due=cs.filter(function(e){var r=e.review||{};return !(r.r0||r.r1||r.r2)&&diffDays(e.date,today())>=7;})[0];
   if(due)m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'돌아볼 때가 됐어요'),h('p',{},'일주일 뒤, 나에게 다시 물어보세요'),h('a',{class:'btn small',href:'#/review/'+due.id},'돌아보기 쓰기')));
@@ -1122,6 +1125,7 @@ function vDiaryHome(m){
     h('a',{class:'btn big',href:'#/diary/new'},h('b',{},'다섯 칸으로 쓰기'),h('small',{},'10분, 한 장면을 다섯 칸에')),
     h('a',{class:'btn big alt',href:'#/line/new'},h('b',{},'한 줄만 쓰기'),h('small',{},'다섯 칸이 버거운 날은 여기에 한 줄만.'))));
   m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/week/new'},'일주일 돌아보기'),h('a',{class:'btn ghost',href:'#/diary-guide'},'쓰는 법과 예시')));
+  m.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/diary-guide/ex'},'예시 일기 두 편 보기')));
   
 }
 var D_STEPS=['그 순간','감정 이름과 크기','몸의 신호','감정 아래 바람','나에게 한마디'];
@@ -1141,7 +1145,7 @@ function vDiaryForm(m,w,step,isNew){
   if(step===1){
     m.appendChild(h('p',{},'하루 중 마음이 크게 움직인 한 장면만 고르세요.'));
     m.appendChild(field('언제, 어디서, 누가, 무엇을 했나요?','판단은 빼고 있었던 일만, 사진 찍듯이 적어요.',w.f,'moment',4));
-    m.appendChild(h('a',{class:'lnk',href:'#/diary-guide'},'예시 보기'));
+    m.appendChild(h('a',{class:'lnk',href:'#/diary-guide/ex'},'예시 일기 두 편 보기'));
     m.appendChild(h('label',{},'마음 날씨'));
     var wb=h('div',{class:'chips wx',role:'group','aria-label':'마음 날씨'});WEATHER.forEach(function(x){var b=h('button',{class:'chip',type:'button','aria-pressed':w.weather===x?'true':'false'},x);b.addEventListener('click',function(){w.weather=(w.weather===x)?'':x;[].forEach.call(wb.children,function(c){c.setAttribute('aria-pressed',c.textContent===w.weather?'true':'false');});keep();});wb.appendChild(b);});m.appendChild(wb);
     var sm=h('summary',{},'날짜 바꾸기 ('+fmt(w.date)+')');
@@ -1212,7 +1216,7 @@ function vLineForm(m,w){
   if(getE(w.id))m.appendChild(btn('이 기록 지우기',function(){delEntry(w.id);},'ghost'));
   m.appendChild(discShort());
 }
-function diaryGuide(m){
+function diaryGuide(m,ex){
   m.appendChild(h('h1',{},'잘 쓰는 일기 말고,\n나를 만나는 일기'));
   var d1=h('details',{open:true},h('summary',{},'여는 글'));
   d1.appendChild(h('p',{class:'quote'},'“내 마음이 흐릿하고, 무엇을 원하는지조차 잘 모르겠을 때, 나는 감정일기를 쓴다.”'));
@@ -1244,6 +1248,8 @@ function diaryGuide(m){
   d5.appendChild(h('p',{class:'big-t'},'통화로 위로받은 날'));
   [['그 순간','아는 코치님한테 통화로 위로받았다. 잘하고 있다는 걸 놓치고 있다는 걸 깨달았다.'],['감정 이름','위로, 감사'],['몸의 신호','가슴이 좀 더 편안해진 느낌.'],['감정 아래 바람','좀 더 단단해지고 싶고 잘해내고 싶은 마음.'],['나에게 한마디','결과보다 과정의 하루하루를 잘 보내고 있다는 걸 잊지 말자.']].forEach(function(x){d5.appendChild(h('h3',{},x[0]));d5.appendChild(h('p',{},x[1]));});
   m.appendChild(d5);
+  /* 예시 보기로 들어오면 예시 두 편을 바로 펼쳐 보여 준다 */
+  if(ex==='ex'){d1.open=false;d3.open=true;d5.open=true;d3.style.scrollMarginTop='64px';setTimeout(function(){try{d3.scrollIntoView();}catch(er){}},80);}
   m.appendChild(h('div',{style:'height:8px'}));
   m.appendChild(h('a',{class:'btn',href:'#/diary/new'},'다섯 칸으로 쓰기'));
   
@@ -1410,7 +1416,7 @@ function route(){
     if(!editTmp||editTmp.id!==e.id||editTmp._base!==(e.updated||0)){editTmp=JSON.parse(JSON.stringify(e));editTmp._base=e.updated||0;}
     vDiaryForm(m,editTmp,Math.max(1,Math.min(5,parseInt(c,10)||1)),false);
   }
-  else if(a==='diary-guide')diaryGuide(m);
+  else if(a==='diary-guide')diaryGuide(m,b);
   else if(a==='line'&&b==='new')vLineForm(m,{id:newId(),type:'line',date:today(),created:Date.now(),intensity:null,f:{}});
   else if(a==='line'&&(e=getE(b))&&e.type==='line')vLineForm(m,JSON.parse(JSON.stringify(e)));
   else if(a==='week'&&b==='new')vWeek(m,{id:newId(),type:'week',date:today(),created:Date.now(),from:addDays(today(),-6),to:today(),f:{}});
