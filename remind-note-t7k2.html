@@ -68,7 +68,7 @@ details[open]{padding-bottom:12px}
 .chk input{width:24px;height:24px;accent-color:var(--dk);flex:none}
 .disc{font-size:.95rem;color:var(--mu);border-top:1px solid var(--ln);margin:28px 0 0;padding-top:12px}
 nav.tabs{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;color:var(--mu);text-decoration:none;font-weight:600}
+nav.tabs a{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding:4px 2px;color:var(--mu);text-decoration:none;font-weight:600}
 nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--soft)}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 18px;border-radius:22px;opacity:0;pointer-events:none;z-index:30;max-width:90%;text-align:center}
 #toast.on{opacity:1}
@@ -165,8 +165,7 @@ details.mon .li:last-child{border-bottom:0}
 .appicon img{width:60px;height:60px;border-radius:14px;flex:none;border:1px solid var(--ln)}
 .appicon b{display:block;color:var(--dk);margin-bottom:2px}
 .appicon span{display:block;color:var(--mu);line-height:1.5}
-.bycard{background:#fff;border-radius:22px;padding:14px 20px;margin:0 0 18px}
-.bycard .by{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tx);min-height:56px}
+.by{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--dk);border-radius:22px;text-decoration:none;color:var(--tx);min-height:56px}
 .by img,.whohead img{border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:var(--soft)}
 .by img{width:56px;height:56px}
 .whohead img{width:72px;height:72px}
@@ -176,6 +175,10 @@ details.mon .li:last-child{border-bottom:0}
 .by .go{display:block;color:var(--dk);font-weight:600;text-decoration:underline;margin-top:4px}
 .by .ar{color:var(--dk);font-size:1.6rem;flex:none}
 .whohead{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
+.word.mid{background:none;border-radius:0;padding:2px 8px;margin:8px 0 2px;text-align:center}
+.word.mid .qm{font-size:1.7rem;height:18px}
+.word.mid p{font-size:1.02rem;line-height:1.6;margin:2px 0}
+.word.mid .sig{text-align:center;font-size:.95rem;margin-top:2px}
 </style>
 </head>
 <body>
@@ -558,7 +561,7 @@ function chrome(path){
   top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive','who']],['기록 모음','records',['records','record','after']],['설정','settings',['settings','install']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive']],['기록 모음','records',['records','record','after']],['코치 소개','who',['who']],['설정','settings',['settings','install']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
@@ -885,11 +888,10 @@ function vHome(m){
   m.appendChild(h('div',{class:'duo'},
     h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'마음이 흐릿한 날, 10분 감정 일기')),
     h('a',{class:'btn big alt',href:'#/coach'},h('b',{},'셀프 코칭'),h('small',{},'지금의 나를 다시 정리하는 30분'))));
+  m.appendChild(h('div',{class:'word mid'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
-  m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord())));
-  m.appendChild(h('div',{class:'bycard'},coachBy()));
   var icShown=homeIcon(m);
   homeMine(m);
   homeBackup(m);
@@ -909,6 +911,7 @@ function vHome(m){
   if(!rec.length)m.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));
   rec.forEach(function(e){m.appendChild(recItem(e));});
   if(rec.length)m.appendChild(h('a',{class:'btn ghost',href:'#/records'},'기록 모음 보기'));
+  m.appendChild(h('h2',{},'이 노트를 만든 코치'));m.appendChild(coachBy());
   var fl=h('div',{class:'links',style:'margin-top:22px'});
   if(!icShown&&!isStandalone()&&!db.set.instDone&&!isKakao())fl.appendChild(h('a',{class:'lnk',href:'#/install'},'바로가기 아이콘 만들기'));
   fl.appendChild(h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면'));m.appendChild(fl);
