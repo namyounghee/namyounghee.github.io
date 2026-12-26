@@ -165,6 +165,16 @@ details.mon .li:last-child{border-bottom:0}
 .appicon img{width:60px;height:60px;border-radius:14px;flex:none;border:1px solid var(--ln)}
 .appicon b{display:block;color:var(--dk);margin-bottom:2px}
 .appicon span{display:block;color:var(--mu);line-height:1.5}
+.word .by{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ln);text-decoration:none;color:var(--tx);min-height:56px}
+.by img,.whohead img{border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:var(--soft)}
+.by img{width:56px;height:56px}
+.whohead img{width:72px;height:72px}
+.by .tx{flex:1;min-width:0;line-height:1.45}
+.by b{display:block;color:var(--dk);font-size:1.05rem}
+.by .cr{display:block;color:var(--mu);font-size:.95rem}
+.by .go{display:block;color:var(--dk);font-weight:600;text-decoration:underline;margin-top:4px}
+.by .ar{color:var(--dk);font-size:1.6rem;flex:none}
+.whohead{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -672,8 +682,11 @@ function coachCards(m){
   jt.appendChild(alink('카카오톡 채널 ‘리마인드 마음코칭’',KAKAO,'ghost'));
   m.appendChild(jt);
 }
+var CRED='국제코칭연맹(ICF) PCC · 한국코치협회 KPC';
+function coachPic(n){return h('img',{src:'https://namyounghee.github.io/assets/coach-namyounghee.jpg',alt:'',width:String(n),height:String(n),onerror:function(){this.style.display='none';}});}
+function coachBy(){return h('a',{class:'by',href:'#/who'},coachPic(56),h('span',{class:'tx'},h('b',{},'마음코치 남영희'),h('span',{class:'cr'},CRED),h('span',{class:'go'},'코치 소개 · 글 · 1:1 코칭 안내')),h('span',{class:'ar','aria-hidden':'true'},'›'));}
 function vWho(m){
-  m.appendChild(h('h1',{},'마음코치 남영희'));
+  m.appendChild(h('div',{class:'whohead'},coachPic(72),h('div',{},h('h1',{style:'margin:0'},'마음코치 남영희'),h('p',{class:'hint',style:'margin:2px 0 0'},CRED))));
   m.appendChild(h('p',{},'남의 기준 말고, 내 답을 찾는 라이프코칭'));
   coachCards(m);
   m.appendChild(disc());
@@ -874,8 +887,7 @@ function vHome(m){
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
-  m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
-  m.appendChild(h('div',{class:'links',style:'margin:-8px 0 10px'},h('a',{class:'lnk',href:'#/who'},'마음코치의 글과 코칭 보기')));
+  m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),coachBy()));
   var icShown=homeIcon(m);
   homeMine(m);
   homeBackup(m);
