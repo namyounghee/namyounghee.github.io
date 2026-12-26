@@ -643,14 +643,14 @@ function chrome(path){
   var top=document.getElementById('top');top.textContent='';
   var home=(path==='');
   top.appendChild(home?h('span',{style:'min-width:64px'}):h('button',{class:'lnk',type:'button',onclick:function(){if(history.length>1)history.back();else go('');}},'‹ 뒤로'));
-  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳','letter':'전하는 말','install':'바로가기 아이콘','who':'마음코치 남영희'};
+  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳','letter':'전하는 말','install':'바로가기 아이콘','opinion':'의견 보내기','who':'마음코치 남영희'};
   document.title=(TT[path.split('/')[0]]?TT[path.split('/')[0]]+' - ':'')+'리마인드 노트';
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'RE:mind'));
   var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
   top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive']],['기록 모음','records',['records','record','after']],['코치 소개','who',['who']],['설정','settings',['settings','install']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive']],['기록 모음','records',['records','record','after']],['코치 소개','who',['who']],['설정','settings',['settings','install','opinion']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
@@ -697,16 +697,27 @@ function entryCount(){return db.entries.filter(function(e){return !e.draft;}).le
 function isKakao(){return /KAKAOTALK/i.test(navigator.userAgent||'');}
 function exportAll(){
   if(isKakao()){toast('카톡 속 창에서는 파일을 내보낼 수 없습니다. 다른 브라우저로 열어 주세요');return false;}
-  var name='리마인드노트_'+today()+'.json',txt=JSON.stringify(db,null,1);
+  var name='리마인드노트_'+today()+'.html',txt=exportDoc();
   /* 아이폰은 파일을 그냥 내려받으면 글자 가득한 미리보기 화면이 떠서, 공유 창(파일에 저장)을 바로 띄운다 */
   if(isIos()&&navigator.share&&navigator.canShare&&typeof File==='function'){
-    try{var f=new File([txt],name,{type:'application/json'});
+    try{var f=new File([txt],name,{type:'text/html'});
       if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){exportDone();route();}).catch(function(er){if(er&&er.name==='AbortError')return;exportLink(txt,name);exportDone();route();});return false;}
     }catch(e){}
   }
   exportLink(txt,name);exportDone();return true;
 }
-function exportLink(txt,name){var blob=new Blob([txt],{type:'application/json'});var a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.appendChild(a);a.click();a.remove();}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* 내보내는 파일: 열면 글로 읽히는 문서이고, 맨 끝에 다시 가져올 때 쓰는 자료가 함께 들어 있다 */
+function exportDoc(){
+  var es=sorted().filter(function(e){return !e.draft;});
+  var body=es.map(function(e){return '<h2>'+esc(fmt(e.date,true))+' · '+esc(TYPE[e.type])+'</h2>'+rowsOf(e).map(function(x){return '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p>';}).join('');}).join('');
+  return '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리마인드 노트 기록 '+today()+'</title>'
+    +'<style>body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.7;max-width:640px;margin:0 auto;padding:24px 20px;color:#222;background:#fff;word-break:keep-all}h1{color:#0F4A30;font-size:1.5rem;margin:0 0 8px}h2{color:#0F4A30;font-size:1.15rem;margin:30px 0 4px;padding-top:20px;border-top:1px solid #cfd8cf}h3{font-size:1rem;margin:14px 0 2px;color:#0F4A30}p{margin:0 0 6px;white-space:pre-wrap}.hint{color:#555;font-size:.95rem}</style></head><body>'
+    +'<h1>리마인드 노트 기록</h1><p class="hint">'+esc(fmt(today(),true))+'에 내보낸 기록 '+es.length+'편입니다. 이 파일은 리마인드 노트 설정의 ‘파일에서 가져오기’로 다시 넣을 수 있어요.</p>'
+    +(body||'<p>아직 기록이 없습니다.</p>')
+    +'<script type="application/json" id="remind-note-data">'+JSON.stringify(db).replace(/</g,'\\u003c')+'<\/script></body></html>';
+}
+function exportLink(txt,name){var blob=new Blob([txt],{type:'text/html;charset=utf-8'});var a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.appendChild(a);a.click();a.remove();}
 function exportDone(){db.set.lastExport=today();db.set.nudgeN=entryCount()+7;save();toast('파일로 내보냈습니다');}
 function homeBackup(m){
   var n=entryCount();var saf=(plat()==='ios'&&!isStandalone());if(n<(db.set.nudgeN||7))return;
@@ -1012,7 +1023,7 @@ function vHome(m){
   m.appendChild(h('h2',{},'이 노트를 만든 코치'));m.appendChild(coachBy());
   var fl=h('div',{class:'links',style:'margin-top:22px'});
   if(!icShown&&!isStandalone()&&!db.set.instDone&&!isKakao())fl.appendChild(h('a',{class:'lnk',href:'#/install'},'바로가기 아이콘 만들기'));
-  fl.appendChild(h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면'));m.appendChild(fl);
+  fl.appendChild(h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면'));fl.appendChild(h('a',{class:'lnk',href:'#/opinion'},'의견 보내기'));m.appendChild(fl);
 }
 
 /* ===== 셀프 코칭 ===== */
@@ -1359,6 +1370,23 @@ function vRecord(m,e){
 }
 
 /* ===== 설정 ===== */
+/* 의견 보내기: 여기 적은 글만 코치의 의견함(구글 설문지)으로 간다. 기록은 보내지 않는다 */
+var OPN_URL='https://docs.google.com/forms/d/e/1FAIpQLSfwOe7VzOkDxFbmbg6XwZmXt9KCcGghiIo04BAMo9cFk5GzGQ/formResponse',OPN_KEY='entry.967239915',opnTmp='',opnSent=false;
+function opinionBox(m){
+  if(opnSent){m.appendChild(h('p',{class:'big-t'},'잘 전해졌어요. 고맙습니다.'));m.appendChild(lnkb('하나 더 보내기',function(){opnSent=false;route();}));return;}
+  var id='f'+(uid++);var ta=h('textarea',{id:id,rows:4});ta.setAttribute('maxlength','1000');ta.setAttribute('placeholder','예: 글씨가 작아요');ta.value=opnTmp;
+  ta.addEventListener('input',function(){opnTmp=ta.value;});
+  var b=btn('보내기',function(){
+    var v=ta.value.trim();if(!v){toast('의견을 적어 주세요');ta.focus();return;}
+    if(navigator.onLine===false){toast('인터넷이 끊겨 있어요. 연결한 뒤 다시 눌러 주세요');return;}
+    b.disabled=true;b.textContent='보내는 중…';
+    fetch(OPN_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:OPN_KEY+'='+encodeURIComponent(v)}).then(function(){opnTmp='';opnSent=true;route();},function(){b.disabled=false;b.textContent='보내기';toast('보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요');});
+  });
+  m.appendChild(h('label',{for:id},'불편한 점이나 바라는 점'));m.appendChild(ta);m.appendChild(h('div',{style:'height:10px'}));m.appendChild(b);
+  m.appendChild(h('p',{class:'hint'},'여기 적은 글만 코치에게 전해져요. 일기 기록은 보내지 않습니다. 이름 없이 전해져서 답장은 드리지 못해요.'));
+}
+function opinionKakao(m){m.appendChild(h('p',{class:'hint'},'답이 필요한 이야기는 카카오톡 채널로 보내 주세요.'));m.appendChild(alink('카카오톡 채팅 열기',KAKAO+'/chat','ghost small'));}
+function vOpinion(m){m.appendChild(h('h1',{},'의견 보내기'));opinionBox(m);opinionKakao(m);}
 function vSettings(m){
   m.appendChild(h('h1',{},'설정'));
   m.appendChild(h('h2',{style:'margin-top:8px'},'글자 크기'));
@@ -1368,11 +1396,12 @@ function vSettings(m){
   if(plat()==='ios'&&!isStandalone())m.appendChild(h('p',{class:'hint'},'아이폰 사파리는 일주일 넘게 열지 않은 노트의 기록을 스스로 지우기도 합니다.'));
   m.appendChild(h('p',{class:'hint'},db.set.lastExport?'마지막으로 내보낸 날: '+fmt(db.set.lastExport,true):'아직 내보낸 적이 없습니다.'));
   m.appendChild(btn('전체 기록 파일로 내보내기',function(){if(exportAll())route();},'ghost'));
-  if(isIos())m.appendChild(h('p',{class:'hint'},'아이폰은 공유 창이 뜹니다. ‘파일에 저장’을 눌러 주세요. 영어와 기호가 가득한 화면이 뜨면 고장이 아니라 기록 파일이에요. 그 화면 아래 공유 단추에서 ‘파일에 저장’을 누르면 됩니다.'));
+  m.appendChild(h('p',{class:'hint'},'내보낸 파일은 열면 글로 읽을 수 있고, ‘파일에서 가져오기’로 다시 넣을 수도 있습니다.'+(isIos()?' 아이폰은 공유 창이 뜨면 ‘파일에 저장’을 눌러 주세요.':'')));
   m.appendChild(h('div',{style:'height:10px'}));
-  var fi=h('input',{type:'file',accept:'.json,application/json',style:'display:none',id:'imp'});
+  var fi=h('input',{type:'file',accept:'.html,.json,text/html,application/json',style:'display:none',id:'imp'});
   fi.addEventListener('change',function(){var f=fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(){
-    var d;try{d=JSON.parse(r.result);}catch(x){toast('이 파일은 읽을 수 없습니다');return;}
+    var raw=String(r.result||''),mm=raw.match(/<script type="application\/json" id="remind-note-data">([\s\S]*?)<\/script>/);
+    var d;try{d=JSON.parse(mm?mm[1]:raw);}catch(x){toast('이 파일은 읽을 수 없습니다');return;}
     if(!d||!Array.isArray(d.entries)){toast('리마인드 노트 파일이 아니에요');return;}
     var ok=d.entries.filter(function(e){return e&&typeof e.id==='string'&&TYPE[e.type]&&typeof e.date==='string';});
     ask('기록 '+ok.length+'개를 가져올까요? 같은 기록은 덮어쓰고, 나머지는 그대로 둡니다.','가져오기','그만둘래요').then(function(y){if(!y)return;
@@ -1391,8 +1420,7 @@ function vSettings(m){
   m.appendChild(h('a',{class:'btn ghost',href:'#/coach-intro/0/view'},'셀프 코칭 여는 글과 쓰는 법'));m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(h('a',{class:'btn ghost',href:'#/diary-guide'},'감정 일기 쓰는 법과 예시'));
   m.appendChild(h('div',{style:'height:10px'}));
-  m.appendChild(h('p',{},'쓰다가 불편한 점이나 바라는 점은 카카오톡 채널로 알려 주세요.'));
-  m.appendChild(alink('카카오톡 채널로 의견 보내기',KAKAO+'/chat','ghost'));
+  m.appendChild(h('h2',{},'의견 보내기'));opinionBox(m);opinionKakao(m);
   m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터'));
 }
 
@@ -1404,6 +1432,7 @@ function route(){
   var path=raw;var m=document.getElementById('app');m.textContent='';uid=0;
   var a=p[0],b=p[1],c=p[2];
   if(a!=='diary'&&a!=='diary-guide')editTmp=null;
+  if(a!=='settings'&&a!=='opinion')opnSent=false;
   breathQuit();
   chrome(a?path:'');
   var e;
@@ -1437,6 +1466,7 @@ function route(){
   else if(a==='records')vRecords(m);
   else if(a==='record'&&(e=getE(b)))vRecord(m,e);
   else if(a==='settings')vSettings(m);
+  else if(a==='opinion')vOpinion(m);
   else if(a==='who')vWho(m);
   else if(a==='install')vInstall(m);
   else if(a==='arrive')vArrive(m);
