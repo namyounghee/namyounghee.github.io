@@ -175,10 +175,11 @@ details.mon .li:last-child{border-bottom:0}
 .by .go{display:block;color:var(--dk);font-weight:600;text-decoration:underline;margin-top:4px}
 .by .ar{color:var(--dk);font-size:1.6rem;flex:none}
 .whohead{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
-.word.mid{background:none;border-radius:0;padding:2px 8px;margin:8px 0 2px;text-align:center}
-.word.mid .qm{font-size:1.7rem;height:18px}
-.word.mid p{font-size:1.02rem;line-height:1.6;margin:2px 0}
-.word.mid .sig{text-align:center;font-size:.95rem;margin-top:2px}
+.word.top{padding:14px 18px 12px;margin:10px 0 14px}
+.word.top .qm{font-size:1.9rem;height:20px}
+.word.top p{font-size:1.05rem;line-height:1.65;margin:2px 0}
+.word.top .sig{margin-top:4px}
+.ws{display:inline-block;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -570,6 +571,8 @@ function chrome(path){
 var WORDS=['맞춤법도, 예쁜 문장도 필요 없어요. 단어 몇 개면 충분해요.','이름을 붙이면, 감정이 조금 작아져요.','잘 쓰려고 하지 않으셔도 돼요. 정리되지 않은 한 줄이면 충분해요.','감정 아래에는 바람이 있어요.','“모르겠다”도 답이에요.','다 못 해도 괜찮아요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.','지나온 경험은 실패가 아니라 다음 선택을 위한 자원이에요.','잘 안 된 날도 괜찮아요. 왜 막혔는지가 다음 설계의 재료가 되거든요.','한 걸음이 너무 클 때는 반으로 줄이세요. 그래도 크면 또 반으로요.','하루 일기는 점이고, 일주일은 선이에요.','빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.','스스로 고른 작은 약속은 지킬 힘도 내 안에서 나와요.'];
 /* 인사말: 로드 초안 (코치님 확인 전) */
 function hello(){var hr=new Date().getHours();return hr<5?'밤이 깊었네요.':hr<11?'좋은 아침입니다.':hr<17?'오늘 하루, 어떻게 지나고 있나요?':hr<22?'오늘 하루도 애쓰셨어요.':'밤이 깊었네요.';}
+/* 글귀는 문장 단위로 줄이 바뀌게: 문장마다 한 덩어리로 묶는다 */
+function wordP(t){var p=h('p',{});var parts=t.match(/[^.?!]+[.?!]+[”’]?\s*/g)||[t];parts.forEach(function(s,i){if(i)p.appendChild(document.createTextNode(' '));var w=s.trim().split(' '),o=w[0];for(var k=1;k<w.length;k++)o+=(w[k-1].length===1?'\u00a0':' ')+w[k];p.appendChild(h('span',{class:'ws'},o));});return p;}
 function todayWord(){var d=new Date();var n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000);return WORDS[n%WORDS.length];}
 /* ===== 전하는 말 (코치님 무료 노트 여는 글 문장) ===== */
 function coachFace(){return h('div',{class:'face'},h('img',{src:'https://namyounghee.github.io/assets/coach-namyounghee.jpg',alt:'마음코치 남영희',width:'160',height:'213',onerror:function(){this.style.display='none';}}));}
@@ -598,7 +601,7 @@ function vDiaryHello(m){
   m.appendChild(btn('쓰러 가기',function(){db.set.dHello=true;save();route();}));
 }
 /* 인사 아래 한 줄, 내가 나에게 한 말: 로드 초안 문장 포함 */
-function helloSub(){var l=recentLogs(0);if(!l.length)return '한 줄이면 충분해요.';var g=diffDays(l[0].date,today());return g<=0?'오늘의 마음을 적어 두셨네요.':g<=2?'다시 오셨네요. 반갑습니다.':'오랜만입니다. 쉬었다 와도 괜찮아요.';}
+function helloSub(){var l=recentLogs(0);if(!l.length)return '';var g=diffDays(l[0].date,today());return g<=0?'오늘의 마음을 적어 두셨네요.':g<=2?'다시 오셨네요. 반갑습니다.':'오랜만입니다. 쉬었다 와도 괜찮아요.';}
 function homeMine(m){var e=recentLogs(0).filter(function(x){return x.f&&(x.f.words||'').trim();})[0];if(!e)return;
   m.appendChild(h('div',{class:'mine',style:'padding:14px 18px;border-radius:22px;margin:0 0 18px'},h('p',{class:'lab'},fmt(e.date)+', 내가 나에게 한 말'),h('p',{style:'font-size:1.08rem'},e.f.words.trim())));}
 /* ===== 기록 지키기, 카톡 속 창, 도움 받을 곳 ===== */
@@ -881,14 +884,14 @@ function vHome(m){
   if(!db.set.welcomed&&!db.entries.length){vWelcome(m,false);return;}
   m.appendChild(h('p',{class:'date'},fmt(today(),true)));
   m.appendChild(h('h1',{class:'hello',style:'margin-bottom:4px'},hello()));
-  m.appendChild(h('p',{class:'hint',style:'margin:0 0 14px'},helloSub()));
+  var hs=helloSub();if(hs)m.appendChild(h('p',{class:'hint',style:'margin:0 0 6px'},hs));
+  m.appendChild(h('div',{class:'word top'},h('span',{class:'qm','aria-hidden':'true'},'“'),wordP(todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
   homeKakao(m);
   if(!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
   homeStep(m);
   m.appendChild(h('div',{class:'duo'},
     h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'마음이 흐릿한 날, 10분 감정 일기')),
     h('a',{class:'btn big alt',href:'#/coach'},h('b',{},'셀프 코칭'),h('small',{},'지금의 나를 다시 정리하는 30분'))));
-  m.appendChild(h('div',{class:'word mid'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
@@ -908,7 +911,7 @@ function vHome(m){
   homeWeek(m);
   var rec=sorted().slice(0,3);
   m.appendChild(h('h2',{},'최근 기록'));
-  if(!rec.length)m.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));
+  if(!rec.length)m.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 첫 기록을 남기면 여기에 보여요.'));
   rec.forEach(function(e){m.appendChild(recItem(e));});
   if(rec.length)m.appendChild(h('a',{class:'btn ghost',href:'#/records'},'기록 모음 보기'));
   m.appendChild(h('h2',{},'이 노트를 만든 코치'));m.appendChild(coachBy());
