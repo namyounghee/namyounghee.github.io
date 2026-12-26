@@ -332,7 +332,7 @@ function scale(obj,key,onch){
   paint();return wrap;
 }
 var DISC='코칭은 의료적 진단이나 치료를 대신하지 않아요. 스스로를 해치고 싶은 마음이 들 만큼 힘드시다면 먼저 자살예방상담전화 109, 정신건강위기상담 1577-0199(24시간)나 가까운 병원의 도움을 받아 주세요.';
-function discShort(){return h('p',{class:'disc'},'많이 힘든 날에는 ',h('a',{href:'tel:109',style:'color:var(--dk);font-weight:600'},'자살예방상담전화 109'),'로 전화해 주세요.');}
+function discShort(){return h('p',{class:'disc'},'많이 힘든 날에는 ',h('a',{href:'tel:109',style:'color:var(--dk);font-weight:600;white-space:nowrap'},'자살예방상담전화 109'),'로 전화해 주세요.');}
 function disc(){var p=h('p',{class:'disc'});DISC.split(/(1577-0199)/).forEach(function(s){p.appendChild(s==='1577-0199'?h('span',{style:'white-space:nowrap'},s):document.createTextNode(s));});return p;}
 function btn(text,fn,cls){return h('button',{class:'btn '+(cls||''),type:'button',onclick:fn},text);}
 function alink(text,href,cls){return h('a',{class:'btn '+(cls||'ghost'),href:href,target:'_blank',rel:'noopener noreferrer'},text);}
@@ -425,7 +425,7 @@ function tally(list,fn){var m={},ord=[];list.forEach(function(e){var seen={};(fn
 function placeHits(e){var t=sceneOf(e);return PLACE_WORDS.filter(function(w){return t.indexOf(w)>=0;});}
 function valueHits(e){var t=wantOf(e);return Object.keys(VALUE_MAP).filter(function(k){return VALUE_MAP[k].some(function(w){return t.indexOf(w)>=0;});});}
 function crisisBox(){
-  var p=h('p',{});DISC.split(/(109|1577-0199)/).forEach(function(s){if(s==='109')p.appendChild(h('a',{href:'tel:109',style:'color:var(--dk);font-weight:700'},s));else if(s==='1577-0199')p.appendChild(h('a',{href:'tel:15770199',style:'color:var(--dk);font-weight:700'},s));else p.appendChild(document.createTextNode(s));});
+  var p=h('p',{});DISC.split(/(109|1577-0199)/).forEach(function(s){if(s==='109')p.appendChild(h('a',{href:'tel:109',style:'color:var(--dk);font-weight:700;white-space:nowrap'},s));else if(s==='1577-0199')p.appendChild(h('a',{href:'tel:15770199',style:'color:var(--dk);font-weight:700;white-space:nowrap'},s));else p.appendChild(document.createTextNode(s));});
   return h('div',{class:'crisis',role:'alert'},p);
 }
 function oneLine(label,val){var id='f'+(uid++);var i=h('input',{id:id,type:'text'});i.value=val||'';return {box:h('div',{},h('label',{for:id},label),i),input:i};}
