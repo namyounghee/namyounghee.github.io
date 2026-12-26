@@ -165,7 +165,7 @@ details.mon .li:last-child{border-bottom:0}
 .appicon img{width:60px;height:60px;border-radius:14px;flex:none;border:1px solid var(--ln)}
 .appicon b{display:block;color:var(--dk);margin-bottom:2px}
 .appicon span{display:block;color:var(--mu);line-height:1.5}
-.word .by{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ln);text-decoration:none;color:var(--tx);min-height:56px}
+.by{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border:1.5px solid var(--dk);border-radius:22px;text-decoration:none;color:var(--tx);min-height:56px}
 .by img,.whohead img{border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:var(--soft)}
 .by img{width:56px;height:56px}
 .whohead img{width:72px;height:72px}
@@ -887,7 +887,8 @@ function vHome(m){
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
-  m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),coachBy()));
+  m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
+  m.appendChild(coachBy());
   var icShown=homeIcon(m);
   homeMine(m);
   homeBackup(m);
