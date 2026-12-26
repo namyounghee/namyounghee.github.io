@@ -1439,7 +1439,7 @@ function route(){
   if(a!=='diary'&&a!=='diary-guide')editTmp=null;
   if(a!=='settings'&&a!=='opinion')opnSent=false;
   breathQuit();
-  if(typeof updAt==='number')updCheck();
+  if(typeof updAt==='number'){updCheck();updPaint();}
   chrome(a?path:'');
   var e;
   try{
@@ -1488,11 +1488,16 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 알림: 올라와 있는 판 번호만 읽어 와서 더 새로우면 한 줄로 알려요. 기록은 어디로도 보내지 않아요. */
-var VER=46,updAt=Date.now(),updLater=false;
+var VER=47,updAt=Date.now(),updLater=false,updReady=false;
 function doReload(){location.reload();}
-function updShow(){var u=document.getElementById('upd');if(!u||updLater||u.classList.contains('on'))return;u.textContent='';
-  u.appendChild(h('p',{class:'big-t'},'새 판이 나왔어요'));u.appendChild(h('p',{class:'hint'},'쓰던 글이 있으면 먼저 저장해 주세요.'));
-  u.appendChild(h('div',{class:'row'},btn('나중에',function(){updLater=true;u.classList.remove('on');},'ghost'),btn('지금 바꾸기',function(){doReload();})));
+function updShow(){updReady=true;updPaint();}
+/* 알림은 글을 쓰지 않는 첫 화면에서만 보여 준다. 기록은 휴대폰에 그대로 남는다 */
+function updPaint(){var u=document.getElementById('upd');if(!u)return;
+  var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
+  if(!(updReady&&!updLater&&a0==='')){u.classList.remove('on');return;}
+  if(u.classList.contains('on'))return;u.textContent='';
+  u.appendChild(h('p',{class:'big-t'},'앱이 조금 새로워졌어요'));u.appendChild(h('p',{},'지금까지 쓴 기록은 그대로 남아 있어요.'));
+  u.appendChild(h('div',{class:'row'},btn('나중에',function(){updLater=true;u.classList.remove('on');},'ghost'),btn('새 화면 보기',function(){doReload();})));
   u.classList.add('on');}
 function updCheck(force){if(updLater||location.protocol!=='https:')return;var now=Date.now();if(!force&&now-updAt<300000)return;updAt=now;
   try{fetch(location.pathname+'?v='+now,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=/var VER=(\d+)[,;]/.exec(t||'');if(m&&+m[1]>VER)updShow();}).catch(function(){});}catch(er){}}
