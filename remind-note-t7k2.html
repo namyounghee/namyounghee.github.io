@@ -161,6 +161,10 @@ details.mon .li:last-child{border-bottom:0}
 .bar-b[aria-pressed=true] span{font-weight:700;color:var(--dk)}
 .bar-b:focus-visible{outline:2px solid var(--dk);outline-offset:2px;border-radius:6px}
 .meter-ends{display:flex;justify-content:space-between;color:var(--mu);font-size:.875rem;margin-top:6px}
+.appicon{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0}
+.appicon img{width:60px;height:60px;border-radius:14px;flex:none;border:1px solid var(--ln)}
+.appicon b{display:block;color:var(--dk);margin-bottom:2px}
+.appicon span{display:block;color:var(--mu);line-height:1.5}
 </style>
 </head>
 <body>
@@ -309,7 +313,7 @@ var WEATHER=['맑음','구름','흐림','비','천둥'];
 var EMO=[['편안하고 기쁠 때',['기쁨','설렘','뿌듯함','고마움','편안함','안도','든든함','즐거움','홀가분함']],['슬프고 아플 때',['서운함','속상함','외로움','허전함','그리움','막막함','실망','아쉬움']],['불안할 때',['걱정','불안','초조함','두려움','긴장','조급함','망설임']],['화가 날 때',['짜증','억울함','답답함','분함','불편함','서러움','질투']],['지쳤을 때',['지침','무기력','공허함','버거움','귀찮음','멍함']],['나를 향할 때',['미안함','부끄러움','죄책감','민망함','자책','아쉬움']]];
 var BODY=['어깨가 뭉쳐요','가슴이 답답해요','목이 메어요','배가 더부룩해요','머리가 무거워요','얼굴이 달아올라요','숨이 얕아요','손이 차가워요'];
 var DQ=['그 감정은 나에게 무엇을 지켜 달라고 말하고 있나요?','그 순간, 누군가 어떤 말을 해 주었다면 좋았을까요?','그 바람이 채워졌다면, 오늘은 어떤 하루였을까요?','그 바람은 나에게 어떤 것이 중요하다는 뜻일까요?','“모르겠다”는 마음이 든다면, 만약 안다면 뭐라고 답할 것 같나요?','그 바람을 위해 오늘 나에게 해 줄 수 있는 가장 작은 것은?'];
-var KAKAO='https://pf.kakao.com/_BxjFNn',BOOK='https://booking.naver.com/booking/6/bizes/1789776';
+var KAKAO='https://pf.kakao.com/_BxjFNn',BOOK='https://booking.naver.com/booking/6/bizes/1789776',BLOG='https://blog.naver.com/mindcoaching_123',BRUNCH='https://brunch.co.kr/@nowthanks123';
 var TYPE={coach:'셀프 코칭',diary:'감정 일기',line:'한 줄 기록',week:'일주일 돌아보기'};
 
 /* ===== 기록을 글자로 바꾸기 (보기·복사 같이 씀) ===== */
@@ -536,14 +540,14 @@ function chrome(path){
   var top=document.getElementById('top');top.textContent='';
   var home=(path==='');
   top.appendChild(home?h('span',{style:'min-width:64px'}):h('button',{class:'lnk',type:'button',onclick:function(){if(history.length>1)history.back();else go('');}},'‹ 뒤로'));
-  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳','letter':'전하는 말','install':'홈 화면에 두기'};
+  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','help':'도움 받을 곳','letter':'전하는 말','install':'바로가기 아이콘','who':'마음코치 남영희'};
   document.title=(TT[path.split('/')[0]]?TT[path.split('/')[0]]+' - ':'')+'리마인드 노트';
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'RE:mind'));
   var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
   top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
-  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive']],['기록 모음','records',['records','record','after']],['설정','settings',['settings','install']]].forEach(function(x){
+  [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','help','arrive','who']],['기록 모음','records',['records','record','after']],['설정','settings',['settings','install']]].forEach(function(x){
     var a=h('a',{href:'#/'+x[1]},x[0]);if(x[2].indexOf(cur)>=0)a.setAttribute('aria-current','page');t.appendChild(a);});
 }
 
@@ -596,6 +600,12 @@ function homeBackup(m){
   m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'기록이 '+n+'편 모였어요'),h('p',{},saf?'아이폰 사파리는 일주일 넘게 열지 않은 노트의 기록을 지울 수 있습니다. 파일로 내보내 두면 그래도 남아요.':'파일로 내보내 두면 휴대폰을 바꾸거나 인터넷 기록을 지워도 남습니다.'),
     h('div',{class:'row'},btn('다음에 할게요',function(){db.set.nudgeN=n+3;save();route();},'ghost'),btn('파일로 내보내기',function(){exportAll();route();}))));
 }
+function homeIcon(m){
+  if(isStandalone()||db.set.instDone||db.set.iconNo||isKakao()||!GUIDE[plat()])return false;
+  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'다음엔 아이콘으로 바로 오세요'),iconShow('홈 화면에 이 아이콘을 만들어 두면 주소를 찾지 않고 바로 들어옵니다.'),
+    h('div',{class:'row'},btn('괜찮아요',function(){db.set.iconNo=true;save();route();},'ghost'),h('a',{class:'btn',href:'#/install'},'아이콘 만들기'))));
+  return true;
+}
 function homeKakao(m){
   if(!isKakao()||db.set.kakaoOk)return;
   var url=location.href.split('#')[0];
@@ -603,7 +613,7 @@ function homeKakao(m){
     h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:extUrl()},'다른 브라우저로 열기')),
     h('p',{class:'hint'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
 }
-/* ===== 홈 화면에 두기 (안내 문장은 로드 초안) ===== */
+/* ===== 홈 화면에 바로가기 아이콘 만들기 (안내 문장은 로드 초안) ===== */
 var instEv=null;
 function isStandalone(){try{return navigator.standalone===true||!!(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: fullscreen)').matches));}catch(e){return false;}}
 function isIos(){var u=navigator.userAgent||'';return /iPhone|iPad|iPod/i.test(u)||(/Macintosh/i.test(u)&&navigator.maxTouchPoints>1);}
@@ -639,13 +649,43 @@ var GUIDE={
 var GNAME={ios:'아이폰 사파리',ios2:'아이폰 크롬',samsung:'갤럭시 삼성 인터넷',android:'안드로이드 크롬'};
 function copyAddr(){var u=location.href.split('#')[0];var no=function(){toast('복사가 안 됐어요. 주소 칸을 길게 눌러 복사해 주세요');};try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast('주소를 복사했습니다');},no);return;}}catch(e){}no();}
 function otherGuides(m,skip,title,keys){m.appendChild(h('h2',{},title));(keys||['samsung','android','ios','ios2']).forEach(function(k){if(k===skip)return;m.appendChild(h('details',{},h('summary',{},GNAME[k]),GUIDE[k]()));});}
+function iconShow(text){return h('div',{class:'appicon'},h('img',{src:'https://namyounghee.github.io/assets/icon-192.png',alt:'',width:'60',height:'60',onerror:function(){this.style.display='none';}}),h('div',{},h('b',{},'리마인드 노트'),h('span',{},text)));}
+var ICON_WHERE='홈 화면에 안 보이면 맨 마지막 쪽이나 앱 목록에서 ‘리마인드 노트’를 찾아 보세요.';
+function coachCards(m){
+  var rd=h('div',{class:'card'});rd.appendChild(h('p',{class:'big-t'},'코치의 글 읽기'));
+  rd.appendChild(alink('네이버 블로그에서 글 읽기',BLOG,'soft'));rd.appendChild(h('div',{style:'height:10px'}));
+  rd.appendChild(alink('브런치에서 에세이 읽기',BRUNCH,'ghost'));
+  m.appendChild(rd);
+  var co=h('div',{class:'card'});
+  co.appendChild(h('p',{class:'lab'},'RE:mind 코칭센터 대표 코치'));co.appendChild(h('p',{class:'big-t'},'마음코치 남영희'));
+  co.appendChild(h('p',{},'초등학생 두 아이를 키우는 엄마이자 라이프 코치입니다. 코치이지만 집에서는 여전히 서툰 [아마추어 엄마]이기도 하고요. 빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'));
+  ['국제코칭연맹(ICF) PCC · 한국코치협회 전문코치(KPC)','코칭 수련 1,500시간 이상','KAC·KPC 시험 대비 멘토코치','MBTI 전문강사 · 국제공인 NLP Practitioner','전) 한양대·동덕여대 취업·진로 코치','상담심리지도사 1급 · 직업상담사 2급','공저 『오늘도 나를 보다』 『행복이라 말해요』'].forEach(function(s){co.appendChild(h('p',{style:'margin:2px 0'},s));});
+  m.appendChild(co);
+  var jt=h('div',{class:'card'});
+  jt.appendChild(h('p',{class:'big-t'},'이럴 땐 코치와 함께해 보세요'));
+  ['같은 질문 앞에서 몇 주째 같은 자리를 맴돌 때','답은 알 것 같은데 결정을 계속 미루고 있을 때','한 걸음은 뗐는데 이어지지 않을 때','내 이야기를 끝까지 들어 줄 사람이 필요할 때'].forEach(function(s){jt.appendChild(h('p',{style:'margin:4px 0'},s));});
+  jt.appendChild(h('h3',{},'1:1 라이프 코칭'));jt.appendChild(h('p',{},'ZOOM 또는 전화, 1회 60분, 매회 코칭 일지'));
+  jt.appendChild(h('h3',{},'엄마 감정 그룹코칭 RE:Birth'));jt.appendChild(h('p',{},'4주, 기수당 5명'));
+  jt.appendChild(h('h3',{},'코치 더 코치'));jt.appendChild(h('p',{},'KAC·KPC 실기 준비 멘토 코칭'));
+  jt.appendChild(h('div',{style:'height:8px'}));
+  jt.appendChild(alink('1:1 라이프 코칭 신청과 자세한 안내',BOOK,'soft'));jt.appendChild(h('div',{style:'height:10px'}));
+  jt.appendChild(alink('카카오톡 채널 ‘리마인드 마음코칭’',KAKAO,'ghost'));
+  m.appendChild(jt);
+}
+function vWho(m){
+  m.appendChild(h('h1',{},'마음코치 남영희'));
+  m.appendChild(h('p',{},'남의 기준 말고, 내 답을 찾는 라이프코칭'));
+  coachCards(m);
+  m.appendChild(disc());
+}
 function vInstall(m){
   var pf=plat();
-  m.appendChild(h('h1',{},'홈 화면에 두기'));
-  if(isStandalone()){m.appendChild(h('p',{},'이미 홈 화면에서 열고 계세요. 따로 하실 일은 없습니다.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));return;}
-  if(db.set.instDone){m.appendChild(h('p',{},'홈 화면에 추가했습니다. 이제 홈 화면의 아이콘으로 열어 주세요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(GUIDE[pf])m.appendChild(h('details',{style:'margin-top:22px'},h('summary',{},'아이콘이 안 보인다면'),GUIDE[pf]()));return;}
+  m.appendChild(h('h1',{},'홈 화면에 바로가기 아이콘 만들기'));
+  if(isStandalone()){m.appendChild(h('p',{},'지금 홈 화면의 바로가기 아이콘으로 들어와 계십니다. 따로 하실 일은 없어요.'));m.appendChild(iconShow('이 모양이 이 노트의 아이콘입니다. 다음에도 이 아이콘을 누르면 바로 들어와요.'));m.appendChild(h('p',{class:'hint'},ICON_WHERE));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));return;}
+  if(db.set.instDone){m.appendChild(h('p',{},'아이콘을 만들었습니다. 이제 홈 화면에서 아래 모양의 아이콘을 눌러 열어 주세요.'));m.appendChild(iconShow('이 모양의 아이콘을 누르면 주소 없이 바로 들어와요.'));m.appendChild(h('p',{class:'hint'},ICON_WHERE));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(GUIDE[pf])m.appendChild(h('details',{style:'margin-top:22px'},h('summary',{},'아이콘이 안 보인다면'),GUIDE[pf]()));return;}
   m.appendChild(h('p',{},'안 하셔도 괜찮아요. 받은 주소를 눌러 열면 똑같이 쓰고 기록할 수 있습니다.'));
-  m.appendChild(h('p',{},'자주 여는 분은 홈 화면(바탕화면)에 아이콘을 두면 주소를 찾지 않고 바로 열 수 있어요.'));
+  m.appendChild(h('p',{},'자주 여는 분은 홈 화면(바탕화면)에 바로가기 아이콘을 만들어 두면 주소를 찾지 않고 바로 열 수 있어요.'));
+  m.appendChild(iconShow('만들면 홈 화면에 이 아이콘이 생깁니다. 누르면 바로 들어와요.'));
   if(pf==='kakao'){
     m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'먼저 다른 브라우저로 열어 주세요'),h('p',{},'지금은 카톡 속 창이라 홈 화면에 둘 수 없어요. 아래 단추를 누르면 다른 브라우저에서 아이콘 만들기 안내가 열립니다.'),
       h('a',{class:'btn',href:extUrl()},'다른 브라우저로 열기'),
@@ -657,7 +697,7 @@ function vInstall(m){
     return;
   }
   if(instEv&&(pf==='samsung'||pf==='android')){
-    m.appendChild(btn('홈 화면에 추가하기',function(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('홈 화면에 추가했습니다');}route();});}));
+    m.appendChild(btn('바로가기 아이콘 만들기',function(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('아이콘을 만들었습니다');}route();});}));
     m.appendChild(h('p',{class:'hint',style:'margin-top:10px'},'누르면 ‘설치’를 묻는 창이 떠요. ‘설치’라고 나와도 이 노트의 아이콘이 생기는 겁니다.'));
     otherGuides(m,null,'단추가 안 될 때',[pf]);
     return;
@@ -683,15 +723,16 @@ function vInstall(m){
 }
 /* 카톡 속 창에서 다른 브라우저로 넘어온 사람에게: 다시 오는 길(아이콘)부터 (문장은 로드 초안) */
 function extUrl(){var u=location.href.split('#')[0].split('?')[0];return 'kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?from=kakao');}
-function installNow(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('홈 화면에 추가했습니다');}route();});}
+function installNow(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('아이콘을 만들었습니다');}route();});}
 function vArrive(m){
   var pf=plat();
   m.appendChild(h('h1',{},'이제 이 브라우저에서 씁니다'));
   m.appendChild(h('p',{},'쓴 글은 이 브라우저에 저장됩니다. 창을 닫아도 지워지지 않아요.'));
   if(isStandalone()){m.appendChild(h('a',{class:'btn',href:'#/'},'쓰러 가기'));return;}
-  if(db.set.instDone){m.appendChild(h('p',{},'홈 화면에 아이콘을 만들었습니다. 다음부터는 그 아이콘을 눌러 열어 주세요.'));m.appendChild(h('a',{class:'btn',href:'#/'},'쓰러 가기'));return;}
+  if(db.set.instDone){m.appendChild(h('p',{},'홈 화면에 아이콘을 만들었습니다. 다음부터는 아래 모양의 아이콘을 눌러 열어 주세요.'));m.appendChild(iconShow('이 모양의 아이콘을 누르면 바로 들어와요.'));m.appendChild(h('p',{class:'hint'},ICON_WHERE));m.appendChild(h('a',{class:'btn',href:'#/'},'쓰러 가기'));return;}
   m.appendChild(h('h2',{},'다시 오는 길 만들어 두기'));
   m.appendChild(h('p',{},'홈 화면(바탕화면)에 아이콘을 만들어 두면, 창을 닫아도 아이콘만 누르면 바로 돌아옵니다.'));
+  m.appendChild(iconShow('만들면 홈 화면에 이 아이콘이 생깁니다.'));
   var one=!!instEv&&(pf==='samsung'||pf==='android');
   if(one){m.appendChild(btn('홈 화면에 아이콘 만들기',installNow));m.appendChild(h('p',{class:'hint',style:'margin-top:10px'},'누르면 ‘설치’를 묻는 창이 떠요. ‘설치’라고 나와도 이 노트의 아이콘이 생기는 겁니다.'));}
   else if(GUIDE[pf])m.appendChild(GUIDE[pf]());
@@ -834,6 +875,8 @@ function vHome(m){
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
   m.appendChild(h('div',{class:'word'},h('span',{class:'qm','aria-hidden':'true'},'“'),h('p',{},todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
+  m.appendChild(h('div',{class:'links',style:'margin:-8px 0 10px'},h('a',{class:'lnk',href:'#/who'},'마음코치의 글과 코칭 보기')));
+  var icShown=homeIcon(m);
   homeMine(m);
   homeBackup(m);
   var cs=sorted().filter(function(e){return e.type==='coach'&&!e.draft;});
@@ -852,7 +895,9 @@ function vHome(m){
   if(!rec.length)m.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));
   rec.forEach(function(e){m.appendChild(recItem(e));});
   if(rec.length)m.appendChild(h('a',{class:'btn ghost',href:'#/records'},'기록 모음 보기'));
-  m.appendChild(h('div',{class:'links',style:'margin-top:22px'},h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면')));
+  var fl=h('div',{class:'links',style:'margin-top:22px'});
+  if(!icShown&&!isStandalone()&&!db.set.instDone&&!isKakao())fl.appendChild(h('a',{class:'lnk',href:'#/install'},'바로가기 아이콘 만들기'));
+  fl.appendChild(h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면'));m.appendChild(fl);
 }
 
 /* ===== 셀프 코칭 ===== */
@@ -1212,29 +1257,15 @@ function vSettings(m){
   m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(btn('전체 기록 지우기',function(){ask('모든 기록을 지울까요?','계속','그만둘래요').then(function(y){if(!y)return;ask('정말 모두 지울까요? 지우면 되돌릴 수 없습니다.','모두 지우기','그만둘래요').then(function(y2){if(!y2)return;db.entries=[];db.set.seen=false;save();toast('모두 지웠어요');route();});});},'ghost'));
   m.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/letter'},'전하는 말 다시 보기'),h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면')));
-  m.appendChild(h('h2',{},'홈 화면에 두기'));
-  m.appendChild(h('p',{class:'hint'},isStandalone()?'이미 홈 화면에서 열고 계세요.':'안 해도 똑같이 쓸 수 있습니다. 자주 여는 분만 해 두세요.'));
-  if(!isStandalone())m.appendChild(h('a',{class:'btn ghost',href:'#/install'},'홈 화면에 두는 법 보기'));
+  m.appendChild(h('h2',{},'홈 화면에 바로가기 아이콘 만들기'));
+  m.appendChild(h('p',{class:'hint'},isStandalone()?'지금 홈 화면의 아이콘으로 들어와 계십니다.':'안 해도 똑같이 쓸 수 있습니다. 자주 여는 분만 해 두세요.'));
+  if(!isStandalone())m.appendChild(h('a',{class:'btn ghost',href:'#/install'},'아이콘 만드는 법 보기'));
   m.appendChild(h('h2',{},'안내와 코치 소개'));
   m.appendChild(h('p',{},'이 기록은 내 휴대폰에만 저장돼요'));
   m.appendChild(h('p',{class:'hint'},'이 노트는 개인 용도로 자유롭게 쓰실 수 있어요. 다른 곳에 옮기거나 판매하는 것은 삼가 주세요.'));
   m.appendChild(h('a',{class:'btn ghost',href:'#/coach-intro/0/view'},'셀프 코칭 여는 글과 쓰는 법'));m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(h('a',{class:'btn ghost',href:'#/diary-guide'},'감정 일기 쓰는 법과 예시'));
-  var co=h('div',{class:'card'});
-  co.appendChild(h('p',{class:'lab'},'RE:mind 코칭센터 대표 코치'));co.appendChild(h('p',{class:'big-t'},'마음코치 남영희'));
-  co.appendChild(h('p',{},'초등학생 두 아이를 키우는 엄마이자 라이프 코치입니다. 코치이지만 집에서는 여전히 서툰 [아마추어 엄마]이기도 하고요. 빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'));
-  ['국제코칭연맹(ICF) PCC · 한국코치협회 전문코치(KPC)','코칭 수련 1,500시간 이상','KAC·KPC 시험 대비 멘토코치','MBTI 전문강사 · 국제공인 NLP Practitioner','전) 한양대·동덕여대 취업·진로 코치','상담심리지도사 1급 · 직업상담사 2급','공저 『오늘도 나를 보다』 『행복이라 말해요』'].forEach(function(s){co.appendChild(h('p',{style:'margin:2px 0'},s));});
-  m.appendChild(co);
-  var jt=h('div',{class:'card'});
-  jt.appendChild(h('p',{class:'big-t'},'이럴 땐 코치와 함께해 보세요'));
-  ['같은 질문 앞에서 몇 주째 같은 자리를 맴돌 때','답은 알 것 같은데 결정을 계속 미루고 있을 때','한 걸음은 뗐는데 이어지지 않을 때','내 이야기를 끝까지 들어 줄 사람이 필요할 때'].forEach(function(s){jt.appendChild(h('p',{style:'margin:4px 0'},s));});
-  jt.appendChild(h('h3',{},'1:1 라이프 코칭'));jt.appendChild(h('p',{},'ZOOM 또는 전화, 1회 60분, 매회 코칭 일지'));
-  jt.appendChild(h('h3',{},'엄마 감정 그룹코칭 RE:Birth'));jt.appendChild(h('p',{},'4주, 기수당 5명'));
-  jt.appendChild(h('h3',{},'코치 더 코치'));jt.appendChild(h('p',{},'KAC·KPC 실기 준비 멘토 코칭'));
-  jt.appendChild(h('div',{style:'height:8px'}));
-  jt.appendChild(alink('1:1 라이프 코칭 신청과 자세한 안내',BOOK,'soft'));jt.appendChild(h('div',{style:'height:10px'}));
-  jt.appendChild(alink('카카오톡 채널 ‘리마인드 마음코칭’',KAKAO,'ghost'));
-  m.appendChild(jt);
+  coachCards(m);
   m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터'));
   m.appendChild(disc());
 }
@@ -1280,6 +1311,7 @@ function route(){
   else if(a==='records')vRecords(m);
   else if(a==='record'&&(e=getE(b)))vRecord(m,e);
   else if(a==='settings')vSettings(m);
+  else if(a==='who')vWho(m);
   else if(a==='install')vInstall(m);
   else if(a==='arrive')vArrive(m);
   else{m.appendChild(h('h1',{},'찾을 수 없어요'));m.appendChild(h('p',{},'기록이 지워졌거나 주소가 다릅니다.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));}
