@@ -436,15 +436,18 @@ var CRISIS_SAY='많이 힘든 마음을 적으셨네요. 지금은 혼자 견디
 function vAfter(m,e){
   var tail=function(){
     m.appendChild(h('div',{class:'sep'}));
-    m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/record/'+e.id},'기록 다시 보기'),h('a',{class:'btn ghost',href:'#/'},'첫 화면으로')));
+    m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/record/'+e.id},'기록 다시 보기'),h('a',{class:'btn ghost',href:'#/'},e.type==='line'?'오늘 한 줄 마침':'오늘 일기 마침')));
   };
+  var savedSay=h('p',{class:'hint'},e.type==='line'?'오늘 한 줄을 저장했어요.':'오늘 일기를 저장했어요.');
   if(isCrisis(e)){
+    m.appendChild(savedSay);
     m.appendChild(h('h1',{class:'say'},CRISIS_SAY));
     m.appendChild(crisisBox());
     m.appendChild(callRow());
     tail();return;
   }
   var gs=groupsOf(e),g=gs[0]||'그 밖';
+  m.appendChild(savedSay);
   m.appendChild(h('h1',{class:'say'},EMPATHY[g]));
   if(e.intensity!=null&&e.intensity>=8&&g!=='편안하고 기쁠 때')m.appendChild(h('p',{},EMP_HIGH));
   var box=h('div',{class:'card hl'},h('h2',{style:'margin:0 0 6px'},'오늘 기록 한눈에'));
@@ -1483,7 +1486,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=47,updAt=Date.now(),updReady=false,updVer=0;
+var VER=48,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
