@@ -228,7 +228,7 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .sws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 14px}
 .sw{height:52px;border-radius:12px;border:1.5px solid var(--bd);cursor:pointer;padding:0}
 .sw[aria-pressed=true],.sb[aria-pressed=true]{outline:3px solid var(--dk);outline-offset:1px}
-.sbs.mood{grid-template-columns:repeat(3,1fr)}.mood .sb{aspect-ratio:auto;padding:12px 16px 8px}.mood .sb .sk{width:84%;margin:0 auto}.sbs.four{grid-template-columns:repeat(4,1fr);gap:7px}.four .sb{padding:9px 2px 7px}.four .sb .sk{width:80%}.sbs.four .sb small{font-size:.95rem;letter-spacing:-.02em}.sbs.four .sb small.lg{font-size:.88rem;letter-spacing:-.05em;white-space:nowrap}
+.sbs.mood{grid-template-columns:repeat(3,1fr)}.mood .sb{aspect-ratio:auto;padding:12px 16px 8px}.mood .sb .sk{width:84%;margin:0 auto}.sbs.four{grid-template-columns:repeat(4,1fr);gap:7px}.four .sb{padding:11px 4px}.four .sb .sk{width:88%}.sbs.four .sb small{font-size:.95rem;letter-spacing:-.02em}.sbs.four .sb small.lg{font-size:.88rem;letter-spacing:-.05em;white-space:nowrap}
 .mood .sb small{display:block;font-size:1rem;font-weight:600;color:var(--dk);font-family:inherit;margin-top:4px}
 .stb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0}
 .stb button{min-height:46px;border-radius:23px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;font-weight:600;cursor:pointer;padding:0}.stb button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
@@ -603,7 +603,7 @@ function decoBox(e,box){
   var off=function(k){var d=decoOf(e),i=has(d,k);if(i>=0)d.s.splice(i,1);set(d);};var set=function(d,fresh){if(!d.p&&!d.s.length)delete e.deco;else e.deco=d;touch(e);paint(box,e,true,fresh,off);mark();};
   var mark=function(){var d=decoOf(e);tip.textContent=d.s.length?'붙인 스티커는 끌어서 옮기고, 톡 누르면 뗄 수 있어요.':'누르면 위 종이에 바로 붙어요. 그냥 지나가셔도 괜찮습니다.';[].forEach.call(sw.children,function(b,i){b.setAttribute('aria-pressed',d.p===PAPER[i][0]?'true':'false');});[].forEach.call(sb.children,function(b){b.setAttribute('aria-pressed',has(d,b.getAttribute('data-k'))>=0?'true':'false');});};
   var tb=h('div',{class:'stb',role:'group','aria-label':'스티커 묶음'});
-  var fill=function(){sb.textContent='';[].forEach.call(tb.children,function(b,i){b.setAttribute('aria-pressed',i===STKTAB?'true':'false');});Object.keys(STKG[STKTAB][1]).forEach(function(k){sb.appendChild(h('button',{type:'button',class:'sb','data-k':k,'aria-label':STK[k]+' 스티커',onclick:function(){var d=decoOf(e),i=has(d,k);if(i>=0){off(k);return;}if(d.s.length>=5){toast('스티커는 다섯 개까지 붙여요');return;}var used=d.s.map(function(o){return o.g;}),g=0;while(used.indexOf(g)>=0)g++;d.s.push({k:k,g:g,x:STKX[g],b:g===3?Math.max(150,box.clientHeight-128):g===4?Math.max(130,box.clientHeight-236):8});set(d,k);}},stkEl(k,true),h('small',{class:STK[k].length>4?'lg':null},STK[k])));});sb.className='sbs mood four';mark();};
+  var fill=function(){sb.textContent='';[].forEach.call(tb.children,function(b,i){b.setAttribute('aria-pressed',i===STKTAB?'true':'false');});Object.keys(STKG[STKTAB][1]).forEach(function(k){sb.appendChild(h('button',{type:'button',class:'sb','data-k':k,'aria-label':STK[k]+' 스티커',onclick:function(){var d=decoOf(e),i=has(d,k);if(i>=0){off(k);return;}if(d.s.length>=5){toast('스티커는 다섯 개까지 붙여요');return;}var used=d.s.map(function(o){return o.g;}),g=0;while(used.indexOf(g)>=0)g++;d.s.push({k:k,g:g,x:STKX[g],b:g===3?Math.max(150,box.clientHeight-128):g===4?Math.max(130,box.clientHeight-236):8});set(d,k);}},stkEl(k,true)));});sb.className='sbs mood four';mark();};
   STKG.forEach(function(g,i){tb.appendChild(h('button',{type:'button',onclick:function(){STKTAB=i;fill();}},g[0]));});
   PAPER.forEach(function(x){sw.appendChild(h('button',{type:'button',class:'sw p'+x[0],'aria-label':x[1],onclick:function(){var d=decoOf(e);d.p=d.p===x[0]?0:x[0];set(d);}}));});
   w.appendChild(h('h2',{},'오늘을 꾸며 볼까요?'));w.appendChild(tip);w.appendChild(tb);w.appendChild(sb);w.appendChild(h('p',{class:'hint'},'종이 고르기'));w.appendChild(sw);fill();paint(box,e,true,null,off);return w;
@@ -1695,7 +1695,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=52,updAt=Date.now(),updReady=false,updVer=0;
+var VER=53,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
