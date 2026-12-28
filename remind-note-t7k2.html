@@ -230,7 +230,7 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .sws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 14px}
 .sw{height:52px;border-radius:12px;border:1.5px solid var(--bd);cursor:pointer;padding:0}
 .sw[aria-pressed=true],.sb[aria-pressed=true]{outline:3px solid var(--dk);outline-offset:1px}
-.sbs.mood{grid-template-columns:repeat(3,1fr)}.mood .sb{aspect-ratio:auto;padding:12px 16px 8px}.mood .sb .sk{width:84%;margin:0 auto}.cguard{background:#fff;border-radius:22px;padding:14px 16px;margin:12px 0 18px}.cguard .big-t{margin:0 0 6px}.hmoodw{background:#fff;border-radius:22px;padding:14px 12px 6px;margin:0 0 16px;text-align:center}.hmoodw .big-t{margin:0 0 8px}.hmood{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.hmood button{border:0;background:none;padding:4px 0;cursor:pointer;font:inherit;color:var(--dk);border-radius:14px;min-height:48px}.hmood small{display:block;font-size:.95rem;font-weight:600;margin-top:2px}.pmood{display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:10px 14px;margin:8px 0 12px}.pmood .sk{width:58px;flex:none}.pmood p{margin:0;font-weight:600}.stb.five{grid-template-columns:repeat(5,1fr)}.stkadd{margin:14px 0 18px}.stkrow{display:flex;gap:6px;margin:0 0 10px}.stkrow .sk{width:56px}.sbs.four{grid-template-columns:repeat(4,1fr);gap:7px}.four .sb{padding:11px 4px}.four .sb .sk{width:88%}.sbs.four .sb small{font-size:.95rem;letter-spacing:-.02em}.sbs.four .sb small.lg{font-size:.88rem;letter-spacing:-.05em;white-space:nowrap}
+.sbs.mood{grid-template-columns:repeat(3,1fr)}.mood .sb{aspect-ratio:auto;padding:12px 16px 8px}.mood .sb .sk{width:84%;margin:0 auto}.cguard{background:#fff;border-radius:22px;padding:14px 16px;margin:12px 0 18px}.cguard .big-t{margin:0 0 6px}.btn.pictile{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:16px 8px 14px;min-height:0;background:#fff}.rdp{display:block;width:116px;height:116px;background:url(assets/mochi-act-t7k2-1.webp) 0 0/400% 100%;transform-origin:50% 100%;animation:rdp 3.4s ease-in-out infinite}@keyframes rdp{0%,100%{transform:none}50%{transform:scale(.985,1.03)}}@media (prefers-reduced-motion:reduce){.rdp{animation:none}}.hmoodw{background:#fff;border-radius:22px;padding:14px 12px 6px;margin:0 0 16px;text-align:center}.hmoodw .big-t{margin:0 0 8px}.hmood{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.hmood button{border:0;background:none;padding:4px 0;cursor:pointer;font:inherit;color:var(--dk);border-radius:14px;min-height:48px}.hmood small{display:block;font-size:.95rem;font-weight:600;margin-top:2px}.pmood{display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:10px 14px;margin:8px 0 12px}.pmood .sk{width:58px;flex:none}.pmood p{margin:0;font-weight:600}.stb.five{grid-template-columns:repeat(5,1fr)}.stkadd{margin:14px 0 18px}.stkrow{display:flex;gap:6px;margin:0 0 10px}.stkrow .sk{width:56px}.sbs.four{grid-template-columns:repeat(4,1fr);gap:7px}.four .sb{padding:11px 4px}.four .sb .sk{width:88%}.sbs.four .sb small{font-size:.95rem;letter-spacing:-.02em}.sbs.four .sb small.lg{font-size:.88rem;letter-spacing:-.05em;white-space:nowrap}
 .mood .sb small{display:block;font-size:1rem;font-weight:600;color:var(--dk);font-family:inherit;margin-top:4px}
 .stb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0}
 .stb button{min-height:46px;border-radius:23px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;font-weight:600;cursor:pointer;padding:0}.stb button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
@@ -562,6 +562,8 @@ function mochiBox(onPick){
   if(stkStill){var st0=stkOn[stkOn.length-1];bt.addEventListener('pointerup',function(){sq=vel=jump=jv=0;parts=[];st0.d(0);});}
   stkKick();mark();return h('div',{class:'moc'},say,bt,dots,note,pick);
 }
+/* 그림으로 여는 칸: 책 읽는 찰떡이, 글 쓰는 찰떡이. 브런치에 커피 그림을 쓰면 식사로 읽힐 수 있어 쓰지 않는다 */
+function picTile(t,i,url,say){return h('a',{class:'btn big pictile',href:url,target:'_blank',rel:'noopener noreferrer','aria-label':say},h('span',{class:'rdp',style:'background-position:'+(i*100/3)+'% 0;animation-delay:-'+i*.7+'s','aria-hidden':'true'}),h('b',{},t));}
 function vMochi(m){m.appendChild(h('h1',{class:'center'},'오늘 듣고 싶은 말이\n있나요?'));m.appendChild(mochiBox(null));}
 /* 기분 얼굴: 바닥을 딛고 말랑하게 늘었다 줄었다 하며 기분마다 다르게 움직인다 */
 function stkFace(x,k,t,s,src,L,T){var dx=0,dy=0,sx=1,sy=1,a=0,p;
@@ -1005,7 +1007,7 @@ function vWho(m){
   ['국제코칭연맹(ICF) PCC · 한국코치협회 전문코치(KPC)','코칭 수련 1,500시간 이상','KAC·KPC 시험 대비 멘토코치','MBTI 전문강사 · 국제공인 NLP Practitioner','전) 한양대·동덕여대 취업·진로 코치','상담심리지도사 1급 · 직업상담사 2급','공저 『오늘도 나를 보다』 『행복이라 말해요』'].forEach(function(s){dt.appendChild(h('p',{style:'margin:2px 0;font-size:1rem'},s));});co.appendChild(dt);
   m.appendChild(co);
   m.appendChild(h('h2',{},'코치의 글'));
-  m.appendChild(h('div',{class:'duo'},tile('블로그 읽기','하루\u00a0독서 · 마음\u00a0글쓰기 · 성장\u00a0노트',BLOG),tile('브런치 읽기','에세이 《전문코치이지만 엄마는\u00a0아마추어》',BRUNCH)));
+  m.appendChild(h('div',{class:'duo'},picTile('블로그 글',0,BLOG,'블로그 글 열기, 하루 독서와 마음 글쓰기'),picTile('브런치 에세이',1,BRUNCH,'브런치 에세이 열기')));
   m.appendChild(h('h2',{},'이럴 땐 코치와 함께해 보세요'));
   var ul=h('ul',{class:'ck'});['같은 질문 앞에서 몇 주째 같은 자리를 맴돌 때','답은 알 것 같은데 결정을 계속 미루고 있을 때','한 걸음은 뗐는데 이어지지 않을 때','내 이야기를 끝까지 들어 줄 사람이 필요할 때'].forEach(function(s){ul.appendChild(h('li',{},s));});m.appendChild(ul);
   m.appendChild(h('h2',{},'함께하는 방법'));
@@ -1738,7 +1740,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=57,updAt=Date.now(),updReady=false,updVer=0;
+var VER=58,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
