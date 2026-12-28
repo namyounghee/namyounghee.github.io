@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F4F7F3">
+<link rel="apple-touch-icon" href="maeil-check-q4n7-180.png">
+<link rel="icon" href="maeil-check-q4n7-192.png">
+<link rel="manifest" href="maeil-check-q4n7.webmanifest">
+<meta name="apple-mobile-web-app-title" content="매일 체크">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>매일 체크</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+html{background:#F4F7F3}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#0F4A30;line-height:1.6;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:0 auto;padding:20px 20px 48px}
+button{font-family:inherit;color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top h1{font-size:22px;margin:0;letter-spacing:-.02em;text-align:center;flex:1}
+.nav{width:44px;height:44px;border-radius:50%;border:1px solid #DDE6D6;background:#fff;font-size:20px;cursor:pointer}
+.nav:disabled{opacity:.3}
+.sum{font-size:16px;color:#2F4A39;margin:6px 0 16px;text-align:center}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;margin:0 0 8px;border-radius:16px;border:1px solid #DDE6D6;background:#fff;text-align:left;cursor:pointer;box-sizing:border-box}
+.row b{font-size:17px;font-weight:600;display:block}
+.row span{font-size:14px;color:#4F6455;display:block}
+.row .txt{flex:1}
+.row i{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #B9C8B4;box-sizing:border-box;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:transparent}
+.row.on{background:var(--a);border-color:transparent}
+.row.on i{background:#0F4A30;border-color:#0F4A30;color:#fff}
+h2{font-size:18px;margin:28px 0 10px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week button{border:1px solid #DDE6D6;background:#fff;border-radius:12px;padding:6px 0;min-height:56px;cursor:pointer;font-size:14px}
+.week button b{display:block;font-size:16px}
+.week button.sel{border:2px solid #0F4A30}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal div{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;background:#fff;color:#4F6455}
+.cal .h{background:transparent;font-weight:600;aspect-ratio:auto;padding:2px 0}
+.cal .n0{background:transparent}
+.l1{background:#E8F0DC!important;color:#0F4A30!important}.l2{background:#BFD79B!important;color:#0F4A30!important}.l3{background:#0F4A30!important;color:#fff!important}
+.wt{display:flex;gap:8px}
+.wt input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid #B9C8B4;padding:0 14px;font-size:17px;font-family:inherit;color:inherit;background:#fff;box-sizing:border-box}
+.wt button{height:48px;padding:0 20px;border-radius:12px;border:0;background:#0F4A30;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.hint{font-size:14px;color:#4F6455;margin:8px 0 0}
+.inst{margin:0 0 18px;padding:16px;border-radius:16px;background:#E8F0DC}.inst b{font-size:17px}.inst p{font-size:15px;margin:6px 0 0;color:#2F4A39}.inst ol{margin:8px 0 0;padding-left:22px;font-size:15px;color:#2F4A39}.inst button{margin-top:12px;width:100%;height:48px;border-radius:12px;border:0;background:#0F4A30;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.log{font-size:15px;color:#2F4A39;margin:8px 0 0;padding:0;list-style:none}
+</style>
+</head>
+<body>
+<main>
+<div class="inst" id="inst" hidden></div>
+<div class="top"><button class="nav" id="pv" aria-label="하루 전">‹</button><h1 id="dt"></h1><button class="nav" id="nx" aria-label="하루 뒤">›</button></div>
+<p class="sum" id="sum"></p>
+<div id="list"></div>
+<h2>이번 일주일</h2>
+<div class="week" id="week"></div>
+<h2 id="mt"></h2>
+<div class="cal" id="cal"></div>
+<p class="hint">진할수록 많이 챙긴 날이에요.</p>
+<h2>몸무게</h2>
+<div class="wt"><input id="w" type="number" inputmode="decimal" step="0.1" placeholder="예: 56.0" aria-label="몸무게"><button id="ws">적기</button></div>
+<p class="hint">지키고 싶은 몸무게는 56입니다. 일주일에 한 번만 적어도 충분해요.</p>
+<ul class="log" id="wl"></ul>
+<p class="hint" style="margin-top:28px">기록은 이 기기에만 남습니다. 어디로도 보내지 않아요.</p>
+</main>
+<script>
+var KEY='maeil-check-v1';
+var ITEMS=[['med','명상','짧게라도','#DCE7F7'],['str','근력운동','스쿼트, 팔굽혀펴기, 등 들기','#FBE3D6'],['move','몸 움직이기','스트레칭, 자전거, 산책 중 하나','#DDEBC8'],['food','따뜻한 한 끼','조금씩, 따뜻하게','#FCEFC2'],['listen','일본어나 영어 듣기','10분이면 돼요','#E8E0F5'],['diary','일기','한 줄도 좋아요','#F8DDE6']];
+var WD=['일','월','화','수','목','금','토'];
+var db;try{db=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){db={};}db.days=db.days||{};db.w=db.w||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function cnt(k){var o=db.days[k]||{},n=0;ITEMS.forEach(function(x){if(o[x[0]])n++;});return n;}
+var cur=today();
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function draw(){
+var k=key(cur),isT=k===key(today());
+document.getElementById('dt').textContent=(cur.getMonth()+1)+'월 '+cur.getDate()+'일 '+WD[cur.getDay()]+'요일';
+document.getElementById('nx').disabled=isT;
+var n=cnt(k);document.getElementById('sum').textContent=(isT?'오늘 ':'이날 ')+n+'개 챙겼어요'+(n===ITEMS.length?'. 다 했습니다!':n===0?'. 하나만 해도 됩니다.':'.');
+var L=document.getElementById('list');L.innerHTML='';
+ITEMS.forEach(function(x){var on=(db.days[k]||{})[x[0]];var b=el('button','row'+(on?' on':''),'<div class="txt"><b>'+x[1]+'</b><span>'+x[2]+'</span></div><i>'+(on?'함':'')+'</i>');b.type='button';b.style.setProperty('--a',x[3]);b.setAttribute('aria-pressed',on?'true':'false');b.onclick=function(){db.days[k]=db.days[k]||{};if(db.days[k][x[0]])delete db.days[k][x[0]];else db.days[k][x[0]]=1;save();draw();};L.appendChild(b);});
+var W=document.getElementById('week');W.innerHTML='';
+for(var i=6;i>=0;i--){(function(i){var d=today();d.setDate(d.getDate()-i);var kk=key(d);var b=el('button',kk===k?'sel':'',WD[d.getDay()]+'<b>'+cnt(kk)+'</b>');b.type='button';b.setAttribute('aria-label',(d.getMonth()+1)+'월 '+d.getDate()+'일, '+cnt(kk)+'개');b.onclick=function(){cur=d;draw();};W.appendChild(b);})(i);}
+var y=cur.getFullYear(),m=cur.getMonth();document.getElementById('mt').textContent=y+'년 '+(m+1)+'월';
+var C=document.getElementById('cal');C.innerHTML='';WD.forEach(function(x){C.appendChild(el('div','h',x));});
+var f=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();for(var j=0;j<f;j++)C.appendChild(el('div','n0',''));
+for(var dd=1;dd<=last;dd++){var c=cnt(key(new Date(y,m,dd)));C.appendChild(el('div',c>=5?'l3':c>=3?'l2':c>=1?'l1':'',''+dd));}
+var wl=document.getElementById('wl');wl.innerHTML='';Object.keys(db.w).sort().reverse().slice(0,5).forEach(function(kk){var p=kk.split('-');wl.appendChild(el('li','',(+p[1])+'월 '+(+p[2])+'일  '+db.w[kk]));});
+}
+document.getElementById('pv').onclick=function(){cur=new Date(cur);cur.setDate(cur.getDate()-1);draw();};
+document.getElementById('nx').onclick=function(){cur=new Date(cur);cur.setDate(cur.getDate()+1);draw();};
+document.getElementById('ws').onclick=function(){var v=parseFloat(document.getElementById('w').value);if(!v||v<20||v>200)return;db.w[key(cur)]=Math.round(v*10)/10;save();document.getElementById('w').value='';draw();};
+var instEv=null;
+function standalone(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches;}catch(e){return false;}}
+function isIos(){var u=navigator.userAgent||'';return /iPhone|iPad|iPod/i.test(u)||(/Macintosh/i.test(u)&&navigator.maxTouchPoints>1);}
+function inst(){var b=document.getElementById('inst');if(standalone()){b.hidden=true;return;}b.hidden=false;var u=navigator.userAgent||'';var h='<b>홈 화면에 아이콘으로 두기</b>';
+if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(u)){h+='<p>지금은 다른 앱 속 창이라 아이콘을 만들 수 없어요. 주소를 복사해서 크롬, 삼성 인터넷, 사파리 가운데 하나에서 열어 주세요.</p><button type="button" id="cp">주소 복사하기</button>';}
+else if(instEv){h+='<p>아래 단추를 누르면 ‘설치’를 묻는 창이 뜹니다. ‘설치’를 누르면 아이콘이 생겨요.</p><button type="button" id="ib">아이콘 만들기</button>';}
+else if(isIos()){h+='<ol><li>공유 단추를 눌러요. 네모에서 화살표가 올라가는 모양입니다.</li><li>‘홈 화면에 추가’를 눌러요.</li><li>‘추가’를 눌러요.</li></ol><p>그다음부터는 홈 화면 아이콘으로 열어서 적어 주세요. 아이콘으로 연 기록은 따로 보관됩니다.</p>';}
+else if(/SamsungBrowser/i.test(u)){h+='<ol><li>아래 줄의 메뉴(줄 세 개)를 눌러요.</li><li>‘현재 페이지 추가’를 눌러요.</li><li>‘홈 화면’을 고르고 ‘추가’를 눌러요.</li></ol>';}
+else if(/Android/i.test(u)){h+='<ol><li>오른쪽 위 메뉴(점 세 개)를 눌러요.</li><li>‘홈 화면에 추가’를 눌러요.</li><li>‘설치’나 ‘추가’를 눌러요.</li></ol>';}
+else{h+='<p>주소창 오른쪽 끝의 설치 단추를 누르면 바탕화면에 아이콘이 생깁니다. 단추가 안 보이면 브라우저 메뉴에서 ‘앱으로 설치’를 찾아 주세요.</p>';}
+b.innerHTML=h;
+var ib=document.getElementById('ib');if(ib)ib.onclick=function(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(){instEv=null;inst();});};
+var cp=document.getElementById('cp');if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(location.href).then(function(){cp.textContent='복사했어요';});}catch(e){}};}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;inst();});
+window.addEventListener('appinstalled',function(){instEv=null;document.getElementById('inst').hidden=true;});
+var lastT=key(today());
+document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;var t=key(today());if(t!==lastT){if(key(cur)===lastT)cur=today();lastT=t;}draw();inst();});
+draw();inst();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/maeil-check-q4n7\.html$/.test(location.pathname)){window.addEventListener('load',function(){try{navigator.serviceWorker.register('maeil-check-q4n7-sw.js',{scope:location.pathname}).catch(function(){});}catch(er){}});}
+</script>
+</body>
+</html>
