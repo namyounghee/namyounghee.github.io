@@ -228,7 +228,7 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .sws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 14px}
 .sw{height:52px;border-radius:12px;border:1.5px solid var(--bd);cursor:pointer;padding:0}
 .sw[aria-pressed=true],.sb[aria-pressed=true]{outline:3px solid var(--dk);outline-offset:1px}
-.sbs.mood{grid-template-columns:repeat(3,1fr)}.mood .sb{aspect-ratio:auto;padding:12px 16px 8px}.mood .sb .sk{width:84%;margin:0 auto}.hmoodw{background:#fff;border-radius:22px;padding:14px 12px 6px;margin:0 0 16px;text-align:center}.hmoodw .big-t{margin:0 0 8px}.hmood{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.hmood button{border:0;background:none;padding:4px 0;cursor:pointer;font:inherit;color:var(--dk);border-radius:14px;min-height:48px}.hmood small{display:block;font-size:.95rem;font-weight:600;margin-top:2px}.pmood{display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:10px 14px;margin:8px 0 12px}.pmood .sk{width:58px;flex:none}.pmood p{margin:0;font-weight:600}.stb.five{grid-template-columns:repeat(5,1fr)}.stkadd{margin:14px 0 18px}.stkrow{display:flex;gap:6px;margin:0 0 10px}.stkrow .sk{width:56px}.sbs.four{grid-template-columns:repeat(4,1fr);gap:7px}.four .sb{padding:11px 4px}.four .sb .sk{width:88%}.sbs.four .sb small{font-size:.95rem;letter-spacing:-.02em}.sbs.four .sb small.lg{font-size:.88rem;letter-spacing:-.05em;white-space:nowrap}
+.sbs.mood{grid-template-columns:repeat(3,1fr)}.mood .sb{aspect-ratio:auto;padding:12px 16px 8px}.mood .sb .sk{width:84%;margin:0 auto}.cguard{background:#fff;border-radius:22px;padding:14px 16px;margin:12px 0 18px}.cguard .big-t{margin:0 0 6px}.hmoodw{background:#fff;border-radius:22px;padding:14px 12px 6px;margin:0 0 16px;text-align:center}.hmoodw .big-t{margin:0 0 8px}.hmood{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.hmood button{border:0;background:none;padding:4px 0;cursor:pointer;font:inherit;color:var(--dk);border-radius:14px;min-height:48px}.hmood small{display:block;font-size:.95rem;font-weight:600;margin-top:2px}.pmood{display:flex;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:10px 14px;margin:8px 0 12px}.pmood .sk{width:58px;flex:none}.pmood p{margin:0;font-weight:600}.stb.five{grid-template-columns:repeat(5,1fr)}.stkadd{margin:14px 0 18px}.stkrow{display:flex;gap:6px;margin:0 0 10px}.stkrow .sk{width:56px}.sbs.four{grid-template-columns:repeat(4,1fr);gap:7px}.four .sb{padding:11px 4px}.four .sb .sk{width:88%}.sbs.four .sb small{font-size:.95rem;letter-spacing:-.02em}.sbs.four .sb small.lg{font-size:.88rem;letter-spacing:-.05em;white-space:nowrap}
 .mood .sb small{display:block;font-size:1rem;font-weight:600;color:var(--dk);font-family:inherit;margin-top:4px}
 .stb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0}
 .stb button{min-height:46px;border-radius:23px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;font-weight:600;cursor:pointer;padding:0}.stb button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
@@ -300,7 +300,9 @@ var STEP_GROUP={
 };
 var PLACE_WORDS='아이,딸,아들,남편,아내,엄마,아빠,부모님,시어머니,시댁,친정,친구,동료,상사,팀장,회사,직장,집,학교,회의,퇴근,출근,아침,저녁,밤,새벽,주말,카톡,전화,돈,숙제,밥'.split(',');
 var VALUE_MAP={'안정':['안정'],'자유':['자유'],'인정':['인정'],'연결':['연결','함께','같이'],'성장':['성장'],'쉼':['쉼','쉬고','쉬는'],'정직':['정직','솔직'],'기여':['기여','도움'],'즐거움':['즐거움','즐겁','즐거'],'존중':['존중'],'배움':['배움','배우'],'균형':['균형']};
-var CRISIS=['죽고 싶','사라지고 싶','살기 싫','자해','끝내고 싶','죽어버리','죽어 버리','죽었으면','자살','극단적 선택','없어지고 싶','없어져 버리고','살고 싶지 않','삶을 끝','그만 살고'];
+/* 일상 말('놀자 해서', '숙제를 끝내고 싶다')에는 반응하지 않게, 힘든 말은 놓치지 않게 */
+var CRISIS=['죽고 싶','사라지고 싶','살기 싫','죽어버리','죽어 버리','죽었으면','자살','극단적 선택','없어지고 싶','없어져 버리고','살고 싶지 않','삶을 끝','그만 살고','목숨을 끊','뛰어내리고 싶','손목을 그','목을 매'],CRISIS_RE=/(^|[^가-힣])자해(?!서)|자해(를|했|하고 싶|한 적|시도|충동)|(다|모두|전부|모든 걸|모든 것을|인생을|삶을|생을) ?끝내고 싶|다 끝내 ?버리고 싶/;
+function crisisIn(t){t=String(t||'');var t2=t.replace(/\s+/g,'');return CRISIS_RE.test(t)||CRISIS.some(function(w){return t.indexOf(w)>=0||t2.indexOf(w.replace(/\s+/g,''))>=0;});}
 /* ===== 저장: 이 휴대폰 브라우저(localStorage)에만. 서버로 보내는 것 없음 ===== */
 var KEY='remind-note-v1';
 var mem=null;
@@ -373,7 +375,6 @@ function scale(obj,key,onch){
   paint();return wrap;
 }
 var DISC='코칭은 의료적 진단이나 치료를 대신하지 않아요. 스스로를 해치고 싶은 마음이 들 만큼 힘드시다면 먼저 자살예방상담전화 109, 정신건강위기상담 1577-0199(24시간)나 가까운 병원의 도움을 받아 주세요.';
-function discShort(){return h('p',{class:'disc'},'많이 힘든 날에는 ',h('a',{href:'tel:109',style:'color:var(--dk);font-weight:600;white-space:nowrap'},'자살예방상담전화 109'),'로 전화해 주세요.');}
 function disc(){var p=h('p',{class:'disc'});DISC.split(/(1577-0199)/).forEach(function(s){p.appendChild(s==='1577-0199'?h('span',{style:'white-space:nowrap'},s):document.createTextNode(s));});return p;}
 function btn(text,fn,cls){return h('button',{class:'btn '+(cls||''),type:'button',onclick:fn},text);}
 function alink(text,href,cls){return h('a',{class:'btn '+(cls||'ghost'),href:href,target:'_blank',rel:'noopener noreferrer'},text);}
@@ -467,8 +468,11 @@ function sceneOf(e){var f=e.f||{};return (e.type==='diary'?f.moment:f.scene)||''
 function joinW(a,t,s){return [(a||[]).join(', '),t||''].filter(function(x){return x.trim();}).join(s);}
 function wantOf(e){return joinW(e.needs,e.f&&e.f.want,'. ');}
 function gotOf(e){return joinW(e.gots,e.f&&e.f.got,'. ');}
-function allText(e){var f=e.f||{};return [f.moment,f.scene,f.emoText,f.emo,f.want,f.got,f.words,f.body,(e.emotions||[]).join(' '),(e.bodies||[]).join(' ')].join(' \n ');}
-function isCrisis(e){var t=allText(e),t2=t.replace(/\s+/g,'');return CRISIS.some(function(w){return t.indexOf(w)>=0||t2.indexOf(w.replace(/\s+/g,''))>=0;});}
+function allText(e){var f=e.f||{};var ob=function(o){return Object.keys(o||{}).map(function(k){return typeof o[k]==='string'?o[k]:'';}).join(' \n ');};return [ob(e.a),ob(e.review),e.s1,e.s2,e.pd,f.a,f.b,f.c,f.d,f.moment,f.scene,f.emoText,f.emo,f.want,f.got,f.words,f.body,(e.emotions||[]).join(' '),(e.bodies||[]).join(' ')].join(' \n ');}
+function isCrisis(e){return crisisIn(allText(e));}
+function guardBox(){return h('div',{class:'cguard',role:'status'},h('p',{class:'big-t'},CRISIS_SAY),crisisBox(),callRow());}
+/* 쓰는 도중 힘든 말이 적히면 그 칸 바로 아래에, 지우면 사라진다 */
+function guardWatch(){var app=document.getElementById('app'),hit=null;[].forEach.call(app.querySelectorAll('textarea,input[type=text],input:not([type])'),function(x){if(!hit&&crisisIn(x.value))hit=x;});var old=app.querySelector('.cguard.live');if(!hit){if(old)old.remove();return;}if(old)return;var g=guardBox();g.classList.add('live');hit.parentNode.insertBefore(g,hit.nextSibling);}
 function firstSentence(t){t=String(t||'').trim();var m=t.split(/(?<=[.!?。…])\s+|\n+/)[0]||'';m=m.trim();return m.length>40?m.slice(0,40)+'…':m;}
 function recentLogs(days){var from=days?addDays(today(),-(days-1)):'0000-00-00';return db.entries.filter(function(e){return isLogE(e)&&e.date>=from&&e.date<=today();}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.created||0)-(a.created||0);});}
 function tally(list,fn){var m={},ord=[];list.forEach(function(e){var seen={};(fn(e)||[]).forEach(function(k){if(seen[k])return;seen[k]=1;if(!(k in m)){m[k]=0;ord.push(k);}m[k]++;});});return ord.map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];});}
@@ -556,7 +560,7 @@ function mochiBox(onPick){
   if(stkStill){var st0=stkOn[stkOn.length-1];bt.addEventListener('pointerup',function(){sq=vel=jump=jv=0;parts=[];st0.d(0);});}
   stkKick();mark();return h('div',{class:'moc'},say,bt,dots,note,pick);
 }
-function vMochi(m){m.appendChild(h('h1',{class:'center'},'오늘 듣고 싶은 말이\n있나요?'));m.appendChild(mochiBox(null));m.appendChild(discShort());}
+function vMochi(m){m.appendChild(h('h1',{class:'center'},'오늘 듣고 싶은 말이\n있나요?'));m.appendChild(mochiBox(null));}
 /* 기분 얼굴: 바닥을 딛고 말랑하게 늘었다 줄었다 하며 기분마다 다르게 움직인다 */
 function stkFace(x,k,t,s,src,L,T){var dx=0,dy=0,sx=1,sy=1,a=0,p;
   if(k==='fjoy'){p=(t*.75+s)%1;if(p<.55){var u=Math.sin(p/.55*Math.PI);dy=-u*26;sy=1+u*.05;sx=1-u*.04;}else{var d=Math.sin((p-.55)/.45*Math.PI*2)*(1-p);sy=1-d*.16;sx=1+d*.14;}}
@@ -713,7 +717,7 @@ function vAfter(m,e){
     m.appendChild(h('a',{class:'lnk',href:'#/path'},lines.length>1?'마음의 길에서 더 보기':'마음의 길 보기'));
   }
   tail();
-  m.appendChild(discShort());
+
 }
 
 /* ===== 마음의 길 ===== */
@@ -1352,7 +1356,7 @@ function vCoachStep(m,e,step){
     m.appendChild(h('p',{class:'hint'},'저장했습니다. 일주일이 지나면 첫 화면에서 알려 드려요.'));
     m.appendChild(h('a',{class:'btn',href:'#/record/'+e.id},'기록 보기'));m.appendChild(h('div',{style:'height:10px'}));m.appendChild(h('a',{class:'btn ghost',href:'#/'},'첫 화면으로'));
   }
-  m.appendChild(discShort());
+  if(step==='end'&&isCrisis(e))m.appendChild(guardBox());
 }
 function vReview(m,e){
   m.appendChild(h('p',{class:'lab'},'4단계 혼자서도 이어 가기'));
@@ -1361,7 +1365,7 @@ function vReview(m,e){
   e.review=e.review||{};
   REVIEW.forEach(function(x,k){m.appendChild(field('돌아보기 '+(k+1)+'. '+x[0],x[1],e.review,'r'+k,4));});
   m.appendChild(h('div',{class:'row'},btn('저장하고 닫기',function(){touch(e);toast('저장했어요');go('record/'+e.id);})));
-  m.appendChild(discShort());
+
 }
 
 /* ===== 감정 일기 ===== */
@@ -1450,7 +1454,7 @@ function vDiaryForm(m,w,step,isNew){
   if(step===1){
     if(isNew&&diaryAny(w))m.appendChild(h('div',{class:'links'},lnkb('쓰던 글 지우고 새로 쓰기',function(){ask('쓰던 글을 지우고 새로 쓸까요?','지우기','그대로 두기').then(function(ok){if(ok){db.tmp=null;save();route();}});})));
     if(!isNew)m.appendChild(h('div',{class:'links'},lnkb('이 기록 지우기',function(){delEntry(w.id);})));
-    m.appendChild(discShort());
+
   }
 }
 function saveForm(w,hasAny){
@@ -1475,7 +1479,7 @@ function vLineForm(m,w){
   m.appendChild(field('감정 아래 바람','그때든 지금이든, 내가 바라는 것을 적어요.',w.f,'want',2));
   m.appendChild(h('div',{class:'row'},btn('저장하기',function(){saveForm(w,function(x){return x.f.scene||x.f.emo||(x.emotions||[]).length||x.f.want||x.intensity!=null;});})));
   if(getE(w.id))m.appendChild(btn('이 기록 지우기',function(){delEntry(w.id);},'ghost'));
-  m.appendChild(discShort());
+
 }
 function diaryGuide(m,ex){
   m.appendChild(h('h1',{},'잘 쓰는 일기 말고,\n나를 만나는 일기'));
@@ -1546,7 +1550,7 @@ function vWeek(m,w){
   m.appendChild(h('div',{class:'card'},h('p',{class:'big-t'},'돌아보기 한 줄, 저에게 보내 주세요'),h('p',{},'일주일을 써 보셨다면 돌아보기 중 한 줄을 카카오톡 채널 ‘리마인드 마음코칭’ 채팅으로 보내 주세요. 제가 직접 읽고 짧게 답해 드릴게요.'),alink('카카오톡 채팅 열기',KAKAO+'/chat','ghost small')));
   m.appendChild(h('div',{class:'row'},btn('저장하기',function(){saveForm(w,function(x){return x.f.a||x.f.b||x.f.c||x.f.d;});})));
   if(getE(w.id))m.appendChild(btn('이 기록 지우기',function(){delEntry(w.id);},'ghost'));
-  m.appendChild(discShort());
+
 }
 
 /* ===== 기록 모음 ===== */
@@ -1598,6 +1602,7 @@ function copyText(t){
 function vRecord(m,e){
   m.appendChild(h('h1',{},TYPE[e.type]));
   m.appendChild(h('p',{class:'hint'},fmt(e.date,true)+(e.draft?', 쓰는 중':'')));
+  if(isCrisis(e))m.appendChild(guardBox());
   if(e.type==='coach'&&!e.draft)coachSummary(m,e);
   var rs=rowsOf(e);
   if(!rs.length)m.appendChild(h('p',{class:'hint'},'(비어 있어요)'));
@@ -1719,17 +1724,19 @@ function route(){
   else if(a==='arrive')vArrive(m);
   else{m.appendChild(h('h1',{},'찾을 수 없어요'));m.appendChild(h('p',{},'기록이 지워졌거나 주소가 다릅니다.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));}
   }catch(err){m.textContent='';m.appendChild(h('h1',{},'화면을 열지 못했어요'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(window.console)console.error(err);}
+  try{guardWatch();}catch(er){}
   try{cheerCheck(a);}catch(er){}
   if(route.last!==path){window.scrollTo(0,0);m.classList.remove('fade');void m.offsetWidth;m.classList.add('fade');try{m.focus({preventScroll:true});}catch(er){}}
   route.last=path;
 }
 window.addEventListener('hashchange',route);
+document.getElementById('app').addEventListener('input',function(){try{guardWatch();}catch(er){}});
 try{if(/[?&]from=kakao/.test(location.search)&&!isKakao()){var showA=!db.set.arriveNo&&!db.set.instDone&&!isStandalone();history.replaceState(null,'',location.pathname+(showA?'#/arrive':'#/'));}}catch(er){}
 applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=54,updAt=Date.now(),updReady=false,updVer=0;
+var VER=55,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
