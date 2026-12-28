@@ -243,6 +243,7 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .mpress{display:block;width:100%;max-width:310px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-radius:40px}.mpress canvas{display:block;width:100%;pointer-events:none}
 .mdots{display:flex;justify-content:center;gap:7px;margin:12px 0 8px}.mdots i{width:13px;height:13px;border-radius:50%;border:1.500px solid var(--bd);background:#fff}
 .btn.mhome{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 20px;padding:8px 18px}.btn.mhome .sk{width:52px;flex:none}.btn.mhome b{display:block}.btn.mhome small{display:block;font-weight:400}
+.wtab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}.wsec{background:#fff;border-radius:22px;padding:4px 16px 12px;margin:12px 0}.wtab button{min-height:50px;border-radius:25px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;font-weight:600;cursor:pointer;padding:4px 8px}.wtab button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
 .dlg.cheer{text-align:center}
 .dlg.cheer .btn{margin-top:10px}
 .stamp{width:112px;height:112px;border-radius:50%;margin:6px auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B84A30;border:3px solid #B84A30;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #B84A30;transform:rotate(-10deg)}
@@ -405,7 +406,9 @@ var STUCK=[['“모르겠어요”가 나올 때','“만약 안다면, 뭐라�
 var REVIEW=[['해 본 것','나는 무엇을 해 보았나요?'],['알게 된 것','해 보니 무엇을 알게 되었나요?'],['다음 한 걸음','이번에는 무엇을 해 볼까요?']];
 var WEATHER=['맑음','구름','흐림','비','천둥'];
 var EMO=[['편안하고 기쁠 때',['기쁨','감사','설렘','뿌듯함','고마움','편안함','안도','든든함','즐거움','홀가분함']],['슬프고 아플 때',['서운함','속상함','외로움','허전함','그리움','막막함','실망','아쉬움']],['불안할 때',['걱정','불안','초조함','두려움','긴장','조급함','망설임']],['화가 날 때',['짜증','억울함','답답함','분함','불편함','서러움','질투']],['지쳤을 때',['지침','무기력','공허함','버거움','귀찮음','멍함']],['나를 향할 때',['미안함','부끄러움','죄책감','민망함','자책','아쉬움']]];
-var BODY=['어깨가 뭉쳐요','가슴이 답답해요','목이 메어요','배가 더부룩해요','머리가 무거워요','얼굴이 달아올라요','숨이 얕아요','손이 차가워요','가슴이 따뜻해요','몸이 가벼워요','숨이 편안해요'];
+var BODY=['어깨가 뭉쳐요','가슴이 답답해요','목이 메어요','배가 더부룩해요','머리가 무거워요','얼굴이 달아올라요','숨이 얕아요','손이 차가워요'];
+var DQG=['그 순간을 만드는 데 내가 한 작은 일은 무엇이었나요?','이 기쁨은 나에게 어떤 것이 중요하다는 뜻일까요?','누구와 나누고 싶은 마음인가요?','이 순간을 한 번 더 만난다면, 무엇을 해 보고 싶나요?'];
+var BODYG=['가슴이 따뜻해요','가슴이 뭉클해요','숨이 편안해요','어깨가 풀렸어요','몸이 가벼워요','입꼬리가 올라가요','설레서 콩닥거려요','눈물이 핑 돌아요'];
 var DQ=['그 감정은 나에게 무엇을 지켜 달라고 말하고 있나요?','그 순간, 누군가 어떤 말을 해 주었다면 좋았을까요?','그 바람이 채워졌다면, 오늘은 어떤 하루였을까요?','그 바람은 나에게 어떤 것이 중요하다는 뜻일까요?','“모르겠다”는 마음이 든다면, 만약 안다면 뭐라고 답할 것 같나요?','그 바람을 위해 오늘 나에게 해 줄 수 있는 가장 작은 것은?'];
 var KAKAO='https://pf.kakao.com/_BxjFNn',BOOK='https://booking.naver.com/booking/6/bizes/1789776',BLOG='https://blog.naver.com/mindcoaching_123',BRUNCH='https://brunch.co.kr/@nowthanks123';
 var TYPE={coach:'셀프 코칭',diary:'감정 일기',line:'한 줄 기록',week:'일주일 돌아보기'};
@@ -433,7 +436,7 @@ function rowsOf(e){
     var em=(e.emotions||[]).join(', ');if((f.emoText||'').trim())em+=(em?', ':'')+f.emoText;
     p('감정 이름과 크기',em+(e.intensity!=null?(em?' · ':'')+'크기 '+e.intensity:''));
     var bd=(e.bodies||[]).join(', ');if((f.body||'').trim())bd+=(bd?'\n':'')+f.body;p('몸의 신호',bd);
-    p('감정 아래 바람',f.want);p('나에게 한마디',f.words);
+    p('감정 아래 바람',joinW(e.needs,f.want,'\n'));p('채워진 바람',joinW(e.gots,f.got,'\n'));p('나에게 한마디',f.words);
   }else if(e.type==='line'){var g=e.f||{};p('오늘의 한 장면',g.scene);p('감정 · 크기',(g.emo||'')+(e.intensity!=null?((g.emo||'').trim()?' · ':'')+'크기 '+e.intensity:''));p('감정 아래 바람',g.want);}
   else if(e.type==='week'){var w=e.f||{};p('기간',fmt(e.from,true)+' ~ '+fmt(e.to,true));p('가장 많이 고른 감정 낱말',e.top);p('가장 자주 만난 감정',w.a);p('그 감정이 알려 준 바람',w.b);p('반복된 장면',w.c);p('다음 주 나를 위한 한 가지',w.d);}
   if((e.type==='diary'||e.type==='line')&&e.step&&e.step.text)p('오늘의 작은 한 걸음',e.step.text+(e.step.when?'\n'+e.step.when:'')+(e.step.done?'\n해 봤어요 '+fmt(e.step.done,true):'')+(e.step.note?'\n'+e.step.note:''));
@@ -460,14 +463,16 @@ function wordsOf(e){
 function groupOfWord(w){for(var i=0;i<EMO.length;i++)if(EMO[i][1].indexOf(w)>=0)return EMO[i][0];return null;}
 function groupsOf(e){var g=[];wordsOf(e).forEach(function(w){var n=groupOfWord(w);if(n&&g.indexOf(n)<0)g.push(n);});return g;}
 function sceneOf(e){var f=e.f||{};return (e.type==='diary'?f.moment:f.scene)||'';}
-function wantOf(e){return (e.f&&e.f.want)||'';}
-function allText(e){var f=e.f||{};return [f.moment,f.scene,f.emoText,f.emo,f.want,f.words,f.body,(e.emotions||[]).join(' '),(e.bodies||[]).join(' ')].join(' \n ');}
+function joinW(a,t,s){return [(a||[]).join(', '),t||''].filter(function(x){return x.trim();}).join(s);}
+function wantOf(e){return joinW(e.needs,e.f&&e.f.want,'. ');}
+function gotOf(e){return joinW(e.gots,e.f&&e.f.got,'. ');}
+function allText(e){var f=e.f||{};return [f.moment,f.scene,f.emoText,f.emo,f.want,f.got,f.words,f.body,(e.emotions||[]).join(' '),(e.bodies||[]).join(' ')].join(' \n ');}
 function isCrisis(e){var t=allText(e),t2=t.replace(/\s+/g,'');return CRISIS.some(function(w){return t.indexOf(w)>=0||t2.indexOf(w.replace(/\s+/g,''))>=0;});}
 function firstSentence(t){t=String(t||'').trim();var m=t.split(/(?<=[.!?。…])\s+|\n+/)[0]||'';m=m.trim();return m.length>40?m.slice(0,40)+'…':m;}
 function recentLogs(days){var from=days?addDays(today(),-(days-1)):'0000-00-00';return db.entries.filter(function(e){return isLogE(e)&&e.date>=from&&e.date<=today();}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.created||0)-(a.created||0);});}
 function tally(list,fn){var m={},ord=[];list.forEach(function(e){var seen={};(fn(e)||[]).forEach(function(k){if(seen[k])return;seen[k]=1;if(!(k in m)){m[k]=0;ord.push(k);}m[k]++;});});return ord.map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];});}
 function placeHits(e){var t=sceneOf(e);return PLACE_WORDS.filter(function(w){return t.indexOf(w)>=0;});}
-function valueHits(e){var t=wantOf(e);return Object.keys(VALUE_MAP).filter(function(k){return VALUE_MAP[k].some(function(w){return t.indexOf(w)>=0;});});}
+function valueHits(e){var t=wantOf(e)+' '+gotOf(e);return Object.keys(VALUE_MAP).filter(function(k){return VALUE_MAP[k].some(function(w){return t.indexOf(w)>=0;});});}
 function crisisBox(){
   var p=h('p',{});DISC.split(/(109|1577-0199)/).forEach(function(s){if(s==='109')p.appendChild(h('a',{href:'tel:109',style:'color:var(--dk);font-weight:700;white-space:nowrap'},s));else if(s==='1577-0199')p.appendChild(h('a',{href:'tel:15770199',style:'color:var(--dk);font-weight:700;white-space:nowrap'},s));else p.appendChild(document.createTextNode(s));});
   return h('div',{class:'crisis',role:'alert'},p);
@@ -615,7 +620,8 @@ function vAfter(m,e){
   var bd=(e.bodies||[]).slice();if(e.f&&(e.f.body||'').trim())bd.push(e.f.body.trim());
   if(bd.length)box.appendChild(h('p',{},'몸은: '+bd.join(', ')));
   if(wantOf(e).trim())box.appendChild(h('p',{},'그 아래 바람: '+wantOf(e).trim()));
-  else{box.appendChild(h('p',{},DQ[0]));box.appendChild(h('a',{class:'lnk',href:'#/'+e.type+'/'+e.id+(e.type==='diary'?'/4':'')},'바람 칸 이어 쓰기'));}
+  if(gotOf(e).trim())box.appendChild(h('p',{},'채워진 바람: '+gotOf(e).trim()));
+  if(!wantOf(e).trim()&&!gotOf(e).trim()){box.appendChild(h('p',{},gs[0]==='편안하고 기쁠 때'?'무엇이 채워져서 이 마음이 들었을까요?':DQ[0]));box.appendChild(h('a',{class:'lnk',href:'#/'+e.type+'/'+e.id+(e.type==='diary'?'/4':'')},'바람 칸 이어 쓰기'));}
   if(e.f&&(e.f.words||'').trim())box.appendChild(h('p',{class:'mine'},'오늘 나에게 한 말: '+e.f.words.trim()));
   m.appendChild(box);m.appendChild(decoBox(e,box));
   /* 오늘의 작은 한 걸음: 고르면 바로 저장 */
@@ -1328,7 +1334,7 @@ var D_ORD=['첫째','둘째','셋째','넷째','다섯째'];
 var editTmp=null;
 function lnkb(text,fn){return h('button',{class:'lnk',type:'button',onclick:fn},text);}
 function newDiary(){return {id:newId(),type:'diary',date:today(),created:Date.now(),weather:'',emotions:[],bodies:[],intensity:null,f:{}};}
-function diaryAny(x){var f=x.f||{};return !!(f.moment||f.emoText||(x.emotions||[]).length||f.body||(x.bodies||[]).length||f.want||f.words||x.intensity!=null);}
+function diaryAny(x){var f=x.f||{};return !!(f.moment||f.emoText||(x.emotions||[]).length||f.body||(x.bodies||[]).length||f.want||f.got||(x.needs||[]).length||(x.gots||[]).length||f.words||x.intensity!=null);}
 /* 한 화면에 한 칸씩. 새 글은 쓰는 대로 이 휴대폰에 임시로 남아요(db.tmp) */
 function vDiaryForm(m,w,step,isNew){
   w.f=w.f||{};w.emotions=w.emotions||[];w.bodies=w.bodies||[];
@@ -1360,16 +1366,24 @@ function vDiaryForm(m,w,step,isNew){
   }else if(step===3){
     m.appendChild(h('p',{},'몸은 마음보다 먼저 알아요.'));
     m.appendChild(h('p',{class:'hint'},'어깨, 가슴, 배, 목. 그때 어디가 반응했나요?'));
-    m.appendChild(chips(BODY,w.bodies,keep));
+    var gd1=[h('h3',{},'편안하고 좋을 때'),chips(BODYG,w.bodies,keep)],bd1=[h('h3',{},'힘들고 긴장될 때'),chips(BODY,w.bodies,keep)];
+    var gs1=groupsOf(w),hard=gs1.length&&gs1[0]!=='편안하고 기쁠 때';(hard?bd1.concat(gd1):gd1.concat(bd1)).forEach(function(x){m.appendChild(x);});
     m.appendChild(field('직접 쓰기','',w.f,'body',3));
   }else if(step===4){
     m.appendChild(h('p',{},'이 노트에서 가장 중요한 칸이에요. 감정은 내가 바라는 것이 있다는 신호예요.'));
-    m.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 바라는 것을 적어도 좋아요. 기쁜 날이라면, 무엇이 채워져서 기뻤는지 적어 보세요.',w.f,'want',5));
-    var qd=h('details',{class:'box'},h('summary',{},'막히면 코치의 질문 보기'));
-    qd.appendChild(h('p',{},'하나만 골라 천천히 물어보세요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.'));
-    DQ.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});
-    qd.appendChild(h('p',{class:'hint'},'질문에 정답은 없어요. 답이 바로 나오지 않아도, 질문을 품고 하루를 보내면 엉뚱한 순간에 불쑥 떠오르기도 해요.'));
-    m.appendChild(qd);
+    w.needs=w.needs||[];w.gots=w.gots||[];
+    if(!w.wSet){var gW=groupsOf(w),good=gW.indexOf('편안하고 기쁠 때')>=0,bad=gW.some(function(g){return g!=='편안하고 기쁠 때';});w.wOn=[bad||!good||!!(w.f.want||'').trim()||w.needs.length>0,good||!!(w.f.got||'').trim()||w.gots.length>0];}
+    var wt=h('div',{class:'wtab',role:'group','aria-label':'바람 고르기'}),wb2=h('div',{});m.appendChild(h('p',{class:'hint'},'두 마음이 함께 있었다면 둘 다 눌러 주세요.'));m.appendChild(wt);m.appendChild(wb2);
+    var drawW=function(){wt.textContent='';['무엇을 바랐나요','무엇이 채워졌나요'].forEach(function(x,i){wt.appendChild(h('button',{type:'button','aria-pressed':w.wOn[i]?'true':'false',onclick:function(){if(w.wOn[i]&&!w.wOn[1-i])return;w.wOn[i]=!w.wOn[i];w.wSet=true;keep();drawW();}},x));});
+      wb2.textContent='';var both=w.wOn[0]&&w.wOn[1],rw=both?3:4;
+      if(w.wOn[0]){var c0=h('div',{class:both?'wsec':null});c0.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 바라는 것을 적어도 좋아요.',w.f,'want',rw));c0.appendChild(h('p',{class:'lab',style:'margin-top:14px'},'바라던 마음'));c0.appendChild(chips(VALUES,w.needs,keep));wb2.appendChild(c0);}
+      if(w.wOn[1]){var c1=h('div',{class:both?'wsec':null});c1.appendChild(field('무엇이 채워져서 이 마음이 들었을까요?','기쁜 마음은 그 바람이 채워졌다는 신호이기도 합니다. 낱말 하나만 골라도 충분해요.',w.f,'got',rw));c1.appendChild(h('p',{class:'lab',style:'margin-top:14px'},'채워진 마음'));c1.appendChild(chips(VALUES,w.gots,keep));wb2.appendChild(c1);}
+      var qd=h('details',{class:'box'},h('summary',{},'막히면 코치의 질문 보기'));
+      qd.appendChild(h('p',{},'하나만 골라 천천히 물어보세요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.'));
+      if(w.wOn[0]){if(both)qd.appendChild(h('h3',{},'바랐던 것'));DQ.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});}
+      if(w.wOn[1]){if(both)qd.appendChild(h('h3',{},'채워진 것'));DQG.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});}
+      qd.appendChild(h('p',{class:'hint'},'질문에 정답은 없어요. 답이 바로 나오지 않아도, 질문을 품고 하루를 보내면 엉뚱한 순간에 불쑥 떠오르기도 해요.'));wb2.appendChild(qd);};
+    drawW();
   }else{
     var wf=field('오늘의 나에게 해 주고 싶은 말은?','친한 친구에게 하듯, 다정하게.',w.f,'words',5);m.appendChild(wf);
     var mh=h('div',{});m.appendChild(mh);mh.appendChild(h('div',{class:'links'},lnkb('떠오르지 않으면 찰떡이에게 듣기',function(){mh.textContent='';mh.appendChild(mochiBox(function(v){var ta=wf.querySelector('textarea');ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n':'')+v;ta.dispatchEvent(new Event('input',{bubbles:true}));toast('나에게 한마디에 적었어요');}));})));
@@ -1664,7 +1678,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=50,updAt=Date.now(),updReady=false,updVer=0;
+var VER=51,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
