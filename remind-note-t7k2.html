@@ -489,7 +489,7 @@ function oneLine(label,val){var id='f'+(uid++);var i=h('input',{id:id,type:'text
 function stepLine(s){return s.text+(s.when&&s.when.trim()?'\n'+s.when.trim():'');}
 
 /* ===== 꾸미기: 종이 하나, 스티커 세 개까지. 누르면 바로 저장 ===== */
-var STKG=[['기분',{fjoy:'기쁨',fcalm:'편안함',fflut:'설렘',fthx:'고마움',fproud:'뿌듯함',flove:'사랑',flight:'홀가분함',fsurp:'놀람',fsad:'슬픔',fhurt:'서운함',flone:'외로움',ftired:'지침',fangry:'화남',fstuck:'답답함',fanx:'불안',fblank:'멍함'}],['사람',{pme:'나',pmom:'엄마',pdad:'아빠',pgirl:'딸',pboy:'아들',pgma:'할머니',pgpa:'할아버지',ptea:'선생님',pbaby:'아기',phus:'남편',pwife:'아내',psis:'언니',pbro:'오빠',psib:'동생',pfri:'친구',pcol:'동료'}],['꽃',{tulip:'튤립',daisy:'데이지',sunf:'해바라기',hydr:'수국',cherry:'벚꽃',clover:'네잎클로버',lav:'라벤더',cactus:'선인장',seed:'새싹',rose:'장미',dande:'민들레',lilyv:'은방울꽃',carn:'카네이션',cosmos:'코스모스',maple:'단풍잎',ginkgo:'은행잎'}],['하늘',{cloud:'구름',rainb:'무지개',sun:'해',moon:'초승달',star:'별',rainy:'비구름',umb:'우산',snow:'눈송이',bolt:'번개',meteor:'별똥별',fullm:'보름달',snowm:'눈사람',wind:'바람',drop:'빗방울',sunset:'노을',planet:'행성'}],['간식',{salt:'소금빵',pud:'푸딩',milk:'딸기우유',cake:'케이크',donut:'도넛',matcha:'말차라테',berry:'딸기',yak:'약과',ice:'아이스크림',latte:'카페라테',ame:'아메리카노',boba:'버블티',bung:'붕어빵',tteok:'떡볶이',onig:'삼각김밥',choco:'초콜릿'}],['소품',{head:'헤드폰',cam:'카메라',ribbon:'리본',letter:'편지',candle:'양초',book:'책',gift:'선물',pencil:'연필',heart:'하트',balloon:'풍선',shoe:'운동화',bag:'가방',clock:'시계',pillow:'베개',phone:'휴대폰',car:'자동차'}]];
+var STKG=[['기분',{fjoy:'기쁨',ftired:'지침',fcalm:'편안함',fstuck:'답답함',fhurt:'서운함',fflut:'설렘',fangry:'화남',fthx:'고마움',fproud:'뿌듯함',fsad:'슬픔',flight:'홀가분함',fanx:'불안',flone:'외로움',flove:'사랑',fblank:'멍함',fsurp:'놀람'}],['사람',{pme:'나',pmom:'엄마',pdad:'아빠',pgirl:'딸',pboy:'아들',pgma:'할머니',pgpa:'할아버지',ptea:'선생님',pbaby:'아기',phus:'남편',pwife:'아내',psis:'언니',pbro:'오빠',psib:'동생',pfri:'친구',pcol:'동료'}],['꽃',{tulip:'튤립',daisy:'데이지',sunf:'해바라기',hydr:'수국',cherry:'벚꽃',clover:'네잎클로버',lav:'라벤더',cactus:'선인장',seed:'새싹',rose:'장미',dande:'민들레',lilyv:'은방울꽃',carn:'카네이션',cosmos:'코스모스',maple:'단풍잎',ginkgo:'은행잎'}],['하늘',{cloud:'구름',rainb:'무지개',sun:'해',moon:'초승달',star:'별',rainy:'비구름',umb:'우산',snow:'눈송이',bolt:'번개',meteor:'별똥별',fullm:'보름달',snowm:'눈사람',wind:'바람',drop:'빗방울',sunset:'노을',planet:'행성'}],['간식',{salt:'소금빵',pud:'푸딩',milk:'딸기우유',cake:'케이크',donut:'도넛',matcha:'말차라테',berry:'딸기',yak:'약과',ice:'아이스크림',latte:'카페라테',ame:'아메리카노',boba:'버블티',bung:'붕어빵',tteok:'떡볶이',onig:'삼각김밥',choco:'초콜릿'}],['소품',{head:'헤드폰',cam:'카메라',ribbon:'리본',letter:'편지',candle:'양초',book:'책',gift:'선물',pencil:'연필',heart:'하트',balloon:'풍선',shoe:'운동화',bag:'가방',clock:'시계',pillow:'베개',phone:'휴대폰',car:'자동차'}]];
 var STK={},STKTAB=0;STKG.forEach(function(g){Object.keys(g[1]).forEach(function(k){STK[k]=g[1][k];});});var STKN='fjoy fcalm fflut fthx fsad fangry ftired fanx fsurp tulip daisy sunf hydr cherry clover lav cactus seed cloud rainb sun moon star rainy umb snow bolt salt pud milk cake donut matcha berry yak ice head cam ribbon letter candle book gift pencil heart latte ame boba pmom pdad pgirl pboy pgma pgpa ptea pbaby pfri fproud flove flight fhurt flone fstuck fblank pme phus pwife psis pbro psib pcol rose dande lilyv carn cosmos maple ginkgo meteor fullm snowm wind drop sunset planet bung tteok onig choco balloon shoe bag clock pillow phone car'.split(' '),STKX=[83,52,20,83,83];
 var STKSRC='assets/stk64-t7k2-2.webp';
 var PAPER=[[1,'흰 종이'],[2,'크림 종이'],[3,'연분홍 종이'],[4,'연두 모눈종이'],[5,'하늘 줄종이']];
@@ -634,7 +634,7 @@ function stkAdd(w,on,src,key){var box=h('div',{class:'stkadd'}),sig='',tm=0;
     box.appendChild(h('div',{class:'links'},lnkb('접기',function(){wOpen=false;draw();})));};
   src.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){var L=list();if(L[0].join()+'|'+L[1].join()!==sig)draw();},450);});wOpen=false;draw();return box;}
 /* 첫 화면: 기분 한 번 누르면 그 마음으로 일기가 시작된다 */
-var HOMEM=['fjoy','fthx','ftired','fhurt','fanx'];
+var HOMEM=['fjoy','ftired','fthx','fanx','fhurt'];
 function moodStart(k){if(!db.tmp||db.tmp.type!=='diary'||getE(db.tmp.id))db.tmp=newDiary();var t=db.tmp;t.emotions=t.emotions||[];if(k&&t.emotions.indexOf(STK[k])<0){t.emotions.push(STK[k]);stkPut(t,k);}db.set.dHello=true;save();go(k?'diary/new':'diary/new/2');}
 function homeMood(m){var r=h('div',{class:'hmood',role:'group','aria-label':'지금 마음 고르기'});HOMEM.forEach(function(k){r.appendChild(h('button',{type:'button',onclick:function(){moodStart(k);}},stkEl(k,true),h('small',{},STK[k])));});m.appendChild(h('div',{class:'hmoodw'},h('p',{class:'big-t'},'지금 마음을 눌러 보세요'),r,h('div',{class:'links',style:'margin:4px 0 0'},lnkb('다른 마음 보기',function(){moodStart(null);}))));}
 function decoBox(e,box){
@@ -1736,7 +1736,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=61,updAt=Date.now(),updReady=false,updVer=0;
+var VER=62,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
