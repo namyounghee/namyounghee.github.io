@@ -18,7 +18,9 @@
 html{font-size:17px;-webkit-text-size-adjust:100%}
 html.big{font-size:20px}
 html.big2{font-size:23px}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;font-size:1rem;word-break:keep-all;overflow-wrap:break-word}
+@font-face{font-family:NSR;src:url(assets/nsr-r.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:NSR;src:url(assets/nsr-b.woff2) format('woff2');font-weight:600 900;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:NSR,'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;font-size:1rem;word-break:keep-all;overflow-wrap:break-word}
 #wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);overflow-x:hidden;overflow-x:clip}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:84px 1fr 84px;align-items:center;padding:0 12px;border-bottom:1px solid var(--ln);min-height:52px}
 header.top .brand{font-weight:700;color:var(--dk);text-align:center;font-size:1.05rem}
@@ -218,7 +220,7 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .paper.has{padding-bottom:134px}
 .paper.pp .mine{background:rgba(255,255,255,.72)}
 .sk{position:relative;display:block;width:100%;aspect-ratio:1;background:var(--stk) calc(var(--c,0)*100%/7) calc(var(--r,0)*100%/7)/800% 800%}
-.sk.b2{background:var(--stk2) calc(var(--c,0)*100%/7) calc(var(--r,0)*100%/3)/800% 400%}.sk.mv{background:none}.ck{position:absolute;left:-16%;top:-22%;width:132%;height:132%;pointer-events:none}
+.sk.b2{background:var(--stk2) calc(var(--c,0)*100%/7) calc(var(--r,0)*100%/3)/800% 400%}.sk.mv{background:none}.skc{position:absolute;left:-16%;top:-22%;width:132%;height:132%;pointer-events:none}
 .pst{position:absolute;width:114px;height:114px;margin-left:-57px;filter:drop-shadow(0 2px 2px rgba(60,50,40,.22));z-index:1}
 .pst.ed{touch-action:none;cursor:grab}.pst.up{z-index:3;transform:scale(1.14);filter:drop-shadow(0 9px 8px rgba(60,50,40,.28))}
 .pst.in{animation:stin .5s cubic-bezier(.3,1.7,.5,1)}
@@ -495,7 +497,7 @@ document.documentElement.style.setProperty('--stk','url("'+new URL(STKSRC,locati
 try{stkStill=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(er){}
 function stkEl(k,mv){if(!STK[k])return null;var q=STKN.indexOf(k),b=q>=64;if(b)stkNeed2();
   if(!mv)return h('span',{class:'sk'+(b?' b2':''),style:'--c:'+q%8+';--r:'+Math.floor((b?q-64:q)/8),'aria-hidden':'true'});
-  var c=h('canvas',{class:'ck',width:264,height:264}),w=h('span',{class:'sk mv','aria-hidden':'true'},c);stkOn.push({c:c,k:k,s:Math.random()*6.28});stkKick();return w;}
+  var c=h('canvas',{class:'skc',width:264,height:264}),w=h('span',{class:'sk mv','aria-hidden':'true'},c);stkOn.push({c:c,k:k,s:Math.random()*6.28});stkKick();return w;}
 function stkKick(){if(!stkRaf)stkRaf=requestAnimationFrame(stkLoop);}
 function stkLoop(t){stkRaf=0;if(!stkImg.complete||!stkImg.naturalWidth)return;
   if(t-stkLast>32||!stkLast){stkLast=t;stkOn=stkOn.filter(function(o){o.f=(o.f||0)+1;return o.c.isConnected||(!o.seen&&o.f<20);});stkOn.forEach(function(o){if(o.c.isConnected)o.seen=true;stkDraw(o,t/1000);});}
@@ -1671,7 +1673,7 @@ function vSettings(m){
   m.appendChild(h('a',{class:'btn ghost',href:'#/diary-guide'},'감정 일기 쓰는 법과 예시'));
   m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(h('h2',{},'의견 보내기'));opinionBox(m);opinionKakao(m);
-  m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터'));
+  m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터\n글씨체: 네이버 나눔스퀘어라운드'));
 }
 
 /* ===== 길 찾기 ===== */
@@ -1736,7 +1738,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=55,updAt=Date.now(),updReady=false,updVer=0;
+var VER=56,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
