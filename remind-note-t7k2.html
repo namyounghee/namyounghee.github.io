@@ -356,6 +356,10 @@ var Q={
  q10:{st:3,no:10,q:'그 한 걸음을 막을 만한 것은 무엇일까요? 그때 나는 어떻게 할까요?',hint:'피곤한 날, 바쁜 날, 마음이 내키지 않는 날을 미리 떠올려 보세요.',why:'계획이 작심삼일로 끝나는 건 의지가 약해서가 아니라, 나에게 맞는 설계가 없어서인 경우가 많아요. 스스로 고른 작은 약속은 지킬 힘도 내 안에서 나와요. 방해 요인을 미리 알고 있으면, 흔들리는 날에도 다시 돌아올 수 있어요.'}
 };
 var STEPS=['q1','q2','q3','q4','q5','q6','q7','q7b','q8','q9','q10','promise','end'];
+/* 셀프 코칭 길 세 가지: 표시 없음 = 처음부터 끝까지(30분), s = 가볍게(15분), m = 가볍게 마친 뒤 남은 질문 이어 쓰기 */
+var LIGHT=['q2','q3','q5','q9','promise','end'],MORE=['q4','q6','q7','q7b','q8','q10','end'];
+var LIGHTQ2='오늘 다루고 싶은 단 한 가지는 무엇인가요? 왜 그것인가요?';
+function stepsOf(e){return e.mode==='s'?LIGHT:e.mode==='m'?MORE:STEPS;}
 var VALUES=['안정','자유','인정','연결','성장','쉼','정직','기여','즐거움','존중','배움','균형'];
 var CHECKS=['10분 안에 할 수 있다','남의 허락이 필요 없다','언제, 어디서 할지 정했다'];
 var STUCK=[['“모르겠어요”가 나올 때','“만약 안다면, 뭐라고 답할 것 같아요?”라고 다시 물어보세요.'],['다른 사람 이야기만 길어질 때','“그래서 나는?”으로 돌아오세요. 이 노트의 주인공은 나예요.'],['“해야 한다”로만 끝날 때','“하고 싶다”나 “하지 않기로 한다”로 바꿔 써 보세요.'],['한 걸음이 너무 클 때','반으로 줄이세요. 그래도 크면 또 반으로요.'],['감정이 먼저 올라올 때','잠시 멈추고 그 감정에 이름만 붙여 주세요. 정리는 그다음이에요.']];
@@ -384,6 +388,7 @@ function rowsOf(e){
     if((e.pw||'').trim()||(e.pd||'').trim())p('나와의 약속',promise(e));
     if(e.pdone)p('해 봤어요',fmt(e.pdone,true));
     var rv=e.review||{};REVIEW.forEach(function(x,i){p('돌아보기 '+(i+1)+'. '+x[0]+': '+x[1],rv['r'+i]);});
+    if(e.mode==='s')r.forEach(function(x){x[0]=x[0].replace(/^질문 \d+\. /,'').replace(Q.q2.q,LIGHTQ2);});
   }else if(e.type==='diary'){var f=e.f||{};
     p('마음 날씨',e.weather);p('그 순간',f.moment);
     var em=(e.emotions||[]).join(', ');if((f.emoText||'').trim())em+=(em?', ':'')+f.emoText;
@@ -999,7 +1004,7 @@ function vHome(m){
   homeStep(m);
   m.appendChild(h('div',{class:'duo'},
     h('a',{class:'btn big',href:'#/diary'},h('b',{},'감정 일기'),h('small',{},'흐린 날도 기쁜 날도, 10분 감정 일기')),
-    h('a',{class:'btn big alt',href:'#/coach'},h('b',{},'셀프 코칭'),h('small',{},'지금의 나를 다시 정리하는 30분'))));
+    h('a',{class:'btn big alt',href:'#/coach'},h('b',{},'셀프 코칭'),h('small',{},'질문 네 개로, 15분 가볍게'))));
   m.appendChild(h('div',{class:'row'},
     h('a',{class:'btn ghost two',href:'#/line/new'},h('span',{},'한 줄만 쓰기'),h('small',{},'30초')),
     h('a',{class:'btn ghost two',href:'#/breath'},h('span',{},'숨 고르기'),h('small',{},'열 번 숨, 3분 명상'))));
@@ -1031,19 +1036,22 @@ function vHome(m){
 
 /* ===== 셀프 코칭 ===== */
 function vCoachStart(m){
-  m.appendChild(h('h1',{},'지금의 나를\n다시 정리하는\n30분'));
-  m.appendChild(h('p',{},'1:1 코칭의 4단계 흐름을 혼자서 해 볼 수 있게 옮겼어요.'));
-  ['지금을 정리하기','나다운 기준 세우기','작게 시작하기','혼자서도 이어 가기'].forEach(function(s,i){m.appendChild(h('div',{class:'stage'},(i+1)+'단계 '+s));});
+  m.appendChild(h('h1',{},'지금의 나를\n다시 정리하는\n15분'));
+  m.appendChild(h('p',{},'질문 네 개에 답하고, 이번 주 한 걸음을 정해요. 한 줄씩만 쓰셔도 충분합니다.'));
   var dr=sorted().filter(function(e){return e.type==='coach'&&e.draft;})[0];
-  if(dr){m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'쓰던 기록이 있어요'),h('p',{class:'hint'},fmt(dr.date,true)),h('a',{class:'btn',href:'#/coach/'+dr.id+'/'+(dr.step||'q1')},'이어 쓰기')));}
-  m.appendChild(btn(dr?'새로 시작하기':'시작하기',function(){if(!db.set.intro)go('coach-intro/0/start');else startCoach();},dr?'ghost':''));
+  if(dr){m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'쓰던 기록이 있어요'),h('p',{class:'hint'},fmt(dr.date,true)),h('a',{class:'btn',href:'#/coach/'+dr.id+'/'+(dr.step||stepsOf(dr)[0])},'이어 쓰기')));}
+  m.appendChild(btn('15분 가볍게 시작하기',function(){startCoach('s');},dr?'ghost':''));
+  m.appendChild(h('div',{class:'sep'}));
+  m.appendChild(h('p',{class:'big-t'},'시간이 넉넉한 날에는'));
+  m.appendChild(h('p',{},'질문 열 개로 더 깊이 들여다볼 수 있습니다. 1:1 코칭의 4단계 흐름을 혼자서 해 볼 수 있게 옮겼어요.'));
+  m.appendChild(btn('30분 깊이 해 보기',function(){if(!db.set.intro)go('coach-intro/0/start');else startCoach();},'ghost'));
   m.appendChild(h('div',{class:'sep'}));
   m.appendChild(h('a',{class:'btn ghost',href:'#/coach-intro/0/view'},'여는 글과 쓰는 법 다시 보기'));
   
 }
-function startCoach(){
-  var e={id:newId(),type:'coach',date:today(),created:Date.now(),updated:Date.now(),draft:true,step:'q1',a:{},values:[],checks:[false,false,false],review:{}};
-  db.entries.push(e);save();go('coach/'+e.id+'/q1');
+function startCoach(mode){var s0=mode==='s'?'q2':'q1';
+  var e={id:newId(),type:'coach',date:today(),created:Date.now(),updated:Date.now(),draft:true,step:s0,a:{},values:[],checks:[false,false,false],review:{}};if(mode)e.mode=mode;
+  db.entries.push(e);save();go('coach/'+e.id+'/'+s0);
 }
 function vIntro(m,n,mode){
   var nx=function(){if(n<2)go('coach-intro/'+(n+1)+'/'+mode);else{db.set.intro=true;save();if(mode==='start')startCoach();else go('coach');}};
@@ -1073,7 +1081,9 @@ function stuckBox(){
   d.appendChild(h('p',{class:'hint'},'잘 안 된 날도 괜찮아요. 왜 막혔는지가 다음 설계의 재료가 되거든요.'));return d;
 }
 function vCoachStep(m,e,step){
-  var i=STEPS.indexOf(step);if(i<0){step='q1';i=0;}
+  if(e.mode==='m'&&(step==='q1'||step==='end')){delete e.mode;touch(e);}
+  var STEPS=stepsOf(e),light=e.mode==='s';
+  var i=STEPS.indexOf(step);if(i<0){step=STEPS[0];i=0;}
   e.step=step;if(e.draft)touch(e);
   var prev=i>0?STEPS[i-1]:null,next=i<STEPS.length-1?STEPS[i+1]:null;
   m.appendChild(h('div',{class:'prog',role:'progressbar','aria-label':'진행','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':Math.round(i/(STEPS.length-1)*100)},h('i',{style:'width:'+Math.round(i/(STEPS.length-1)*100)+'%'})));
@@ -1082,9 +1092,9 @@ function vCoachStep(m,e,step){
   if(Q[step]){
     var q=Q[step],S=STAGES[q.st];
     var first=(step==='q1'||step==='q5'||step==='q8');
-    m.appendChild(h('p',{class:'lab'},S.n+' · 질문 '+q.no));
-    if(first)m.appendChild(h('h2',{style:'margin-top:10px'},S.t));
-    m.appendChild(h('h1',{style:'font-size:1.3rem'},q.q));
+    m.appendChild(h('p',{class:'lab'},light?'질문 '+(i+1)+' / 4':S.n+' · 질문 '+q.no));
+    if(first&&!light)m.appendChild(h('h2',{style:'margin-top:10px'},S.t));
+    m.appendChild(h('h1',{style:'font-size:1.3rem'},light&&step==='q2'?LIGHTQ2:q.q));
     if(step==='q8'&&e.score!=null)m.appendChild(h('p',{class:'hint'},'1단계에서 쓴 점수: '+e.score+'점'));
     if(step==='q4'){
       m.appendChild(h('p',{class:'hint'},q.hint));
@@ -1113,12 +1123,23 @@ function vCoachStep(m,e,step){
     s.appendChild(line1('나는',e,'s1'));s.appendChild(h('p',{style:'margin:2px 0'},'을 중요하게 여기기 때문에,'));s.appendChild(line1('',e,'s2'));s.appendChild(h('p',{style:'margin:2px 0'},'을 바란다.'));
     m.appendChild(s);m.appendChild(nav());
   }else if(step==='promise'){
-    m.appendChild(h('p',{class:'lab'},STAGES[3].n));
+    m.appendChild(h('p',{class:'lab'},light?'마지막이에요':STAGES[3].n));
     m.appendChild(h('h1',{},'나와의 약속'));
-    if((a.q9||'').trim())m.appendChild(h('div',{class:'card'},h('p',{class:'lab'},'질문 9에 쓴 것'),h('p',{class:'val'},a.q9)));
+    if((a.q9||'').trim())m.appendChild(h('div',{class:'card'},h('p',{class:'lab'},light?'방금 쓴 한 걸음':'질문 9에 쓴 것'),h('p',{class:'val'},a.q9)));
     m.appendChild(h('p',{class:'big-t'},'이번 주 ○○에 ○○을(를) 해 본다.'));
     m.appendChild(line1('이번 주',e,'pw'));m.appendChild(line1('에',e,'pd'));m.appendChild(h('p',{},'을(를) 해 본다.'));
-    m.appendChild(h('div',{class:'row'},btn('이전',function(){go('coach/'+e.id+'/q10');},'ghost'),btn('저장하기',function(){e.draft=false;e.step='end';touch(e);go('coach/'+e.id+'/end');})));
+    m.appendChild(h('div',{class:'row'},btn('이전',function(){go('coach/'+e.id+'/'+prev);},'ghost'),btn('저장하기',function(){e.draft=false;e.step='end';touch(e);go('coach/'+e.id+'/end');})));
+  }else if(light){
+    m.appendChild(h('p',{class:'lab'},'저장했습니다'));
+    m.appendChild(h('h1',{},'오늘은 여기까지도\n충분해요'));
+    if((e.pw||'').trim()||(e.pd||'').trim())m.appendChild(h('div',{class:'card hl'},h('p',{class:'lab'},'나와의 약속'),h('p',{class:'big-t'},promise(e))));
+    m.appendChild(h('p',{},'일주일이 지나면 어땠는지 첫 화면에서 여쭤볼게요.'));
+    m.appendChild(h('a',{class:'btn',href:'#/'},'오늘 셀프 코칭 마침'));m.appendChild(h('div',{style:'height:10px'}));
+    m.appendChild(h('a',{class:'btn ghost',href:'#/record/'+e.id},'기록 보기'));
+    m.appendChild(h('div',{class:'sep'}));
+    m.appendChild(h('p',{class:'big-t'},'조금 더 해 보고 싶다면'));
+    m.appendChild(h('p',{},'방금 쓴 답은 그대로 두고, 남은 질문을 이어 갑니다. 하다가 멈춰도 괜찮아요.'));
+    m.appendChild(btn('이어서 더 해 보기',function(){e.mode='m';touch(e);go('coach/'+e.id+'/q4');},'ghost'));
   }else{
     m.appendChild(h('p',{class:'lab'},'4단계 혼자서도 이어 가기'));
     m.appendChild(h('h1',{},'일주일 뒤,\n나에게 다시 물어보세요'));
@@ -1364,7 +1385,7 @@ function vRecord(m,e){
   if(!rs.length)m.appendChild(h('p',{class:'hint'},'(비어 있어요)'));
   rs.forEach(function(x){m.appendChild(h('h3',{},x[0]));m.appendChild(h('p',{class:'val'},x[1]));});
   m.appendChild(h('div',{class:'sep'}));
-  var edit={coach:'coach/'+e.id+'/q1',diary:'diary/'+e.id,line:'line/'+e.id,week:'week/'+e.id}[e.type];
+  var edit={coach:'coach/'+e.id+'/'+(e.mode==='s'?'q2':'q1'),diary:'diary/'+e.id,line:'line/'+e.id,week:'week/'+e.id}[e.type];
   m.appendChild(h('a',{class:'btn ghost',href:'#/'+edit},'고치기'));m.appendChild(h('div',{style:'height:10px'}));
   if(e.type==='coach'&&!e.draft)m.appendChild(h('a',{class:'btn ghost',href:'#/review/'+e.id},'일주일 뒤 돌아보기 쓰기'));
   m.appendChild(h('div',{class:'row'},btn('글자로 복사',function(){copyText(textOf(e)).then(function(ok){toast(ok?'복사했어요':'복사하지 못했어요. 글을 꾹 눌러 직접 복사해 주세요');});},'ghost'),navigator.share?btn('공유하기',function(){navigator.share({text:textOf(e)}).catch(function(){});},'ghost'):null));
@@ -1486,7 +1507,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=48,updAt=Date.now(),updReady=false,updVer=0;
+var VER=49,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
