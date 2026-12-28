@@ -1673,7 +1673,7 @@ function vSettings(m){
   m.appendChild(h('a',{class:'btn ghost',href:'#/diary-guide'},'감정 일기 쓰는 법과 예시'));
   m.appendChild(h('div',{style:'height:10px'}));
   m.appendChild(h('h2',{},'의견 보내기'));opinionBox(m);opinionKakao(m);
-  m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터\n글씨체: 네이버 나눔스퀘어라운드'));
+  m.appendChild(h('p',{class:'hint'},'© 2026 RE:mind 코칭센터'));
 }
 
 /* ===== 길 찾기 ===== */
@@ -1738,7 +1738,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=56,updAt=Date.now(),updReady=false,updVer=0;
+var VER=57,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
