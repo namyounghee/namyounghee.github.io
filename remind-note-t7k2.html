@@ -874,7 +874,7 @@ function chrome(path){
   document.title=(TT[path.split('/')[0]]?TT[path.split('/')[0]]+' - ':'')+'리마인드 노트';
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'리마인드 노트'));
   var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
-  top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):home&&db.set.welcomed?h('button',{class:'szb',type:'button','aria-label':'글자 크기 바꾸기. 지금 '+['보통','크게','아주 크게'][sizeOf()],onclick:function(){db.set.size=(sizeOf()+1)%3;db.set.big=db.set.size>0;save();applyBig();route();toast('글자 크기: '+['보통','크게','아주 크게'][db.set.size]);}},h('span',{'aria-hidden':'true'},'가'),h('b',{'aria-hidden':'true'},'가')):h('span',{style:'min-width:64px'}));
+  top.appendChild(writing?h('a',{class:'lnk',href:'#/',style:'justify-self:end;padding:8px 4px'},'닫기'):home&&(db.set.welcomed||db.entries.length)?h('button',{class:'szb',type:'button','aria-label':'글자 크기 바꾸기. 지금 '+['보통','크게','아주 크게'][sizeOf()],onclick:function(){db.set.size=(sizeOf()+1)%3;db.set.big=db.set.size>0;save();applyBig();route();toast('글자 크기: '+['보통','크게','아주 크게'][db.set.size]);}},h('span',{'aria-hidden':'true'},'가'),h('b',{'aria-hidden':'true'},'가')):h('span',{style:'min-width:64px'}));
   var t=document.getElementById('tabs');t.textContent='';t.style.display=(writing||sg[0]==='after'||sg[0]==='breath')?'none':'';
   var cur=path.split('/')[0];
   [['첫 화면','',['','coach','coach-intro','diary','diary-guide','line','week','review','path','breath','mochi','help','arrive']],['기록 모음','records',['records','record','after']],['코치 소개','who',['who']],['설정','settings',['settings','install','opinion']]].forEach(function(x){
@@ -1776,7 +1776,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=66,updAt=Date.now(),updReady=false,updVer=0;
+var VER=67,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
