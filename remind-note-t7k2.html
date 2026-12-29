@@ -172,7 +172,9 @@ details.mon .li:last-child{border-bottom:0}
 .appicon span{display:block;color:var(--mu);line-height:1.5}
 .by{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 14px;border:1.5px solid var(--dk);border-radius:22px;text-decoration:none;color:var(--tx);min-height:56px}
 .by img,.whohead img{border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;background:var(--soft)}
-.by img{width:46px;height:46px}
+.byface{flex:none;width:60px;height:60px;border-radius:50%;background:var(--soft) url(https://namyounghee.github.io/assets/coach-namyounghee.jpg) 42.2% 10.1%/250% auto no-repeat}
+.wlogo{display:block;width:150px;height:auto;margin:30px auto 10px}
+@media (max-width:379px){.by .ar{display:none}}
 .whohead img{width:88px;height:88px}
 .by .tx{flex:1;min-width:0;line-height:1.45}
 .by b{display:block;color:var(--dk);font-size:1.05rem}
@@ -1019,7 +1021,7 @@ function iconShow(text){return h('div',{class:'appicon'},h('img',{src:'https://n
 var ICON_WHERE='홈 화면에 안 보이면 맨 마지막 쪽이나 앱 목록에서 ‘리마인드 노트’를 찾아 보세요.';
 var CRED='국제코칭연맹(ICF) PCC · 한국코치협회 KPC';
 function coachPic(n){return h('img',{src:'https://namyounghee.github.io/assets/coach-namyounghee.jpg',alt:'',width:String(n),height:String(n),onerror:function(){this.style.display='none';}});}
-function coachBy(){return h('a',{class:'by',href:'#/who'},coachPic(46),h('span',{class:'tx'},h('b',{},'마음코치 남영희'),h('span',{class:'cr'},'ICF PCC · 한국코치협회 KPC'),h('span',{class:'go'},'코치 소개 · 글 · 1:1 코칭 안내')),h('span',{class:'ar','aria-hidden':'true'},'›'));}
+function coachBy(){return h('a',{class:'by',href:'#/who'},h('span',{class:'byface','aria-hidden':'true'}),h('span',{class:'tx'},h('b',{},'마음코치 남영희'),h('span',{class:'cr'},'ICF PCC · 한국코치협회 KPC'),h('span',{class:'go'},'코치 소개 · 글 · 1:1 코칭 안내')),h('span',{class:'ar','aria-hidden':'true'},'›'));}
 function tile(t,s,href){return h('a',{class:'btn big tile',href:href,target:'_blank',rel:'noopener noreferrer'},h('b',{},t),h('small',{},s));}
 function vWho(m){
   m.appendChild(h('div',{class:'whohead'},coachPic(88),h('div',{},h('p',{class:'lab'},'RE:mind 코칭센터 대표 코치'),h('h1',{style:'margin:0'},'마음코치 남영희'))));
@@ -1036,6 +1038,7 @@ function vWho(m){
   var pg=h('div',{class:'pg'});[['엄마 감정 그룹코칭 RE:Birth','4주, 기수당 5명'],['코치 더 코치','KAC·KPC 실기 준비 멘토 코칭']].forEach(function(x){pg.appendChild(h('div',{},h('b',{},x[0]),h('span',{},x[1])));});m.appendChild(h('details',{class:'box after1'},h('summary',{},'다른 프로그램 보기'),pg));
   m.appendChild(h('h2',{},'코치의 글'));
   m.appendChild(h('div',{class:'duo wr'},picTile('블로그 글',0,BLOG,'블로그 글 열기, 하루 독서와 마음 글쓰기'),picTile('브런치 에세이',1,BRUNCH,'브런치 에세이 열기')));
+  m.appendChild(h('img',{class:'wlogo',src:'assets/logo-horizontal.png',alt:'RE:mind 코칭센터',width:'150',height:'47',onerror:function(){this.style.display='none';}}));
   m.appendChild(h('p',{class:'disc'},'코칭은 의료적 진단이나 치료를 대신하지 않아요.'));
 }
 function vInstall(m){
@@ -1786,7 +1789,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=68,updAt=Date.now(),updReady=false,updVer=0;
+var VER=69,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
