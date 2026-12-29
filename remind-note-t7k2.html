@@ -1364,7 +1364,7 @@ function vCoachStep(m,e,step){
   }else{
     m.appendChild(h('p',{class:'lab'},'4단계 혼자서도 이어 가기'));
     m.appendChild(h('h1',{},'일주일 뒤,\n나에게 다시 물어보세요'));
-    m.appendChild(h('p',{},'달력에 30분을 한 번 더 적어 두세요. 그날 이 세 가지를 적으면 돼요.'));
+    m.appendChild(h('p',{},'달력에 15분을 한 번 더 적어 두세요. 그날 이 세 가지를 적으면 돼요.'));
     REVIEW.forEach(function(x,k){m.appendChild(h('div',{class:'card'},h('p',{class:'lab'},'돌아보기 '+(k+1)),h('p',{},x[0]+': '+x[1])));});
     m.appendChild(h('p',{class:'hint'},'저장했습니다. 일주일이 지나면 첫 화면에서 알려 드려요.'));
     m.appendChild(h('a',{class:'btn',href:'#/record/'+e.id},'기록 보기'));m.appendChild(h('div',{style:'height:10px'}));m.appendChild(h('a',{class:'btn ghost',href:'#/'},'첫 화면으로'));
@@ -1626,7 +1626,7 @@ function vRecord(m,e){
   m.appendChild(h('a',{class:'btn ghost',href:'#/'+edit},'고치기'));m.appendChild(h('div',{style:'height:10px'}));
   if(isLogE(e)&&!isCrisis(e)){m.appendChild(h('a',{class:'btn ghost',href:'#/after/'+e.id+'/deco'},'꾸미기'));m.appendChild(h('div',{style:'height:10px'}));}
   if(e.type==='coach'&&!e.draft)m.appendChild(h('a',{class:'btn ghost',href:'#/review/'+e.id},'일주일 뒤 돌아보기 쓰기'));
-  m.appendChild(h('div',{class:'row'},btn('글자로 복사',function(){copyText(textOf(e)).then(function(ok){toast(ok?'복사했어요':'복사하지 못했어요. 글을 꾹 눌러 직접 복사해 주세요');});},'ghost'),navigator.share?btn('공유하기',function(){navigator.share({text:textOf(e)}).catch(function(){});},'ghost'):null));
+  m.appendChild(h('div',{class:'row'},navigator.share?btn('공유하기',function(){navigator.share({text:textOf(e)}).catch(function(){});},'ghost'):btn('글자로 복사',function(){copyText(textOf(e)).then(function(ok){toast(ok?'복사했어요':'복사하지 못했어요. 글을 꾹 눌러 직접 복사해 주세요');});},'ghost')));
   m.appendChild(btn('지우기',function(){delEntry(e.id);},'ghost'));
   
 }
@@ -1749,7 +1749,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=64,updAt=Date.now(),updReady=false,updVer=0;
+var VER=65,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
