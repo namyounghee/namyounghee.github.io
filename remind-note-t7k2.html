@@ -113,6 +113,10 @@ nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--s
 .say{font-size:1.3rem;font-weight:600;line-height:1.6}
 .stepno{color:var(--mu);font-weight:600;margin:0 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin:8px 0}
+.foot{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 12px;margin:26px 0 8px;padding-top:10px;border-top:1px solid var(--ln)}
+.foot>*{display:flex;align-items:center;min-height:44px;padding:6px 0;border:0;background:none;color:var(--dk);font:inherit;font-size:.88rem;line-height:1.35;text-decoration:none;text-align:left;cursor:pointer;word-break:keep-all}
+html.big .foot,html.big2 .foot{grid-template-columns:1fr}
+@media(max-width:359px){.foot{grid-template-columns:1fr}}
 .picked{color:var(--dk);font-weight:600;min-height:1.7em;margin:2px 0 4px;position:sticky;top:52px;z-index:4;background:var(--bg);padding:3px 0}
 .center{text-align:center}
 .btn.big{border-radius:22px}
@@ -1356,9 +1360,9 @@ function vHome(m){
   }
   homeWeek(m);
   m.appendChild(h('h2',{},'이 노트를 만든 코치'));m.appendChild(h('p',{class:'bymotto'},'남의 기준 말고, 내 답을 찾는 라이프코칭'));m.appendChild(coachBy());
-  var fl=h('div',{class:'links',style:'margin-top:22px'});
-  if(!icShown&&!isStandalone()&&!db.set.instDone&&!isKakao())fl.appendChild(h('a',{class:'lnk',href:'#/install'},'바로가기 아이콘 만들기'));
-  fl.appendChild(h('a',{class:'lnk',href:'#/help'},'지금 많이 힘들다면'));fl.appendChild(h('a',{class:'lnk',href:'#/opinion'},'의견 보내기'));fl.appendChild(lnkb('노트 주소 공유하기',shareApp));m.appendChild(fl);
+  var fl=h('div',{class:'foot'});
+  if(!icShown&&!isStandalone()&&!db.set.instDone&&!isKakao())fl.appendChild(h('a',{href:'#/install'},'바로가기 아이콘 만들기'));
+  fl.appendChild(h('a',{href:'#/help'},'지금 많이 힘들다면'));fl.appendChild(h('a',{href:'#/opinion'},'의견 보내기'));fl.appendChild(h('button',{type:'button',onclick:shareApp},'노트 주소 공유하기'));m.appendChild(fl);
 }
 
 /* ===== 셀프 코칭 ===== */
@@ -1889,7 +1893,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=74,updAt=Date.now(),updReady=false,updVer=0;
+var VER=75,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
