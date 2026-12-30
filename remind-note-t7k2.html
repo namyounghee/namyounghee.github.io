@@ -113,6 +113,8 @@ nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--s
 .say{font-size:1.3rem;font-weight:600;line-height:1.6}
 .stepno{color:var(--mu);font-weight:600;margin:0 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin:8px 0}
+.mon.wkf{margin:0;border:0}
+.mon.wkf>summary{font-weight:500;font-size:1rem;color:var(--mu);padding-top:8px;padding-bottom:8px;border:0}
 .foot{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 12px;margin:26px 0 8px;padding-top:10px;border-top:1px solid var(--ln)}
 .foot>*{display:flex;align-items:center;min-height:44px;padding:6px 0;border:0;background:none;color:var(--dk);font:inherit;font-size:.88rem;line-height:1.35;text-decoration:none;text-align:left;cursor:pointer;word-break:keep-all}
 html.big .foot,html.big2 .foot{grid-template-columns:1fr}
@@ -1677,7 +1679,10 @@ function vWeek(m,w){
 }
 
 /* ===== 기록 모음 ===== */
-var filt='all',qRec='',openM={},qT=null;
+var filt='all',qRec='',openM={},openW={},qT=null;
+function ymdOf(x){return x.getFullYear()+'-'+(x.getMonth()<9?'0':'')+(x.getMonth()+1)+'-'+(x.getDate()<10?'0':'')+x.getDate();}
+function wkOf(ds){var p=String(ds||'').split('-'),x=new Date(+p[0],+p[1]-1,+p[2]);if(isNaN(x.getTime())||!(+p[2]>=1))return '';x.setDate(x.getDate()-(x.getDay()+6)%7);return ymdOf(x);}
+function wkLabel(mon,ym){if(!mon)return '날짜 없는 기록';var p=mon.split('-'),a=new Date(+p[0],+p[1]-1,+p[2]),y=+ym.slice(0,4),mo=+ym.slice(5,7),f=new Date(y,mo-1,1);if(a<f)a=f;return mo+'월 '+(Math.floor((a.getDate()+(f.getDay()+6)%7-1)/7)+1)+'주';}
 function recText(e){return rowsOf(e).map(function(x){return x[1];}).join(' \n ').toLowerCase();}
 function monLabel(k){var y=+k.slice(0,4),mo=+k.slice(5,7);return (y&&mo)?y+'년 '+mo+'월':'날짜 없음';}
 function vRecords(m){
@@ -1708,7 +1713,12 @@ function vRecords(m){
       var d=h('details',{class:'mon'},h('summary',{},monLabel(g.k)+' ('+g.items.length+'편)'));
       if(q||(openM[g.k]!==undefined?openM[g.k]:i===0))d.setAttribute('open','');
       d.addEventListener('toggle',function(){if(!qRec.trim())openM[g.k]=d.open;});
-      g.items.forEach(function(e){d.appendChild(recItem(e));});
+      if(q||g.items.length<=9){g.items.forEach(function(e){d.appendChild(recItem(e));});}
+      else{var ws=[],cw=null;g.items.forEach(function(e){var wk=wkOf(e.date);if(!cw||cw.k!==wk){cw={k:wk,items:[]};ws.push(cw);}cw.items.push(e);});
+        ws.forEach(function(w,j){var key=g.k+'|'+w.k;var wd=h('details',{class:'mon wkf'},h('summary',{},wkLabel(w.k,g.k)+' ('+w.items.length+'편)'));
+          if(openW[key]!==undefined?openW[key]:j===0)wd.setAttribute('open','');
+          wd.addEventListener('toggle',function(){openW[key]=wd.open;});
+          w.items.forEach(function(e){wd.appendChild(recItem(e));});d.appendChild(wd);});}
       box.appendChild(d);
     });
   }
@@ -1893,7 +1903,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=75,updAt=Date.now(),updReady=false,updVer=0;
+var VER=76,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
