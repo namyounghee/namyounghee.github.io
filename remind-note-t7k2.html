@@ -194,7 +194,7 @@ details.mon .li:last-child{border-bottom:0}
 .bars{display:flex;gap:4px;align-items:flex-end}
 .bar-b{flex:1;min-width:0;min-height:88px;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:5px;cursor:pointer;font:inherit;color:var(--mu);-webkit-tap-highlight-color:transparent}
 .bar-b i{display:block;border-radius:6px 6px 3px 3px;background:#fff;border:1.5px solid var(--bd);box-sizing:border-box}
-.bar-b span{font-size:1rem;line-height:1.3;text-align:center}
+.bar-b span{font-size:1rem;line-height:1.3;text-align:center;white-space:nowrap;letter-spacing:-.04em;margin:0 -4px}
 .bar-b.on i{background:var(--dk);border-color:var(--dk)}
 .bar-b[aria-pressed=true] span{font-weight:700;color:var(--dk)}
 .bar-b:focus-visible{outline:2px solid var(--dk);outline-offset:2px;border-radius:6px}
@@ -1517,7 +1517,7 @@ function vDiaryForm(m,w,step,isNew){
   w.f=w.f||{};w.emotions=w.emotions||[];w.bodies=w.bodies||[];
   var base='diary/'+(isNew?'new':w.id)+'/';
   var keep=function(){if(isNew)touch(w);};
-  m.appendChild(h('p',{class:'stepno'},'다섯 칸 중 '+D_ORD[step-1]+' 칸'));
+  m.appendChild(h('p',{class:'stepno','aria-label':'다섯 칸 중 '+D_ORD[step-1]+' 칸'},step+' / 5'));
   m.appendChild(h('div',{class:'prog','aria-hidden':'true'},h('i',{style:'width:'+(step*20)+'%'})));
   m.appendChild(h('h1',{},D_STEPS[step-1]));
   if(step===1){
@@ -1598,10 +1598,10 @@ function vLineForm(m,w,from){
   m.appendChild(field('오늘의 한 장면','',w.f,'scene',2));
   m.appendChild(stkAdd(w,function(){touch(w);},m,'scene'));
   m.appendChild(h('label',{},'지금 마음'));m.appendChild(moodPick(w,function(){touch(w);},true));
-  m.appendChild(h('div',{class:'row stick'},btn('저장하기',function(){saveForm(w,function(x){return x.f.scene||x.f.emo||(x.emotions||[]).length||x.f.want||x.intensity!=null;});})));
   var more=h('details',{class:'box after1'},h('summary',{},'더 적기'));more.open=!!((w.f.emo||'').trim()||(w.f.want||'').trim()||w.intensity!=null);
   more.appendChild(field('감정을 내 말로','',w.f,'emo',1));more.appendChild(h('label',{},'이 마음, 얼마나 큰가요?'));more.appendChild(scale(w,'intensity',function(){touch(w);}));more.appendChild(field('내가 원한 것','그때든 지금이든, 내가 원하는 것을 적어요.',w.f,'want',2));
   var did='d'+(uid++),di=h('input',{type:'date',id:did,value:w.date});di.addEventListener('change',function(){if(di.value){w.date=di.value;touch(w);}});more.appendChild(h('label',{for:did},'날짜'));more.appendChild(di);m.appendChild(more);
+  m.appendChild(h('div',{class:'row stick'},btn('저장하기',function(){saveForm(w,function(x){return x.f.scene||x.f.emo||(x.emotions||[]).length||x.f.want||x.intensity!=null;});})));
   if(!getE(w.id))m.appendChild(h('div',{class:'links'},lnkb('감정 일기로 이어 쓰기',function(){lineToDiary(w);})));
   if(from==='all'){var al=[].filter.call(m.querySelectorAll('.lnk'),function(x){return x.textContent==='다른 마음 보기';})[0];if(al)al.click();}
   if(getE(w.id))m.appendChild(btn('이 기록 지우기',function(){delEntry(w.id);},'ghost'));
@@ -1903,7 +1903,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=76,updAt=Date.now(),updReady=false,updVer=0;
+var VER=77,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
