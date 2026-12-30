@@ -45,11 +45,22 @@ p{margin:8px 0;white-space:pre-line}
 .lnk{background:none;border:0;color:var(--dk);font:inherit;text-decoration:underline;min-height:44px;padding:8px;cursor:pointer}
 .row{display:flex;gap:10px;margin:12px 0}
 .row>*{flex:1;min-width:0}
+/* 내리지 않아도 보이게: 화면 아래에 붙는 단추 줄. 제자리에 닿으면 그대로 놓인다 */
+.stick{position:sticky;bottom:0;z-index:5;background:var(--bg);margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.stick::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px;background:linear-gradient(to bottom,rgba(244,247,243,0),var(--bg));pointer-events:none}
+.stick>.btn{margin:0}
+html #app .row.stick.stick{flex-direction:row;flex-wrap:nowrap}html #app .row.stick.stick>.btn{flex:1 1 0!important;width:auto;padding-left:8px;padding-right:8px}
 label{display:block;font-weight:600;margin:16px 0 6px;color:var(--tx);font-size:1.05rem}
 textarea,input[type=text],input[type=date]{width:100%;font:inherit;font-size:1.05rem;padding:14px;border:1.5px solid var(--bd);border-radius:16px;background:#fff;color:var(--tx);min-height:48px}
 textarea{resize:vertical;line-height:1.7}
 :focus-visible{outline:3px solid var(--dk);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+/* 낱말 고르기 줄맞춤: 열두 개는 네 칸 세 줄, 열다섯 개는 다섯 칸 세 줄. 좁은 휴대폰과 큰 글자에서는 세 칸 */
+.chips.g3,.chips.g4,.chips.g5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.chips.g3 .chip,.chips.g4 .chip,.chips.g5 .chip{min-width:0;padding:8px 0;white-space:nowrap}
+.chips.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chips.g2 .chip{min-width:0;padding:8px 6px;line-height:1.35}
+.wmore{margin:2px 0 12px}.wmore .lab{margin:10px 0 0}.wmore .chips{margin-bottom:4px}
+@media(min-width:340px){html:not(.big):not(.big2) .chips.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:380px){html:not(.big):not(.big2) .chips.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
 .chip{min-height:48px;min-width:48px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--lime);border:2px solid var(--dk);font-weight:700}
 .scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 10px}
@@ -70,6 +81,7 @@ details[open]{padding-bottom:12px}
 .chk{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:400;margin:2px 0}
 .chk input{width:24px;height:24px;accent-color:var(--dk);flex:none}
 .disc{font-size:1rem;color:var(--mu);border-top:1px solid var(--ln);margin:28px 0 0;padding-top:12px}
+.disc.sm{font-size:.88rem;line-height:1.6}
 nav.tabs{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs a{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding:4px 2px;color:var(--mu);text-decoration:none;font-weight:600}
 nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--soft)}
@@ -86,7 +98,7 @@ nav.tabs a[aria-current=page]{color:var(--dk);font-weight:700;background:var(--s
 .say{font-size:1.3rem;font-weight:600;line-height:1.6}
 .stepno{color:var(--mu);font-weight:600;margin:0 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin:8px 0}
-.picked{color:var(--dk);font-weight:600}
+.picked{color:var(--dk);font-weight:600;min-height:1.7em;margin:2px 0 4px;position:sticky;top:52px;z-index:4;background:var(--bg);padding:3px 0}
 .center{text-align:center}
 .btn.big{border-radius:22px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
@@ -312,7 +324,7 @@ var STEP_GROUP={
  '그 밖':['물 한 잔 마시고 창밖을 1분 보기','오늘의 마음을 한 낱말로 적어 두기']
 };
 var PLACE_WORDS='아이,딸,아들,남편,아내,엄마,아빠,부모님,시어머니,시댁,친정,친구,동료,상사,팀장,회사,직장,집,학교,회의,퇴근,출근,아침,저녁,밤,새벽,주말,카톡,전화,돈,숙제,밥'.split(',');
-var VALUE_MAP={'안정':['안정'],'자유':['자유'],'인정':['인정'],'연결':['연결','함께','같이'],'성장':['성장'],'쉼':['쉼','쉬고','쉬는'],'정직':['정직','솔직'],'기여':['기여','도움'],'즐거움':['즐거움','즐겁','즐거'],'존중':['존중'],'배움':['배움','배우'],'균형':['균형']};
+var VALUE_MAP={'안정':['안정'],'자유':['자유'],'인정':['인정'],'연결':['연결','함께','같이'],'성장':['성장'],'쉼':['쉼','쉬고','쉬는'],'정직':['정직','솔직'],'기여':['기여','도움'],'즐거움':['즐거움','즐겁','즐거'],'존중':['존중'],'배움':['배움','배우'],'균형':['균형'],'이해':['이해'],'사랑':['사랑'],'여유':['여유'],'공감':['공감'],'믿음':['믿음','신뢰'],'지지':['지지','응원'],'관심':['관심'],'배려':['배려'],'내 편':['내 편','편이 되어','편들어'],'건강':['건강'],'선택':['선택','고르고 싶'],'내 시간':['내 시간','혼자만의 시간','혼자 있는 시간'],'돌봄':['돌봄','돌보'],'표현':['표현'],'자신감':['자신감'],'의미':['의미'],'보람':['보람'],'성취':['성취','해냈'],'도전':['도전'],'희망':['희망'],'변화':['변화','달라지고 싶']};
 /* 일상 말('놀자 해서', '숙제를 끝내고 싶다')에는 반응하지 않게, 힘든 말은 놓치지 않게 */
 var CRISIS=['죽고 싶','사라지고 싶','살기 싫','죽어버리','죽어 버리','죽었으면','자살','극단적 선택','없어지고 싶','없어져 버리고','살고 싶지 않','삶을 끝','그만 살고','목숨을 끊','뛰어내리고 싶','손목을 그','목을 매'],CRISIS_RE=/(^|[^가-힣])자해(?!서)|자해(를|했|하고 싶|한 적|시도|충동)|(다|모두|전부|모든 걸|모든 것을|인생을|삶을|생을) ?끝내고 싶|다 끝내 ?버리고 싶/;
 function crisisIn(t){t=String(t||'');var t2=t.replace(/\s+/g,'');return CRISIS_RE.test(t)||CRISIS.some(function(w){return t.indexOf(w)>=0||t2.indexOf(w.replace(/\s+/g,''))>=0;});}
@@ -373,8 +385,8 @@ function line1(label,obj,key,ph){
   var id='f'+(uid++);var i=h('input',{id:id,type:'text',placeholder:ph||''});i.value=obj[key]||'';
   i.addEventListener('input',function(){obj[key]=i.value;touch(obj);});return h('div',{},h('label',{for:id},label),i);
 }
-function chips(list,arr,onch){
-  var box=h('div',{class:'chips',role:'group'});
+function chips(list,arr,onch,cls){
+  var box=h('div',{class:'chips'+(cls?' '+cls:''),role:'group'});
   list.forEach(function(w){var b=h('button',{class:'chip',type:'button','aria-pressed':arr.indexOf(w)>=0?'true':'false'},w);
     b.addEventListener('click',function(){var i=arr.indexOf(w);if(i>=0)arr.splice(i,1);else arr.push(w);b.setAttribute('aria-pressed',i>=0?'false':'true');onch&&onch();});box.appendChild(b);});
   return box;
@@ -416,6 +428,11 @@ var LIGHT=['q2','q3','q5','q9','promise','end'],MORE=['q4','q6','q7','q7b','q8',
 var LIGHTQ2='오늘 다루고 싶은 단 한 가지는 무엇인가요? 왜 그것인가요?';
 function stepsOf(e){return e.mode==='s'?LIGHT:e.mode==='m'?MORE:STEPS;}
 var VALUES=['안정','자유','인정','연결','성장','쉼','정직','기여','즐거움','존중','배움','균형'];
+/* 감정 일기의 '원하던 것·채워진 것'에만 세 낱말을 더한다. 셀프 코칭의 가치 낱말은 노트와 같게 열두 개 그대로 */
+var WANTS=VALUES.concat(['이해','사랑','여유']);
+/* 더 보기: 처음에는 접혀 있다. 묶음마다 여섯 개라 세 칸 두 줄로 어느 휴대폰에서나 줄이 맞는다 */
+var WANTS2=[['사람 사이에서',['공감','믿음','지지','관심','배려','내 편']],['나를 위해',['건강','선택','내 시간','돌봄','표현','자신감']],['살아가는 데',['의미','보람','성취','도전','희망','변화']]];
+function wantMore(arr,onch){var all=[];WANTS2.forEach(function(g){all=all.concat(g[1]);});var d=h('details',{class:'box wmore'},h('summary',{},'낱말 더 보기'));d.open=arr.some(function(x){return all.indexOf(x)>=0;});WANTS2.forEach(function(g){d.appendChild(h('p',{class:'lab'},g[0]));d.appendChild(chips(g[1],arr,onch,'g3'));});return d;}
 var CHECKS=['10분 안에 할 수 있다','남의 허락이 필요 없다','언제, 어디서 할지 정했다'];
 var STUCK=[['“모르겠어요”가 나올 때','“만약 안다면, 뭐라고 답할 것 같아요?”라고 다시 물어보세요.'],['다른 사람 이야기만 길어질 때','“그래서 나는?”으로 돌아오세요. 이 노트의 주인공은 나예요.'],['“해야 한다”로만 끝날 때','“하고 싶다”나 “하지 않기로 한다”로 바꿔 써 보세요.'],['한 걸음이 너무 클 때','반으로 줄이세요. 그래도 크면 또 반으로요.'],['감정이 먼저 올라올 때','잠시 멈추고 그 감정에 이름만 붙여 주세요. 정리는 그다음이에요.']];
 var REVIEW=[['해 본 것','나는 무엇을 해 보았나요?'],['알게 된 것','해 보니 무엇을 알게 되었나요?'],['다음 한 걸음','이번에는 무엇을 해 볼까요?']];
@@ -499,7 +516,7 @@ function oneLine(label,val){var id='f'+(uid++);var i=h('input',{id:id,type:'text
 function stepLine(s){return s.text+(s.when&&s.when.trim()?'\n'+s.when.trim():'');}
 
 /* ===== 꾸미기: 종이 하나, 스티커 세 개까지. 누르면 바로 저장 ===== */
-var STKG=[['기분',{fjoy:'기쁨',fworry:'걱정',fthx:'고마움',fhurt:'서운함',fnumb:'무덤덤',fcalm:'편안함',fangry:'화남',fsad:'슬픔',flight:'홀가분함',fstuck:'답답함',flone:'외로움',fproud:'뿌듯함',fblank:'멍함',fsurp:'놀람',fflut:'설렘',fsorry:'미안함',flove:'사랑',ftired:'지침',fsolid:'든든함',fanx:'불안'}],['사람',{pme:'나',pmom:'엄마',pdad:'아빠',pgirl:'딸',pboy:'아들',pgma:'할머니',pgpa:'할아버지',ptea:'선생님',pbaby:'아기',phus:'남편',pwife:'아내',psis:'언니',pbro:'오빠',psib:'동생',pfri:'친구',pcol:'동료'}],['꽃',{tulip:'튤립',daisy:'데이지',sunf:'해바라기',hydr:'수국',cherry:'벚꽃',clover:'네잎클로버',lav:'라벤더',cactus:'선인장',seed:'새싹',rose:'장미',dande:'민들레',lilyv:'은방울꽃',carn:'카네이션',cosmos:'코스모스',maple:'단풍잎',ginkgo:'은행잎'}],['하늘',{cloud:'구름',rainb:'무지개',sun:'해',moon:'초승달',star:'별',rainy:'비구름',umb:'우산',snow:'눈송이',bolt:'번개',meteor:'별똥별',fullm:'보름달',snowm:'눈사람',wind:'바람',drop:'빗방울',sunset:'노을',planet:'행성'}],['간식',{salt:'소금빵',pud:'푸딩',milk:'딸기우유',cake:'케이크',donut:'도넛',matcha:'말차라테',berry:'딸기',yak:'약과',ice:'아이스크림',latte:'카페라테',ame:'아메리카노',boba:'버블티',bung:'붕어빵',tteok:'떡볶이',onig:'삼각김밥',choco:'초콜릿'}],['소품',{head:'헤드폰',cam:'카메라',ribbon:'리본',letter:'편지',candle:'양초',book:'책',gift:'선물',pencil:'연필',heart:'하트',balloon:'풍선',shoe:'운동화',bag:'가방',clock:'시계',pillow:'베개',phone:'휴대폰',car:'자동차'}]];
+var STKG=[['마음',{fjoy:'기쁨',fworry:'걱정',fthx:'고마움',fhurt:'서운함',fnumb:'무덤덤',fcalm:'편안함',fangry:'화남',fsad:'슬픔',flight:'홀가분함',fstuck:'답답함',flone:'외로움',fproud:'뿌듯함',fblank:'멍함',fsurp:'놀람',fflut:'설렘',fsorry:'미안함',flove:'사랑',ftired:'지침',fsolid:'든든함',fanx:'불안'}],['사람',{pme:'나',pmom:'엄마',pdad:'아빠',pgirl:'딸',pboy:'아들',pgma:'할머니',pgpa:'할아버지',ptea:'선생님',pbaby:'아기',phus:'남편',pwife:'아내',psis:'언니',pbro:'오빠',psib:'동생',pfri:'친구',pcol:'동료'}],['꽃',{tulip:'튤립',daisy:'데이지',sunf:'해바라기',hydr:'수국',cherry:'벚꽃',clover:'네잎클로버',lav:'라벤더',cactus:'선인장',seed:'새싹',rose:'장미',dande:'민들레',lilyv:'은방울꽃',carn:'카네이션',cosmos:'코스모스',maple:'단풍잎',ginkgo:'은행잎'}],['하늘',{cloud:'구름',rainb:'무지개',sun:'해',moon:'초승달',star:'별',rainy:'비구름',umb:'우산',snow:'눈송이',bolt:'번개',meteor:'별똥별',fullm:'보름달',snowm:'눈사람',wind:'바람',drop:'빗방울',sunset:'노을',planet:'행성'}],['간식',{salt:'소금빵',pud:'푸딩',milk:'딸기우유',cake:'케이크',donut:'도넛',matcha:'말차라테',berry:'딸기',yak:'약과',ice:'아이스크림',latte:'카페라테',ame:'아메리카노',boba:'버블티',bung:'붕어빵',tteok:'떡볶이',onig:'삼각김밥',choco:'초콜릿'}],['소품',{head:'헤드폰',cam:'카메라',ribbon:'리본',letter:'편지',candle:'양초',book:'책',gift:'선물',pencil:'연필',heart:'하트',balloon:'풍선',shoe:'운동화',bag:'가방',clock:'시계',pillow:'베개',phone:'휴대폰',car:'자동차'}]];
 var STK={},STKTAB=0;STKG.forEach(function(g){Object.keys(g[1]).forEach(function(k){STK[k]=g[1][k];});});var STKN='fjoy fcalm fflut fthx fsad fangry ftired fanx fsurp tulip daisy sunf hydr cherry clover lav cactus seed cloud rainb sun moon star rainy umb snow bolt salt pud milk cake donut matcha berry yak ice head cam ribbon letter candle book gift pencil heart latte ame boba pmom pdad pgirl pboy pgma pgpa ptea pbaby pfri fproud flove flight fhurt flone fstuck fblank pme phus pwife psis pbro psib pcol rose dande lilyv carn cosmos maple ginkgo meteor fullm snowm wind drop sunset planet bung tteok onig choco balloon shoe bag clock pillow phone car fnumb fsorry fworry fsolid'.split(' '),STKX=[83,52,20,83,83];
 var STKSRC='assets/stk64-t7k2-2.webp';
 var PAPER=[[1,'흰 종이'],[2,'크림 종이'],[3,'연분홍 종이'],[4,'연두 모눈종이'],[5,'하늘 줄종이']];
@@ -662,10 +679,12 @@ function homeMood(m){var r=h('div',{class:'hmood',role:'group','aria-label':'지
 function decoBox(e,box){
   var w=h('div',{}),sw=h('div',{class:'sws',role:'group','aria-label':'종이 고르기'}),sb=h('div',{class:'sbs',role:'group','aria-label':'스티커 고르기'}),tip=h('p',{class:'hint'});
   var has=function(d,k){return d.s.map(function(o){return o.k;}).indexOf(k);};
-  var off=function(k){var d=decoOf(e),i=has(d,k);if(i>=0)d.s.splice(i,1);set(d);};var set=function(d,fresh){if(!d.p&&!d.s.length)delete e.deco;else e.deco=d;touch(e);paint(box,e,true,fresh,off);mark();};
+  var off=function(k){var d=decoOf(e),i=has(d,k);if(i>=0)d.s.splice(i,1);set(d);};
+  /* 고르는 곳이 길어 종이가 화면 밖에 있으면 붙었는지 알 수 없다: 그럴 때만 한마디로 알려 준다 */
+  var far=function(on){try{if(box.getBoundingClientRect().bottom<170)toast(on?'붙였어요':'뗐어요');}catch(er){}};var set=function(d,fresh){if(!d.p&&!d.s.length)delete e.deco;else e.deco=d;touch(e);paint(box,e,true,fresh,off);mark();};
   var mark=function(){var d=decoOf(e);tip.textContent=d.s.length?'붙인 스티커는 끌어서 옮기고, 톡 누르면 뗄 수 있어요.':'누르면 위 종이에 바로 붙어요. 그냥 지나가셔도 괜찮습니다.';[].forEach.call(sw.children,function(b,i){b.setAttribute('aria-pressed',d.p===PAPER[i][0]?'true':'false');});[].forEach.call(sb.children,function(b){b.setAttribute('aria-pressed',has(d,b.getAttribute('data-k'))>=0?'true':'false');});};
   var tb=h('div',{class:'stb',role:'group','aria-label':'스티커 묶음'});
-  var fill=function(){sb.textContent='';[].forEach.call(tb.children,function(b,i){b.setAttribute('aria-pressed',i===STKTAB?'true':'false');});Object.keys(STKG[STKTAB][1]).forEach(function(k){sb.appendChild(h('button',{type:'button',class:'sb','data-k':k,'aria-label':STK[k]+' 스티커',onclick:function(){var d=decoOf(e),i=has(d,k);if(i>=0){off(k);return;}if(d.s.length>=5){toast('스티커는 다섯 개까지 붙여요');return;}var used=d.s.map(function(o){return o.g;}),g=0;while(used.indexOf(g)>=0)g++;d.s.push({k:k,g:g,x:STKX[g],b:g===3?Math.max(150,box.clientHeight-128):g===4?Math.max(130,box.clientHeight-236):8});set(d,k);}},stkEl(k,true),STKTAB===0?h('small',{},STK[k]):null));});sb.className='sbs mood four';mark();};
+  var fill=function(){sb.textContent='';[].forEach.call(tb.children,function(b,i){b.setAttribute('aria-pressed',i===STKTAB?'true':'false');});Object.keys(STKG[STKTAB][1]).forEach(function(k){sb.appendChild(h('button',{type:'button',class:'sb','data-k':k,'aria-label':STK[k]+' 스티커',onclick:function(){var d=decoOf(e),i=has(d,k);if(i>=0){off(k);far(false);return;}if(d.s.length>=5){toast('스티커는 다섯 개까지 붙여요');return;}var used=d.s.map(function(o){return o.g;}),g=0;while(used.indexOf(g)>=0)g++;d.s.push({k:k,g:g,x:STKX[g],b:g===3?Math.max(150,box.clientHeight-128):g===4?Math.max(130,box.clientHeight-236):8});set(d,k);far(true);}},stkEl(k,true),STKTAB===0?h('small',{},STK[k]):null));});sb.className='sbs mood four';mark();};
   STKG.forEach(function(g,i){tb.appendChild(h('button',{type:'button',onclick:function(){STKTAB=i;fill();}},g[0]));});
   PAPER.forEach(function(x){sw.appendChild(h('button',{type:'button',class:'sw p'+x[0],'aria-label':x[1],onclick:function(){var d=decoOf(e);d.p=d.p===x[0]?0:x[0];set(d);}}));});
   w.appendChild(h('h2',{},'오늘을 꾸며 볼까요?'));w.appendChild(tip);w.appendChild(tb);w.appendChild(sb);w.appendChild(h('p',{class:'hint'},'종이 고르기'));w.appendChild(sw);fill();paint(box,e,true,null,off);return w;
@@ -754,6 +773,7 @@ function moOf(w){for(var k in STKG[0][1])if(STKG[0][1][k]===w)return k;return MO
 function bars(m,rows,unit,face){var mx=5;rows.forEach(function(x){mx=Math.max(mx,x[1]);});rows.forEach(function(x){var k=face?moOf(x[0]):null;m.appendChild(h('div',{class:'bar'+(face?' fc':'')},face?(k?stkEl(k,false):h('span',{})):null,h('div',{class:'bw'},h('p',{class:'bl'},h('span',{},x[0]),h('span',{},x[1]+unit)),h('div',{class:'track'},h('i',{style:'width:'+Math.round(x[1]/mx*100)+'%;background:'+(k?MOC[k]:'#8DB58F')})))));});}
 function vPath(m){
   m.appendChild(h('h1',{},'마음의 길'));
+  m.appendChild(h('p',{class:'hint'},'내 기록 모아 보기'));
   var pb=h('div',{class:'chips',role:'group','aria-label':'기간 고르기'});
   [['14','최근 2주'],['30','최근 한 달'],['all','전체']].forEach(function(x){pb.appendChild(h('button',{class:'chip',type:'button','aria-pressed':pathRange===x[0]?'true':'false',onclick:function(){pathRange=x[0];route();}},x[1]));});
   m.appendChild(pb);
@@ -915,7 +935,7 @@ function vWelcome(m,again){
     h('p',{class:'sig'},'마음코치 남영희')));
   m.appendChild(h('p',{class:'hint center'},'여기에 쓰는 기록은 내 휴대폰에만 저장됩니다. 저도 볼 수 없어요.'));
   if(!again&&isStandalone()&&isIos())m.appendChild(h('p',{class:'hint center'},'사파리에서 쓰던 기록이 있다면, 사파리에서 파일로 내보낸 뒤 설정의 ‘파일에서 가져오기’로 옮길 수 있습니다.'));
-  m.appendChild(btn(again?'첫 화면으로':'시작할게요',function(){db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();}));
+  m.appendChild(h('div',{class:'stick'},btn(again?'첫 화면으로':'시작할게요',function(){db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();})));
 }
 function vDiaryHello(m){
   m.appendChild(letter(
@@ -1039,7 +1059,7 @@ function vWho(m){
   m.appendChild(h('h2',{},'코치의 글'));
   m.appendChild(h('div',{class:'duo wr'},picTile('블로그 글',0,BLOG,'블로그 글 열기, 하루 독서와 마음 글쓰기'),picTile('브런치 에세이',1,BRUNCH,'브런치 에세이 열기')));
   m.appendChild(h('img',{class:'wlogo',src:'assets/logo-horizontal.png',alt:'RE:mind 코칭센터',width:'150',height:'47',onerror:function(){this.style.display='none';}}));
-  m.appendChild(h('p',{class:'disc'},'코칭은 의료적 진단이나 치료를 대신하지 않아요.'));
+  m.appendChild(h('p',{class:'disc sm'},'코칭은 의료적 진단이나 치료를 대신하지 않아요.'));
 }
 function vInstall(m){
   var pf=plat();
@@ -1337,7 +1357,7 @@ function vCoachStep(m,e,step){
       m.appendChild(field('이유 한 줄','',a,'q4',2));
     }else if(step==='q6'){
       m.appendChild(h('p',{class:'hint'},q.hint));
-      m.appendChild(chips(VALUES,e.values,function(){touch(e);}));
+      m.appendChild(chips(VALUES,e.values,function(){touch(e);},'g4'));
       m.appendChild(field('적기','',a,'q6',3));
     }else if(step==='q9'){
       m.appendChild(field('','',a,'q9',4,q.hint));
@@ -1434,19 +1454,19 @@ function vDiaryForm(m,w,step,isNew){
   }else if(step===2){
     m.appendChild(h('p',{},'그때 내 마음에 이름을 붙인다면?'));
     m.appendChild(h('p',{class:'hint'},'찰떡이를 누르면 마음에 이름이 붙어요. 여러 개여도 좋습니다.'));
-    var pk=h('p',{class:'picked'});var showPk=function(){pk.textContent=w.emotions.length?'고른 마음: '+w.emotions.join(', '):'';};
+    var pk=h('p',{class:'picked'});var showPk=function(){pk.textContent=w.emotions.length?'고른 마음: '+w.emotions.join(', '):'';try{pk.style.top=document.getElementById('top').offsetHeight+'px';}catch(er){}};
     var gd=h('details',{class:'box'},h('summary',{},'감정 단어 더 보기'));
-    var syncG=function(){[].forEach.call(gd.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',w.emotions.indexOf(c.textContent)>=0?'true':'false');});},mp=moodPick(w,function(){syncG();showPk();keep();});m.appendChild(mp);
+    var syncG=function(){[].forEach.call(gd.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',w.emotions.indexOf(c.textContent)>=0?'true':'false');});},mp=moodPick(w,function(){syncG();showPk();keep();});m.appendChild(pk);m.appendChild(mp);
     gd.appendChild(h('p',{class:'big-t'},'“짜증 나”라는 말 아래,\n다른 이름이 있어요'));
     gd.appendChild(h('p',{},'“짜증 나”, “피곤해”로만 말하던 마음도 한 번 더 들여다보면 서운함, 걱정, 외로움일 때가 많아요.'));
     EMO.forEach(function(g){gd.appendChild(h('h3',{},g[0]));gd.appendChild(chips(g[1],w.emotions,function(){[].forEach.call(gd.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',w.emotions.indexOf(c.textContent)>=0?'true':'false');});mp.mark();showPk();keep();}));});
-    m.appendChild(gd);m.appendChild(pk);showPk();
+    m.appendChild(gd);showPk();
     m.appendChild(line1('직접 쓰기',w.f,'emoText'));
     m.appendChild(h('label',{},'이 마음, 얼마나 큰가요?'));m.appendChild(scale(w,'intensity',keep));
   }else if(step===3){
     m.appendChild(h('p',{},'몸은 마음보다 먼저 알아요.'));
     m.appendChild(h('p',{class:'hint'},'어깨, 가슴, 배, 목. 그때 어디가 반응했나요?'));
-    var gd1=[h('h3',{},'편안하고 좋을 때'),chips(BODYG,w.bodies,keep)],bd1=[h('h3',{},'힘들고 긴장될 때'),chips(BODY,w.bodies,keep)];
+    var gd1=[h('h3',{},'편안하고 좋을 때'),chips(BODYG,w.bodies,keep,'g2')],bd1=[h('h3',{},'힘들고 긴장될 때'),chips(BODY,w.bodies,keep,'g2')];
     var gs1=groupsOf(w),hard=gs1.length&&gs1[0]!=='편안하고 기쁠 때';(hard?bd1.concat(gd1):gd1.concat(bd1)).forEach(function(x){m.appendChild(x);});
     m.appendChild(field('직접 쓰기','',w.f,'body',3));
   }else if(step===4){
@@ -1456,11 +1476,11 @@ function vDiaryForm(m,w,step,isNew){
     var wt=h('div',{class:'wtab',role:'group','aria-label':'원한 것과 채워진 것 고르기'}),wb2=h('div',{});m.appendChild(h('p',{class:'hint'},'두 마음이 함께 있었다면 둘 다 눌러 주세요.'));m.appendChild(wt);m.appendChild(wb2);
     var drawW=function(){wt.textContent='';['무엇을 원했나요','무엇이 채워졌나요'].forEach(function(x,i){wt.appendChild(h('button',{type:'button','aria-pressed':w.wOn[i]?'true':'false',onclick:function(){if(w.wOn[i]&&!w.wOn[1-i])return;w.wOn[i]=!w.wOn[i];w.wSet=true;keep();drawW();}},x));});
       wb2.textContent='';var both=w.wOn[0]&&w.wOn[1],rw=both?3:4;
-      if(w.wOn[0]){var c0=h('div',{class:both?'wsec':null});c0.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 원하는 것을 적어도 좋아요.',w.f,'want',rw));c0.appendChild(h('p',{class:'lab',style:'margin-top:14px'},'원하던 것'));c0.appendChild(chips(VALUES,w.needs,keep));wb2.appendChild(c0);}
-      if(w.wOn[1]){var c1=h('div',{class:both?'wsec':null});c1.appendChild(field('무엇이 채워져서 이 마음이 들었을까요?','기쁜 마음은 원하던 것이 채워졌다는 신호이기도 합니다. 낱말 하나만 골라도 충분해요.',w.f,'got',rw));c1.appendChild(h('p',{class:'lab',style:'margin-top:14px'},'채워진 것'));c1.appendChild(chips(VALUES,w.gots,keep));wb2.appendChild(c1);}
+      if(w.wOn[0]){var c0=h('div',{class:both?'wsec':null});c0.appendChild(field('“내가 왜 그랬을까” 대신, 그때 나는 사실 무엇을 원했을까?','지금 이 순간 원하는 것을 적어도 좋아요.',w.f,'want',rw));c0.appendChild(h('p',{class:'lab',style:'margin-top:14px'},'내가 원한 것'));c0.appendChild(chips(WANTS,w.needs,keep,'g5'));c0.appendChild(wantMore(w.needs,keep));wb2.appendChild(c0);}
+      if(w.wOn[1]){var c1=h('div',{class:both?'wsec':null});c1.appendChild(field('무엇이 채워져서 이 마음이 들었을까요?','기쁜 마음은 원하던 것이 채워졌다는 신호이기도 합니다. 낱말 하나만 골라도 충분해요.',w.f,'got',rw));c1.appendChild(h('p',{class:'lab',style:'margin-top:14px'},'채워진 것'));c1.appendChild(chips(WANTS,w.gots,keep,'g5'));c1.appendChild(wantMore(w.gots,keep));wb2.appendChild(c1);}
       var qd=h('details',{class:'box'},h('summary',{},'막히면 코치의 질문 보기'));
       qd.appendChild(h('p',{},'하나만 골라 천천히 물어보세요. 질문 하나에만 오래 머물러도 충분한 코칭이에요.'));
-      if(w.wOn[0]){if(both)qd.appendChild(h('h3',{},'원했던 것'));DQ.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});}
+      if(w.wOn[0]){if(both)qd.appendChild(h('h3',{},'내가 원한 것'));DQ.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});}
       if(w.wOn[1]){if(both)qd.appendChild(h('h3',{},'채워진 것'));DQG.forEach(function(q,i){qd.appendChild(h('p',{},(i+1)+'. '+q));});}
       qd.appendChild(h('p',{class:'hint'},'질문에 정답은 없어요. 답이 바로 나오지 않아도, 질문을 품고 하루를 보내면 엉뚱한 순간에 불쑥 떠오르기도 해요.'));wb2.appendChild(qd);};
     drawW();
@@ -1472,11 +1492,11 @@ function vDiaryForm(m,w,step,isNew){
   var prev=step>1?btn('이전',function(){keep();go(base+(step-1));},'ghost'):null;
   m.appendChild(h('div',{style:'height:10px'}));
   if(step<5){
-    m.appendChild(h('div',{class:'row'},prev,btn('다음',function(){keep();go(base+(step+1));})));
+    m.appendChild(h('div',{class:'row stick'},prev,btn('다음',function(){keep();go(base+(step+1));})));
     if(step>=2)m.appendChild(h('p',{class:'hint center'},'잘 안 써지는 날은 1번과 2번만 써도 괜찮아요.'));
     m.appendChild(h('div',{class:'links'},lnkb('여기까지만 저장하기',doSave)));
   }else{
-    m.appendChild(h('div',{class:'row'},prev,btn('저장하기',doSave)));
+    m.appendChild(h('div',{class:'row stick'},prev,btn('저장하기',doSave)));
   }
   if(step===1){
     if(isNew&&diaryAny(w))m.appendChild(h('div',{class:'links'},lnkb('쓰던 글 지우고 새로 쓰기',function(){ask('쓰던 글을 지우고 새로 쓸까요?','지우기','그대로 두기').then(function(ok){if(ok){db.tmp=null;save();route();}});})));
@@ -1789,7 +1809,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=69,updAt=Date.now(),updReady=false,updVer=0;
+var VER=70,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
