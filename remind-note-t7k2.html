@@ -33,9 +33,9 @@
 html{font-size:17px;-webkit-text-size-adjust:100%}
 html.big{font-size:20px}
 html.big2{font-size:23px}
-
-
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;font-size:1rem;word-break:keep-all;overflow-wrap:break-word}
+@font-face{font-family:NSR;src:url(assets/nsr-r.woff2) format('woff2');font-weight:300 500;font-display:swap}
+@font-face{font-family:NSR;src:url(assets/nsr-b.woff2) format('woff2');font-weight:600 900;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:NSR,'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.7;font-size:1rem;word-break:keep-all;overflow-wrap:break-word}
 #wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);overflow-x:hidden;overflow-x:clip}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:84px 1fr 84px;align-items:center;padding:0 12px;border-bottom:1px solid var(--ln);min-height:52px}
 header.top .brand{font-weight:700;color:var(--dk);text-align:center;font-size:1.05rem}
@@ -1762,7 +1762,7 @@ function copyText(t){
 /* ===== 기록을 그림 한 장으로: 종이, 글, 붙인 스티커를 그대로 그린다. 그림은 휴대폰 안에서만 만들고, 보내기를 눌러야 나간다 ===== */
 function wrapT(x,t,w){var out=[];String(t).split('\n').forEach(function(p){var line='';p.split(' ').forEach(function(wd){var tr=line?line+' '+wd:wd;if(x.measureText(tr).width<=w){line=tr;return;}if(line)out.push(line);line='';for(var i=0;i<wd.length;i++){if(x.measureText(line+wd[i]).width>w){out.push(line);line='';}line+=wd[i];}});out.push(line);});return out;}
 function noteShot(e){
-  var W=1080,P=54,I=66,S=W/390,c=document.createElement('canvas'),x=c.getContext('2d'),d=decoOf(e),F="'Pretendard Variable',Pretendard,sans-serif",fam=getComputedStyle(document.body).fontFamily||F,cw=W-P*2,tw=cw-I*2,L=[],y=I+34;
+  var W=1080,P=54,I=66,S=W/390,c=document.createElement('canvas'),x=c.getContext('2d'),d=decoOf(e),F="NSR,Pretendard,sans-serif",fam=getComputedStyle(document.body).fontFamily||F,cw=W-P*2,tw=cw-I*2,L=[],y=I+34;
   var add=function(t,sz,b,col,gap){x.font=(b?'700 ':'400 ')+sz+'px '+fam;wrapT(x,t,tw).forEach(function(s){y+=sz*1.5;L.push([s,sz,b,col,y]);});y+=gap;};
   add(fmt(e.date,true),38,false,'#46554c',26);
   rowsOf(e).forEach(function(r){add(r[0],38,true,'#0F4A30',4);add(r[1],44,false,'#18241d',28);});
@@ -1930,7 +1930,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=81,updAt=Date.now(),updReady=false,updVer=0;
+var VER=82,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
