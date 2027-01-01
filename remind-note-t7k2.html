@@ -290,6 +290,10 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .btn.mhome{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 20px;padding:8px 18px}.btn.mhome .sk{width:52px;flex:none}.btn.mhome b{display:block}.btn.mhome small{display:block;font-weight:400}
 .wtab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}.wsec{background:#fff;border-radius:22px;padding:4px 16px 12px;margin:12px 0}.wtab button{min-height:50px;border-radius:25px;border:1.5px solid var(--bd);background:#fff;color:var(--dk);font:inherit;font-weight:600;cursor:pointer;padding:4px 8px}.wtab button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
 .dlg.cheer{text-align:center}
+.cal button.d{background:none;font-family:inherit;cursor:pointer;padding:0;max-width:44px;-webkit-appearance:none;appearance:none}
+.duo.sm>.btn.big{min-height:92px}
+.dlg.dayw{text-align:center}.dlg.dayw .btn{margin-top:10px}
+.dayp{margin:0 0 10px;font-weight:700;color:var(--dk)}
 .dlg.cheer .btn{margin-top:10px}
 .stamp{width:112px;height:112px;border-radius:50%;margin:6px auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B84A30;border:3px solid #B84A30;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #B84A30;transform:rotate(-10deg)}
 .stamp b{font-size:2.3rem;line-height:1.05}
@@ -417,6 +421,10 @@ function today(){return dstr(new Date());}
 function pd(s){var p=String(s).split('-');return new Date(+p[0],(+p[1]||1)-1,+p[2]||1);}
 var DN=['일','월','화','수','목','금','토'];
 function fmt(s,full){var d=pd(s);if(isNaN(d))return String(s||'');return (full?d.getFullYear()+'년 ':'')+(d.getMonth()+1)+'월 '+d.getDate()+'일 '+(full?DN[d.getDay()]+'요일':'('+DN[d.getDay()]+')');}
+/* 지난 날의 기록에는 '오늘' 대신 그날 날짜 (2027-01-01 코치님 "지난글에는 그날 날짜가 나오면 안돼?") */
+function isPast(d){return !!d&&d!==today();}
+function fmtD(s){var d=pd(s);if(isNaN(d))return String(s||'');return (d.getMonth()+1)+'월 '+d.getDate()+'일';}
+function dW(d){return isPast(d)?fmtD(d):'오늘';}
 function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return dstr(d);}
 function diffDays(a,b){return Math.round((pd(b)-pd(a))/86400000);}
 /* 쓰는 대로 바로 저장 (일기 폼의 임시 복사본은 저장 단추를 눌러야 반영돼요) */
@@ -766,9 +774,9 @@ var CRISIS_SAY='많이 힘든 마음을 적으셨네요. 지금은 혼자 견디
 function vAfter(m,e,open){
   var tail=function(){
     m.appendChild(h('div',{class:'sep'}));
-    m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/record/'+e.id},'기록 다시 보기'),h('a',{class:'btn ghost',href:'#/'},e.type==='line'?'오늘 한 줄 마침':'오늘 일기 마침')));
+    m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/record/'+e.id},'기록 다시 보기'),h('a',{class:'btn ghost',href:'#/'},(isPast(e.date)?'':'오늘 ')+(e.type==='line'?'한 줄 마침':'일기 마침'))));
   };
-  var savedSay=h('p',{class:'hint',style:'text-align:center'},h('b',{class:'sprt big1','aria-hidden':'true'}),isCrisis(e)?null:h('b',{style:'display:block;font-size:1.2rem;color:var(--dk);margin-bottom:2px'},'어떤 마음이든, 소중한 내 마음'),e.type==='line'?'오늘 한 줄을 저장했습니다.':'오늘 일기를 저장했습니다.');
+  var savedSay=h('p',{class:'hint',style:'text-align:center'},h('b',{class:'sprt big1','aria-hidden':'true'}),isCrisis(e)?null:h('b',{style:'display:block;font-size:1.2rem;color:var(--dk);margin-bottom:2px'},'어떤 마음이든, 소중한 내 마음'),e.date&&e.date!==today()?fmt(e.date)+(e.type==='line'?' 한 줄을 저장했습니다.':' 일기를 저장했습니다.'):(e.type==='line'?'오늘 한 줄을 저장했습니다.':'오늘 일기를 저장했습니다.'));
   if(isCrisis(e)){
     m.appendChild(savedSay);
     m.appendChild(h('h1',{class:'say'},CRISIS_SAY));
@@ -780,9 +788,10 @@ function vAfter(m,e,open){
   var gs=groupsOf(e),g=gs[0]||'그 밖';
   if(e.intensity!=null&&e.intensity>=7&&(g==='편안하고 기쁠 때'||g==='그 밖')){var gh=gs.filter(function(x){return x!=='편안하고 기쁠 때'&&x!=='그 밖';})[0];if(gh)g=gh;}
   m.appendChild(savedSay);
-  m.appendChild(h('h1',{class:'say',style:'text-align:center'},EMPATHY[g]));
+  m.appendChild(h('h1',{class:'say',style:'text-align:center'},isPast(e.date)?EMPATHY[g].replace('오늘의 마음을',fmtD(e.date)+'의 마음을').replace('오늘 마음이','그날 마음이'):EMPATHY[g]));
+  if(isPast(e.date)){var tb=document.querySelector('#top .brand');if(tb)tb.textContent=fmtD(e.date)+'의 기록';}
   if(e.intensity!=null&&e.intensity>=8&&g!=='편안하고 기쁠 때')m.appendChild(h('p',{},EMP_HIGH));
-  var box=h('div',{class:'card hl'},h('h2',{style:'margin:0 0 6px'},'오늘 기록 한눈에'));
+  var box=h('div',{class:'card hl'},h('h2',{style:'margin:0 0 6px'},dW(e.date)+' 기록 한눈에'));
   var fs=firstSentence(sceneOf(e));
   if(fs)box.appendChild(h('p',{},'“'+fs+'”'));
   var ws=wordsOf(e);
@@ -791,9 +800,9 @@ function vAfter(m,e,open){
   var bd=(e.bodies||[]).slice();if(e.f&&(e.f.body||'').trim())bd.push(e.f.body.trim());
   if(bd.length)box.appendChild(h('p',{},'몸은: '+bd.join(', ')));
   if(wantOf(e).trim())box.appendChild(h('div',{class:'wish'},h('small',{},'그 마음 아래, 내가 원한 것'),h('p',{},wantOf(e).trim())));
-  if(gotOf(e).trim())box.appendChild(h('div',{class:'wish'},h('small',{},'오늘 채워진 것'),h('p',{},gotOf(e).trim())));
+  if(gotOf(e).trim())box.appendChild(h('div',{class:'wish'},h('small',{},(isPast(e.date)?'그날':'오늘')+' 채워진 것'),h('p',{},gotOf(e).trim())));
   if(!wantOf(e).trim()&&!gotOf(e).trim()){box.appendChild(h('p',{},gs[0]==='편안하고 기쁠 때'?'무엇이 채워져서 이 마음이 들었을까요?':DQ[0]));box.appendChild(h('a',{class:'lnk',href:'#/'+e.type+'/'+e.id+(e.type==='diary'?'/4':'')},'내가 원한 것 이어 쓰기'));}
-  if(e.f&&(e.f.words||'').trim())box.appendChild(h('p',{class:'mine'},'오늘 나에게 한 말: '+e.f.words.trim()));
+  if(e.f&&(e.f.words||'').trim())box.appendChild(h('p',{class:'mine'},(isPast(e.date)?'그날':'오늘')+' 나에게 한 말: '+e.f.words.trim()));
   m.appendChild(box);var dw=decoBox(e,box),bt=h('div',{class:'row'}),od=btn('꾸미기',function(){dw.style.display='';od.style.display='none';stkKick();dw.scrollIntoView({behavior:'smooth',block:'start'});},'ghost');bt.appendChild(od);bt.appendChild(h('a',{class:'btn',href:'#/'},'오늘은 여기까지'));m.appendChild(bt);m.appendChild(dw);if(open)od.style.display='none';else dw.style.display='none';
   /* 오늘의 작은 한 걸음: 고르면 바로 저장 */
   var sd=h('details',{class:'box after1'},h('summary',{},'오늘의 작은 한 걸음 정하기'));if(e.step&&e.step.text)sd.open=true;m.appendChild(sd);
@@ -918,7 +927,19 @@ function cheerCheck(a){
   if((dayMap()[today()]||[]).some(isCrisis))return;
   db.set.cheer=key;save();cheerShow(n);
 }
-var calM='',calOpen=false;
+var calM='',calOpen=false,pickD='';
+/* 달력의 빈 날(오늘까지)을 누르면 그날 기록 쓰기 (2027-01-01 써 보는 분 말: 깜박한 어제도 쓰고 싶다) */
+function dayWrite(ds){
+  var ov,prev=document.activeElement;function done(){ov.remove();try{if(prev&&prev.focus)prev.focus();}catch(e){}}
+  function start(tp){done();pickD=ds;
+    if(tp==='diary'){var t0=db.tmp;if(t0&&t0.type==='diary'&&!getE(t0.id)&&(diaryAny(t0)||t0.weather)){t0.date=ds;save();}go('diary/new');}
+    else{var l0=db.tmpLine;if(l0&&l0.type==='line'&&!getE(l0.id)){l0.date=ds;save();}go('line/new');}}
+  var b1=h('button',{class:'btn',type:'button',onclick:function(){start('diary');}},'질문 따라 쓰기');
+  ov=h('div',{class:'ov'},h('div',{class:'dlg dayw',role:'dialog','aria-modal':'true','aria-label':fmt(ds)+' 기록 쓰기'},h('p',{class:'big-t'},fmt(ds,true)),h('p',{},ds===today()?'오늘 기록을 쓸까요?':'이날 기록을 쓸까요?'),b1,h('button',{class:'btn soft',type:'button',onclick:function(){start('line');}},'한 줄만 쓰기'),h('button',{class:'btn ghost',type:'button',onclick:done},'닫기')));
+  ov.addEventListener('keydown',function(e){if(e.key==='Escape')done();});
+  ov.addEventListener('click',function(e){if(e.target===ov)done();});
+  document.body.appendChild(ov);b1.focus();
+}
 function ymAdd(ym,k){var dd=new Date(+ym.slice(0,4),+ym.slice(5,7)-1+k,1);return dd.getFullYear()+'-'+(dd.getMonth()<9?'0':'')+(dd.getMonth()+1);}
 /* 달력 범위: 2026년 12월(또는 첫 기록이 있는 달)부터 내년 12월까지. 해가 바뀌면 끝도 한 해씩 늘어난다 */
 function calRange(){var t=today(),lo='2026-12';db.entries.forEach(function(e){if(!e.draft&&e.date&&e.date.slice(0,7)<lo)lo=e.date.slice(0,7);});if(t.slice(0,7)<lo)lo=t.slice(0,7);return [lo,(+t.slice(0,4)+1)+'-12'];}
@@ -930,9 +951,10 @@ function calBox(){
   for(var i=0;i<lead;i++)g.appendChild(h('span',{}));
   for(var d=1;d<=nd;d++){(function(d){var ds=calM+'-'+(d<10?'0':'')+d,es=dm[ds];
     if(es){cnt++;es.sort(function(p,q){return (q.created||0)-(p.created||0);});g.appendChild(h('a',{class:'d on hs'+(ds===t?' td':''),href:'#/record/'+es[0].id,'aria-label':mo+'월 '+d+'일, 기록 '+es.length+'편 보기'},h('i',{},String(d))));}
-    else g.appendChild(h('span',{class:'d'+(ds===t?' td':'')},String(d)));})(d);}
+    else if(ds<=t)g.appendChild(h('button',{class:'d em'+(ds===t?' td':''),type:'button','aria-label':mo+'월 '+d+'일, 기록 쓰기',onclick:function(){dayWrite(ds);}},String(d)));
+    else g.appendChild(h('span',{class:'d'},String(d)));})(d);}
   var hd=h('div',{class:'calh'},calM>rg[0]?h('button',{class:'lnk',type:'button',onclick:function(){mvTo(ymAdd(calM,-1));}},'‹ 이전 달'):h('span',{style:'min-width:84px'}),h('b',{},y+'년 '+mo+'월'),calM<rg[1]?h('button',{class:'lnk',type:'button',onclick:function(){mvTo(ymAdd(calM,1));}},'다음 달 ›'):h('span',{style:'min-width:84px'}));
-  var say=calM>now?'아직 오지 않은 달입니다.':cnt?'도장을 누르면 그날 기록이 열려요. 쓰고 싶은 날에만 오셔도 됩니다.':'쉬어 간 달이에요. 쓰고 싶은 날에만 오셔도 됩니다.';if(calM===now&&!cnt)say='쓰고 싶은 날에만 오셔도 됩니다.';
+  var say=calM>now?'아직 오지 않은 달입니다.':cnt?'날짜를 누르면 그날 기록을 보거나 쓸 수 있어요. 쓰고 싶은 날에만 오셔도 됩니다.':'쉬어 간 달이에요. 쓰고 싶은 날에만 오셔도 됩니다.';if(calM===now&&!cnt)say='쓰고 싶은 날에만 오셔도 됩니다.';
   var box=h('div',{class:'card hl'},h('h2',{style:'margin:0 0 6px'},'나를 만난 날'),hd,g,h('p',{class:'hint',style:'margin:10px 0 0'},say));
   if(calM!==now)box.appendChild(h('button',{class:'lnk',type:'button',style:'padding-left:0',onclick:function(){mvTo(now);}},'이번 달로 돌아가기'));
   var more=h('details',{class:'big',style:'margin-top:10px'},h('summary',{},'다른 달 보기'));if(calOpen)more.open=true;more.addEventListener('toggle',function(){calOpen=more.open;});
@@ -1499,9 +1521,9 @@ function vReview(m,e){
 function vDiaryHome(m){
   m.appendChild(h('h1',{},'마음이 흐릿한 날,\n10분 감정 일기'));
   m.appendChild(h('p',{},'기쁜 날에도 적어 보세요. 좋았던 마음에도 이름이 있습니다.'));
-  m.appendChild(h('div',{class:'duo'},
-    h('a',{class:'btn big',href:'#/diary/new'},h('b',{},'다섯 칸으로 쓰기'),h('small',{},'10분, 한 장면을 다섯 칸에')),
-    h('a',{class:'btn big alt',href:'#/line/new'},h('b',{},'한 줄만 쓰기'),h('small',{},'다섯 칸이 버거운 날은 여기에 한 줄만.'))));
+  m.appendChild(h('div',{class:'duo sm'},
+    h('a',{class:'btn big',href:'#/diary/new'},h('b',{},'질문 따라 쓰기'),h('small',{},'질문 5개, 10분')),
+    h('a',{class:'btn big alt',href:'#/line/new'},h('b',{},'한 줄만 쓰기'),h('small',{},'오늘은 한 줄만'))));
   m.appendChild(h('div',{class:'row'},h('a',{class:'btn ghost',href:'#/week/new'},'일주일 돌아보기'),h('a',{class:'btn ghost',href:'#/diary-guide'},'쓰는 법과 예시')));
   m.appendChild(h('div',{class:'links'},h('a',{class:'lnk',href:'#/diary-guide/ex'},'예시 일기 두 편 보기')));
   
@@ -1520,6 +1542,7 @@ function vDiaryForm(m,w,step,isNew){
   m.appendChild(h('p',{class:'stepno','aria-label':'다섯 칸 중 '+D_ORD[step-1]+' 칸'},step+' / 5'));
   m.appendChild(h('div',{class:'prog','aria-hidden':'true'},h('i',{style:'width:'+(step*20)+'%'})));
   m.appendChild(h('h1',{},D_STEPS[step-1]));
+  if(isPast(w.date))m.appendChild(h('p',{class:'dayp'},fmt(w.date)+' 기록'));
   if(step===1){
     var pm=Object.keys(STKG[0][1]).filter(function(k){return w.emotions.indexOf(STK[k])>=0;});if(pm.length){var pmb=h('div',{class:'pmood'});pm.slice(0,3).forEach(function(k){pmb.appendChild(stkEl(k,true));});pmb.appendChild(h('p',{},pm.map(function(k){return STK[k];}).join(', ')+'. 어떤 순간에 이 마음이 들었나요?'));m.appendChild(pmb);}
     m.appendChild(h('label',{},'마음 날씨'));
@@ -1565,7 +1588,7 @@ function vDiaryForm(m,w,step,isNew){
       qd.appendChild(h('p',{class:'hint'},'질문에 정답은 없어요. 답이 바로 나오지 않아도, 질문을 품고 하루를 보내면 엉뚱한 순간에 불쑥 떠오르기도 해요.'));wb2.appendChild(qd);};
     drawW();
   }else{
-    var wf=field('오늘의 나에게 해 주고 싶은 말은?','친한 친구에게 하듯, 다정하게.',w.f,'words',5);m.appendChild(wf);
+    var wf=field((isPast(w.date)?'그날':'오늘')+'의 나에게 해 주고 싶은 말은?','친한 친구에게 하듯, 다정하게.',w.f,'words',5);m.appendChild(wf);
     var mh=h('div',{});m.appendChild(mh);mh.appendChild(h('div',{class:'links'},lnkb('떠오르지 않으면 찰떡이에게 듣기',function(){mh.textContent='';mh.appendChild(mochiBox(function(v){var ta=wf.querySelector('textarea');ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n':'')+v;ta.dispatchEvent(new Event('input',{bubbles:true}));toast('나에게 한마디에 적었어요');}));})));
   }
   var doSave=function(){saveForm(w,diaryAny);};
@@ -1594,9 +1617,10 @@ function saveForm(w,hasAny){
 }
 function vLineForm(m,w,from){
   m.appendChild(h('h1',{},'하루 한 줄이면 돼요'));
+  if(w.date&&w.date!==today())m.appendChild(h('p',{class:'dayp'},fmt(w.date)+' 기록'));
   w.f=w.f||{};
-  m.appendChild(h('label',{},'지금 마음'));m.appendChild(moodPick(w,function(){touch(w);},true));
-  m.appendChild(field('오늘의 한 장면','',w.f,'scene',2));
+  m.appendChild(h('label',{},isPast(w.date)?'그날 마음':'지금 마음'));m.appendChild(moodPick(w,function(){touch(w);},true));
+  m.appendChild(field(dW(w.date)+'의 한 장면','',w.f,'scene',2));
   m.appendChild(stkAdd(w,function(){touch(w);},m,'scene'));
   var more=h('details',{class:'box after1'},h('summary',{},'더 적기'));more.open=!!((w.f.emo||'').trim()||(w.f.want||'').trim()||w.intensity!=null);
   more.appendChild(field('감정을 내 말로','',w.f,'emo',1));more.appendChild(h('label',{},'이 마음, 얼마나 큰가요?'));more.appendChild(scale(w,'intensity',function(){touch(w);}));more.appendChild(field('내가 원한 것','그때든 지금이든, 내가 원하는 것을 적어요.',w.f,'want',2));
@@ -1638,7 +1662,7 @@ function diaryGuide(m,ex){
   /* 예시 보기로 들어오면 예시 두 편을 바로 펼쳐 보여 준다 */
   if(ex==='ex'){d1.open=false;d3.open=true;d5.open=true;d3.style.scrollMarginTop='64px';setTimeout(function(){try{d3.scrollIntoView();}catch(er){}},80);}
   m.appendChild(h('div',{style:'height:8px'}));
-  m.appendChild(h('a',{class:'btn',href:'#/diary/new'},'다섯 칸으로 쓰기'));
+  m.appendChild(h('a',{class:'btn',href:'#/diary/new'},'질문 따라 쓰기'));
   
 }
 function weekData(from,to){
@@ -1842,6 +1866,7 @@ function route(){
   var path=raw;var m=document.getElementById('app');m.textContent='';uid=0;
   var a=p[0],b=p[1],c=p[2];
   if(a!=='diary'&&a!=='diary-guide')editTmp=null;
+  if(!(((a==='diary'||a==='line')&&b==='new')||a==='diary-guide'))pickD='';
   if(a!=='settings'&&a!=='opinion')opnSent=false;
   breathQuit();
   if(typeof updAt==='number'){updCheck();updPaint();}
@@ -1858,7 +1883,7 @@ function route(){
     var sN=Math.max(1,Math.min(5,parseInt(c,10)||1));
     pull();swapped=false;
     if(!db.tmp||db.tmp.type!=='diary'||getE(db.tmp.id)){if(sN>1){location.replace('#/');return;}db.tmp=newDiary();}
-    if(sN===1&&!diaryAny(db.tmp)&&!db.tmp.weather)db.tmp.date=today();
+    if(sN===1&&!diaryAny(db.tmp)&&!db.tmp.weather)db.tmp.date=pickD||today();
     if(sN===1&&!db.set.dHello)vDiaryHello(m);else vDiaryForm(m,db.tmp,sN,true);
   }
   else if(a==='diary'&&(e=getE(b))&&e.type==='diary'){
@@ -1866,7 +1891,7 @@ function route(){
     vDiaryForm(m,editTmp,Math.max(1,Math.min(5,parseInt(c,10)||1)),false);
   }
   else if(a==='diary-guide')diaryGuide(m,b);
-  else if(a==='line'&&b==='new'){pull();swapped=false;var lo=db.tmpLine,lw=(lo&&lo.type==='line'&&!getE(lo.id)&&(String((lo.f||{}).scene||'')+((lo.f||{}).emo||'')+((lo.f||{}).want||'')).trim())?lo:{id:newId(),type:'line',date:today(),created:Date.now(),updated:Date.now(),intensity:null,f:{}};if(c&&STKG[0][1][c]){if(!lw.emotions||!lw.emotions.length){lw.emotions=[STK[c]];stkPut(lw,c);}else if(lw.emotions.indexOf(STK[c])<0){lw.emotions.push(STK[c]);stkPut(lw,c);}}db.tmpLine=lw;vLineForm(m,lw,c);}
+  else if(a==='line'&&b==='new'){pull();swapped=false;var lo=db.tmpLine,lw=(lo&&lo.type==='line'&&!getE(lo.id)&&(String((lo.f||{}).scene||'')+((lo.f||{}).emo||'')+((lo.f||{}).want||'')).trim())?lo:{id:newId(),type:'line',date:pickD||today(),created:Date.now(),updated:Date.now(),intensity:null,f:{}};if(c&&STKG[0][1][c]){if(!lw.emotions||!lw.emotions.length){lw.emotions=[STK[c]];stkPut(lw,c);}else if(lw.emotions.indexOf(STK[c])<0){lw.emotions.push(STK[c]);stkPut(lw,c);}}db.tmpLine=lw;vLineForm(m,lw,c);}
   else if(a==='line'&&(e=getE(b))&&e.type==='line')vLineForm(m,JSON.parse(JSON.stringify(e)));
   else if(a==='week'&&b==='new'){pull();swapped=false;if(!db.tmpWeek||db.tmpWeek.type!=='week'||getE(db.tmpWeek.id)||!tmpAny(db.tmpWeek))db.tmpWeek={id:newId(),type:'week',date:today(),created:Date.now(),from:addDays(today(),-6),to:today(),f:{}};vWeek(m,db.tmpWeek);}
   else if(a==='week'&&(e=getE(b))&&e.type==='week')vWeek(m,JSON.parse(JSON.stringify(e)));
@@ -1901,7 +1926,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=79,updAt=Date.now(),updReady=false,updVer=0;
+var VER=80,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
