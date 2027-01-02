@@ -776,6 +776,9 @@ function decoBox(e,box){
 
 /* ===== 기록 뒤 화면 (셋째 판: 한 화면 안팎으로 줄임) ===== */
 var CRISIS_SAY='많이 힘든 마음을 적으셨네요. 지금은 혼자 견디지 않으셔도 돼요.';
+/* 글을 저장한 화면에서 아이콘을 권한다: 답하기 전까지 글 두 편까지만. 아이폰·카톡 속 창·아이콘으로 연 화면에서는 안 보인다. ‘괜찮아요’는 첫 화면 칸과 같은 표시를 쓴다 (문장은 로드·듀엣·제미나이 초안) */
+function iconAsk(e){if(iosRisk()||isStandalone()||db.set.instDone||db.set.iconNo||isKakao()||!GUIDE[plat()])return false;var a=db.set.iconAsked||[];if(a.indexOf(e.id)>=0)return true;if(a.length>=2)return false;a.push(e.id);db.set.iconAsked=a;save();return true;}
+function iconAskCard(){return h('div',{class:'card hl',style:'margin-bottom:14px'},h('p',{class:'big-t'},'다음에도 쉽게 들어오려면'),iconShow('휴대폰 바탕화면에 아이콘을 만들어 두면, 카톡에서 다시 찾지 않고 바로 열 수 있어요. 오늘 쓴 글도 그대로 있어요.'),h('div',{class:'row'},btn('괜찮아요',function(){db.set.iconNo=true;save();route();},'ghost'),h('a',{class:'btn',href:'#/install'},'아이콘 만들기')));}
 function vAfter(m,e,open){
   var tail=function(){
     m.appendChild(h('div',{class:'sep'}));
@@ -808,7 +811,7 @@ function vAfter(m,e,open){
   if(gotOf(e).trim())box.appendChild(h('div',{class:'wish'},h('small',{},(isPast(e.date)?'그날':'오늘')+' 채워진 것'),h('p',{},gotOf(e).trim())));
   if(!wantOf(e).trim()&&!gotOf(e).trim()){box.appendChild(h('p',{},gs[0]==='편안하고 기쁠 때'?'무엇이 채워져서 이 마음이 들었을까요?':DQ[0]));box.appendChild(h('a',{class:'lnk',href:'#/'+e.type+'/'+e.id+(e.type==='diary'?'/4':'')},'내가 원한 것 이어 쓰기'));}
   if(e.f&&(e.f.words||'').trim())box.appendChild(h('p',{class:'mine'},(isPast(e.date)?'그날':'오늘')+' 나에게 한 말: '+e.f.words.trim()));
-  m.appendChild(box);var dw=decoBox(e,box),bt=h('div',{class:'row'}),od=btn('꾸미기',function(){dw.style.display='';od.style.display='none';stkKick();dw.scrollIntoView({behavior:'smooth',block:'start'});},'ghost');bt.appendChild(od);bt.appendChild(h('a',{class:'btn',href:'#/'},'오늘은 여기까지'));m.appendChild(bt);m.appendChild(dw);if(open)od.style.display='none';else dw.style.display='none';
+  m.appendChild(box);var dw=decoBox(e,box),bt=h('div',{class:'row'}),od=btn('꾸미기',function(){dw.style.display='';od.style.display='none';stkKick();dw.scrollIntoView({behavior:'smooth',block:'start'});},'ghost');bt.appendChild(od);bt.appendChild(h('a',{class:'btn',href:'#/'},'오늘은 여기까지'));if(iconAsk(e))m.appendChild(iconAskCard());m.appendChild(bt);m.appendChild(dw);if(open)od.style.display='none';else dw.style.display='none';
   /* 오늘의 작은 한 걸음: 고르면 바로 저장 */
   var sd=h('details',{class:'box after1'},h('summary',{},'오늘의 작은 한 걸음 정하기'));if(e.step&&e.step.text)sd.open=true;m.appendChild(sd);
   var pool=[];var bs=(e.bodies||[]).filter(function(b){return STEP_BODY[b];})[0];
@@ -1034,7 +1037,8 @@ function vWelcome(m,again){
     h('p',{},'빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'),
     h('p',{class:'sig'},'마음코치 남영희')));
   m.appendChild(h('p',{class:'hint center'},'여기에 쓰는 기록은 내 휴대폰에만 저장됩니다. 저도 볼 수 없어요.'));
-  m.appendChild(h('div',{class:'stick'},btn(again?'첫 화면으로':'시작할게요',function(){db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();}),again?null:lostLink()));
+  var gate=!again&&kkGate();
+  m.appendChild(h('div',{class:'stick'},btn(again?'첫 화면으로':'시작할게요',function(){if(gate&&kkGate()){db.set.kkSeen=true;save();startOut();return;}db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();}),again?null:gate?gateNote():lostLink()));
 }
 function vDiaryHello(m){
   m.appendChild(letter(
@@ -1089,7 +1093,7 @@ function iosRisk(){return isIos()&&!isStandalone();}
 function homeIos(m){if(!iosRisk()||isKakao())return false;var n=entryCount();if(db.set.iosOk&&n<(db.set.iosAt||0)+3)return false;m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'아이폰은 아이콘을 먼저 만들어 주세요'),h('p',{},'홈 화면 아이콘으로 열면 쉬었다 와도 기록이 남아 있습니다. 사파리로만 쓰면 일주일쯤 안 열었을 때 지워질 수 있어서요.'),h('div',{class:'row'},btn('나중에',function(){db.set.iosOk=true;db.set.iosAt=n;save();route();},'ghost'),h('a',{class:'btn',href:'#/install'},'아이콘 만들기'))));return true;}
 function homeIcon(m){
   if(iosRisk())return false;
-  if(isStandalone()||db.set.instDone||db.set.iconNo||isKakao()||!GUIDE[plat()])return false;
+  if(isStandalone()||db.set.instDone||db.set.iconNo||isKakao()||!GUIDE[plat()]||!entryCount())return false;
   m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'다음엔 아이콘으로 바로 오세요'),iconShow('홈 화면에 이 아이콘을 만들어 두면 주소를 찾지 않고 바로 들어옵니다.'),
     h('div',{class:'row'},btn('괜찮아요',function(){db.set.iconNo=true;save();route();},'ghost'),h('a',{class:'btn',href:'#/install'},'아이콘 만들기'))));
   return true;
@@ -1211,7 +1215,21 @@ function vInstall(m){
   otherGuides(m,null,'휴대폰별 순서');
 }
 /* 카톡 속 창에서 다른 브라우저로 넘어온 사람에게: 다시 오는 길(아이콘)부터 (문장은 로드 초안) */
-function extUrl(){var u=location.href.split('#')[0].split('?')[0];return 'kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?from=kakao'+(db.set.mvTag&&mvSame()?'&mv='+mvTag():''));}
+function extUrl(st){var u=location.href.split('#')[0].split('?')[0];return 'kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?from=kakao'+(st?'&st=1':'')+(db.set.mvTag&&mvSame()?'&mv='+mvTag():''));}
+/* 갤럭시 카톡 속 빈 창: 열자마자 저절로 넘기기는 실제 휴대폰에서 되지 않아(2027-01-02 두 대), 단추를 누르는 손길에 실어 기본 브라우저로 넘긴다. 이 창에는 시작 표시를 남기지 않아 다음에 카톡으로 열어도 같은 길로 간다. 안 넘어갔을 때만 ‘이 창에서 쓰기’를 보여 주고 사람이 고른다 (문장은 로드·듀엣 초안) */
+var outFail=false,outGone=false,outStay=false;try{outFail=!!sessionStorage.getItem('rn-stay');}catch(er){}
+function kkGate(){return isKakao()&&/Android/i.test(navigator.userAgent||'')&&!outFail&&!db.entries.length&&!db.tmp&&!db.tmpLine&&!db.tmpWeek;}
+function startOut(){outGone=false;location.href=extUrl(1);setTimeout(function(){if(outGone||document.hidden||outStay)return;outStay=true;if(/^#?\/?$/.test(location.hash))route();},2500);}
+document.addEventListener('visibilitychange',function(){if(document.hidden)outGone=true;});
+function gateNote(){var p=h('div',{},h('p',{class:'hint center',style:'margin:10px 0 0'},'누르면 인터넷 창이 열려요. 글은 거기에 모여요.'));
+  if(outStay)p.appendChild(h('p',{class:'center',style:'margin:10px 0 0'},lnkb('인터넷 창이 안 열리나요? 이 창에서 쓰기',function(){outFail=true;try{sessionStorage.setItem('rn-stay','1');}catch(er){}db.set.welcomed=true;db.set.seen=true;save();route();})));
+  return p;}
+function vGate(m){
+  document.getElementById('tabs').style.display='none';
+  m.appendChild(h('h1',{style:'margin-top:24px'},'노트는 인터넷 창에서 열려요.'));
+  m.appendChild(h('p',{},'아래 단추를 눌러 주세요.'));
+  m.appendChild(h('div',{class:'stick'},btn('노트 열기',function(){startOut();}),gateNote()));
+}
 function installNow(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('아이콘을 만들었습니다');}route();});}
 function vArrive(m){
   var pf=plat();
@@ -1226,7 +1244,7 @@ function vArrive(m){
   if(one){m.appendChild(btn('홈 화면에 아이콘 만들기',installNow));m.appendChild(h('p',{class:'hint',style:'margin-top:10px'},'누르면 ‘설치’를 묻는 창이 떠요. ‘설치’라고 나와도 이 노트의 아이콘이 생기는 겁니다.'));}
   else if(GUIDE[pf])m.appendChild(GUIDE[pf]());
   m.appendChild(h('div',{class:'sep'}));
-  m.appendChild(h('p',{class:'hint'},'아이콘을 만들지 않아도 됩니다. 카톡에서 받은 주소를 다시 누르고 ‘다른 브라우저로 열기’를 누르면 이곳으로 와요.'));
+  m.appendChild(h('p',{class:'hint'},'아이콘을 만들지 않아도 됩니다. 카톡에서 받은 주소를 다시 누르고 '+(/Android/i.test(navigator.userAgent||'')?'단추를 한 번':'‘인터넷 창에서 열기’를')+' 누르면 이곳으로 와요.'));
   m.appendChild(btn(one?'아이콘 없이 쓸게요':'쓰러 가기',function(){db.set.arriveNo=true;save();go('');},one?'ghost':''));
 }
 function callRow(){return h('div',{class:'row'},h('a',{class:'btn two',href:'tel:109'},h('span',{},'109'),h('small',{},'자살예방상담 전화하기')),h('a',{class:'btn ghost two',href:'tel:15770199'},h('span',{},'1577-0199'),h('small',{},'정신건강위기상담 전화하기')));}
@@ -1355,6 +1373,7 @@ function vBreath(m){
 }
 
 function vHome(m){
+  if(kkGate()){if(db.set.kkSeen)vGate(m);else vWelcome(m,false);return;}
   if(!db.set.welcomed&&!db.entries.length){vWelcome(m,false);return;}
   m.appendChild(h('p',{class:'tagl'},'감정 아래, 내가 원하는 것을 찾는 노트'));
   m.appendChild(h('h1',{class:'hello',style:'margin-bottom:4px'},hello()));
@@ -1970,17 +1989,12 @@ window.addEventListener('storage',function(ev){if(ev.key!==KEY)return;try{repain
 window.addEventListener('pageshow',function(){try{repaint(pull());}catch(er){}});
 if(loadFail){try{var lw0=document.getElementById('warn');lw0.textContent=loadStop?'저장된 기록을 읽지 못했어요. 원래 글을 지키려고 지금은 새로 저장하지 않습니다.':'저장된 기록을 읽지 못했습니다. 원래 글은 지우지 않고 따로 보관해 두었어요.';lw0.style.display='block';}catch(er){}}
 document.getElementById('app').addEventListener('input',function(){try{guardWatch();}catch(er){}});
-try{if(/[?&]from=kakao/.test(location.search)&&!isKakao()){var showA=!entryCount()&&!db.set.arriveNo&&!db.set.instDone&&!isStandalone();var mt=(location.search.match(/[?&]mv=([\w.]+)/)||[])[1];if(mt&&!mvHere(mt)&&db.set.mvNo!==mt){mvKey=mt;mvIn=true;showA=false;}history.replaceState(null,'',location.pathname+(mvIn?'#/move':showA?'#/arrive':'#/'));}}catch(er){}
-try{goingOut=canOut();}catch(er){}
+try{if(/[?&]from=kakao/.test(location.search)&&!isKakao()){if(/[?&]st=1/.test(location.search)&&!db.set.welcomed){db.set.welcomed=true;db.set.seen=true;save();}var showA=!/[?&]st=1/.test(location.search)&&!entryCount()&&!db.set.arriveNo&&!db.set.instDone&&!isStandalone();var mt=(location.search.match(/[?&]mv=([\w.]+)/)||[])[1];if(mt&&!mvHere(mt)&&db.set.mvNo!==mt){mvKey=mt;mvIn=true;showA=false;}history.replaceState(null,'',location.pathname+(mvIn?'#/move':showA?'#/arrive':'#/'));}}catch(er){}
 applyBig();route();
-/* 갤럭시(안드로이드) 카톡 속 창: 여기에 쓴 기록이 없으면 한 번만 저절로 기본 브라우저로 넘긴다. 크롬·삼성 인터넷과 그 브라우저로 만든 아이콘은 기록 칸이 같아서 쓰던 기록이 그대로 보인다. 안 넘어가면 첫 화면의 안내 칸이 그대로 남는다 */
-function canOut(){if(!isKakao()||!/Android/i.test(navigator.userAgent||'')||(entryCount()&&!mvSame())||db.tmp||db.tmpLine||db.tmpWeek||!/^#?\/?$/.test(location.hash))return false;try{return !sessionStorage.getItem('rn-out');}catch(er){return false;}}
-function autoOut(){if(!goingOut)return;try{sessionStorage.setItem('rn-out','1');}catch(er){}setTimeout(function(){location.href=extUrl();},400);setTimeout(function(){goingOut=false;if(!document.hidden&&/^#?\/?$/.test(location.hash))route();},3000);}
-autoOut();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=85,updAt=Date.now(),updReady=false,updVer=0;
+var VER=86,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
