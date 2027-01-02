@@ -1440,7 +1440,7 @@ function vIntro(m,n,mode){
 function stuckBox(){
   var d=h('details',{},h('summary',{},'막혔을 때'),h('p',{class:'big-t'},'질문 앞에서 막혔을 때'));
   STUCK.forEach(function(x){d.appendChild(h('h3',{},x[0]));d.appendChild(h('p',{},x[1]));});
-  d.appendChild(h('p',{class:'hint'},'잘 안 된 날도 괜찮아요. 왜 막혔는지가 다음 설계의 재료가 되거든요.'));if(!db.entries.some(function(x){return !x.draft&&isCrisis(x);}))d.appendChild(h('a',{class:'lnk',href:'#/who'},'계속 막힌다면, 코치와 함께해 보기'));return d;
+  d.appendChild(h('p',{class:'hint'},'잘 안 된 날도 괜찮아요. 왜 막혔는지가 다음 설계의 재료가 되거든요.'));return d;
 }
 function vCoachStep(m,e,step){
   if(e.mode==='m'&&(step==='q1'||step==='end')){delete e.mode;touch(e);}
@@ -1935,7 +1935,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=83,updAt=Date.now(),updReady=false,updVer=0;
+var VER=84,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
