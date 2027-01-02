@@ -292,6 +292,7 @@ ul.ck li:before{content:'';position:absolute;left:4px;top:15px;width:11px;height
 .dlg.cheer{text-align:center}
 .cal button.d{background:none;font-family:inherit;cursor:pointer;padding:0;max-width:44px;-webkit-appearance:none;appearance:none}
 .duo.sm>.btn.big{min-height:92px}
+.chips.seg{margin:6px 0 4px}.exh{margin:22px 0 2px}
 .sbs.mood.four.colf{grid-auto-flow:column;grid-template-rows:repeat(5,auto)}.sbs.mood.four.colf .sb{order:var(--o4)}
 @media(min-width:380px){html:not(.big):not(.big2) .sbs.mood.four.colf{grid-template-rows:repeat(4,auto)}html:not(.big):not(.big2) .sbs.mood.four.colf .sb{order:0}}
 .dlg.dayw{text-align:center}.dlg.dayw .btn{margin-top:10px}
@@ -1358,7 +1359,7 @@ function vHome(m){
   var hs=helloSub();if(hs)m.appendChild(h('p',{class:'hint',style:'margin:0 0 6px'},hs));
   var kk=homeKakao(m);
   homeMood(m);
-  m.appendChild(h('div',{class:'word top'},h('span',{class:'qm','aria-hidden':'true'},'“'),wordP(todayWord()),h('p',{class:'sig'},'마음코치 남영희')));
+  m.appendChild(h('div',{class:'word top'},h('span',{class:'qm','aria-hidden':'true'},'“'),wordP(todayWord())));
   /* 안내 칸은 한 번에 하나만: 카톡 속 창 > 기록 내보내기 > 아이콘 만들기 */
   var ic1=!kk&&homeIos(m);
   if(!kk&&!ic1&&!db.set.seen&&!db.entries.length)m.appendChild(h('div',{class:'note'},h('p',{},'이 기록은 내 휴대폰에만 저장돼요'),lnkb('알겠어요',function(){db.set.seen=true;save();route();})));
@@ -1635,6 +1636,26 @@ function vLineForm(m,w,from){
   if(getE(w.id))m.appendChild(btn('이 기록 지우기',function(){delEntry(w.id);},'ghost'));
 }
 function diaryGuide(m,ex){
+  var EX1=[['그 순간','주말 이틀 동안, 무심코 간식을 집어먹고 있었다. ‘어, 오늘 좀 이상한데?’ 싶었지만 무시하고 계속 먹었다. 결국 속이 불편해져 약을 먹고, 남편에게 매실차를 부탁했다.'],['감정 이름','걱정, 불안'],['몸의 신호','더부룩함이 밀려왔다. 무시했던 감정이 마음까지 체하게 만든 건 아닐까.'],['내가 원한 것','감정을 표현하고 싶지 않아 이것저것 먹었다. 내가 원하는 방향이나 가치에 맞춰 살고자 했기 때문이다. 동요되고 싶지 않았던 내 선택이었다.'],['나에게 한마디','화내고, 짜증 내는 건 쉽다. 그걸 안 한 건 누구 때문이 아니라 내 선택이었다.']],RE1=[['행동부터','간식을 계속 집어먹었다. 멈추지 못한 행동은, 말하지 못한 감정의 다른 얼굴일 때가 많아요.'],['이름 붙이기','걱정, 불안. 막연하던 마음에 이름이 붙자, 왜 먹었는지가 보이기 시작했어요.'],['원한 것 찾기','“동요되고 싶지 않았다” 아래에는 내가 원하는 방향과 가치대로 살고 싶다는 마음이 있었어요.'],['다시 고르기','내가 원하는 것을 알고 나면, 같은 감정이 와도 간식 대신 고를 수 있는 것이 생겨요. 그날 고른 것은 일기장이었어요.']],EX2=[['그 순간','지인한테 통화로 위로받았다. 잘하고 있다는 걸 놓치고 있다는 걸 깨달았다.'],['감정 이름','위로, 감사'],['몸의 신호','가슴이 좀 더 편안해진 느낌.'],['내가 원한 것','좀 더 단단해지고 싶고 잘해내고 싶은 마음.'],['나에게 한마디','결과보다 과정의 하루하루를 잘 보내고 있다는 걸 잊지 말자.']];
+  var put=function(box,rows){rows.forEach(function(x){box.appendChild(h('h3',{},x[0]));box.appendChild(h('p',{},x[1]));});};
+  /* 예시 1은 일기와 코치의 눈을 같은 자리에서 바꿔 본다: 아래로 길어지지 않게 */
+  var exT=function(t0,rows,re,tail){var w=h('div',{style:'scroll-margin-top:64px'}),body=h('div',{}),tb=h('div',{class:'chips seg',role:'group','aria-label':'보는 방법'}),cur=0;
+    var draw=function(){body.textContent='';[].forEach.call(tb.children,function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false');});
+      if(cur===0){body.appendChild(h('p',{class:'big-t'},t0));put(body,rows);body.appendChild(h('div',{class:'links'},lnkb('코치의 눈으로 보기',function(){cur=1;draw();try{w.scrollIntoView();}catch(er){}})));}
+      else{body.appendChild(h('p',{class:'big-t'},'같은 일기를,\n이번엔 코치의 눈으로'));put(body,re);if(tail){body.appendChild(h('h3',{},tail[0]));body.appendChild(h('p',{},tail[1]));}}};
+    ['일기','코치의 눈으로'].forEach(function(t,i){tb.appendChild(h('button',{class:'chip',type:'button',onclick:function(){cur=i;draw();}},t));});
+    w.appendChild(tb);w.appendChild(body);draw();return w;};
+  var RE2=[['그 순간부터','통화로 위로받았다. 이런 순간도 적어 두면, 흔들리는 날 꺼내 읽을 수 있어요.'],['이름 붙이기','위로, 감사. 편안해진 마음에도 이름이 있어요.'],['원한 것 찾기','“좀 더 단단해지고 싶고 잘해내고 싶은 마음.” 위로받은 날에도 원하는 것이 있었어요.'],['다시 고르기','원하는 것을 알면, 나에게 해 줄 말도 고를 수 있어요. 그날 고른 말은 “결과보다 과정”이었어요.']];
+  var ex1=function(){return exT('체한 주말,\n일기장을 펼쳤던 날',EX1,RE1,['코칭 대화에서 코치가 하는 일도 이것과 같아요','답을 대신 정해 드리지 않아요. 그 말 아래, 정말 원하는 것을 함께 찾아요.']);};
+  var ex2=function(){return exT('통화로 위로받은 날',EX2,RE2,null);};
+  if(ex==='ex'){
+    m.appendChild(h('h1',{},'예시 일기 두 편'));
+    m.appendChild(h('h2',{class:'exh'},'예시 1. 흐린 날'));m.appendChild(ex1());
+    m.appendChild(h('h2',{class:'exh'},'예시 2. 고마운 날'));m.appendChild(ex2());
+    m.appendChild(h('div',{style:'height:8px'}));
+    m.appendChild(h('a',{class:'btn',href:'#/diary/new'},'질문 따라 쓰기'));
+    return;
+  }
   m.appendChild(h('h1',{},'잘 쓰는 일기 말고,\n나를 만나는 일기'));
   var d1=h('details',{open:true},h('summary',{},'여는 글'));
   d1.appendChild(h('p',{class:'quote'},'“내 마음이 흐릿하고, 무엇을 원하는지조차 잘 모르겠을 때, 나는 감정일기를 쓴다.”'));
@@ -1648,26 +1669,10 @@ function diaryGuide(m,ex){
   d2.appendChild(h('p',{class:'big-t'},'적는 것만으로 마음이 가벼워지는 이유'));
   [['이름을 붙이면, 감정이 조금 작아져요','“그냥 다 짜증 나”가 “서운했구나”가 되는 순간, 마음은 다룰 수 있는 크기로 줄어들어요.'],['몸은 마음보다 먼저 알아요','뭉친 어깨, 더부룩한 속, 자꾸 손이 가는 간식. 말하지 못한 감정은 몸과 행동으로 먼저 나올 때가 많아요.'],['감정 아래에는 내가 원하는 것이 있어요','“내가 왜 그랬을까”에서 멈추면 나를 탓하게 되고, “그때 나는 무엇을 원했을까”로 가면 다음을 고를 수 있게 돼요.']].forEach(function(x,i){d2.appendChild(h('h3',{},(i+1)+'. '+x[0]));d2.appendChild(h('p',{},x[1]));});
   m.appendChild(d2);
-  var d3=h('details',{},h('summary',{},'코치의 감정 일기 예시: 흐린 날'));
-  d3.appendChild(h('p',{class:'big-t'},'체한 주말,\n일기장을 펼쳤던 날'));
-  [['그 순간','주말 이틀 동안, 무심코 간식을 집어먹고 있었다. ‘어, 오늘 좀 이상한데?’ 싶었지만 무시하고 계속 먹었다. 결국 속이 불편해져 약을 먹고, 남편에게 매실차를 부탁했다.'],['감정 이름','걱정, 불안'],['몸의 신호','더부룩함이 밀려왔다. 무시했던 감정이 마음까지 체하게 만든 건 아닐까.'],['내가 원한 것','감정을 표현하고 싶지 않아 이것저것 먹었다. 내가 원하는 방향이나 가치에 맞춰 살고자 했기 때문이다. 동요되고 싶지 않았던 내 선택이었다.'],['나에게 한마디','화내고, 짜증 내는 건 쉽다. 그걸 안 한 건 누구 때문이 아니라 내 선택이었다.']].forEach(function(x){d3.appendChild(h('h3',{},x[0]));d3.appendChild(h('p',{},x[1]));});
-  m.appendChild(d3);
-  var d4=h('details',{},h('summary',{},'코치의 눈으로 다시 읽기'));
-  d4.appendChild(h('p',{class:'big-t'},'같은 일기를,\n이번엔 코치의 눈으로'));
-  [['행동부터','단 것을 계속 찾았다. 멈추지 못한 행동은, 말하지 못한 감정의 다른 얼굴일 때가 많아요.'],['이름 붙이기','걱정, 불안. 막연하던 마음에 이름이 붙자, 왜 먹었는지가 보이기 시작했어요.'],['원한 것 찾기','“동요되고 싶지 않았다” 아래에는 내가 원하는 방향과 가치대로 살고 싶다는 마음이 있었어요.'],['다시 고르기','내가 원하는 것을 알고 나면, 같은 감정이 와도 간식 대신 고를 수 있는 것이 생겨요. 그날 저에게는 일기장이었어요.']].forEach(function(x){d4.appendChild(h('h3',{},x[0]));d4.appendChild(h('p',{},x[1]));});
-  d4.appendChild(h('h3',{},'코칭 대화에서 제가 하는 일도 이것과 같아요'));
-  d4.appendChild(h('p',{},'답을 대신 정해 드리지 않아요. 그 말 아래, 정말 원하는 것을 함께 찾아요.'));
-  m.appendChild(d4);
-  /* 둘째 예시: 코치님이 다섯 칸으로 직접 적어 주신 글(띄어쓰기만 손봄) */
-  var d5=h('details',{},h('summary',{},'코치의 감정 일기 예시: 고마운 날'));
-  d5.appendChild(h('p',{class:'big-t'},'통화로 위로받은 날'));
-  [['그 순간','아는 코치님한테 통화로 위로받았다. 잘하고 있다는 걸 놓치고 있다는 걸 깨달았다.'],['감정 이름','위로, 감사'],['몸의 신호','가슴이 좀 더 편안해진 느낌.'],['내가 원한 것','좀 더 단단해지고 싶고 잘해내고 싶은 마음.'],['나에게 한마디','결과보다 과정의 하루하루를 잘 보내고 있다는 걸 잊지 말자.']].forEach(function(x){d5.appendChild(h('h3',{},x[0]));d5.appendChild(h('p',{},x[1]));});
-  m.appendChild(d5);
-  /* 예시 보기로 들어오면 예시 두 편을 바로 펼쳐 보여 준다 */
-  if(ex==='ex'){d1.open=false;d3.open=true;d5.open=true;d3.style.scrollMarginTop='64px';setTimeout(function(){try{d3.scrollIntoView();}catch(er){}},80);}
+  var d3=h('details',{},h('summary',{},'예시 1. 흐린 날'));d3.appendChild(ex1());m.appendChild(d3);
+  var d5=h('details',{},h('summary',{},'예시 2. 고마운 날'));d5.appendChild(ex2());m.appendChild(d5);
   m.appendChild(h('div',{style:'height:8px'}));
   m.appendChild(h('a',{class:'btn',href:'#/diary/new'},'질문 따라 쓰기'));
-  
 }
 function weekData(from,to){
   var list=db.entries.filter(function(e){return (e.type==='diary'||e.type==='line')&&e.date>=from&&e.date<=to;}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0);});
@@ -1930,7 +1935,7 @@ applyBig();route();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=82,updAt=Date.now(),updReady=false,updVer=0;
+var VER=83,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
