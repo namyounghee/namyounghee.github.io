@@ -1002,7 +1002,7 @@ function chrome(path){
   var top=document.getElementById('top');top.textContent='';
   var home=(path==='');
   top.appendChild(home?h('img',{class:'tlogo',src:'assets/logo-mark.png',alt:'RE:mind 코칭센터',width:'34',height:'34'}):h('button',{class:'lnk',type:'button',onclick:function(){if(history.length>1)history.back();else go('');}},'‹ 뒤로'));
-  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','mochi':'찰떡이 한마디','help':'도움 받을 곳','letter':'전하는 말','install':'바로가기 아이콘','opinion':'의견 보내기','who':'마음코치 남영희'};
+  var TT={'coach':'셀프 코칭','coach-intro':'셀프 코칭','review':'셀프 코칭','diary':'감정 일기','diary-guide':'감정 일기','line':'감정 일기','week':'감정 일기','records':'기록 모음','record':'기록 모음','settings':'설정','after':'오늘의 기록','path':'마음의 길','breath':'숨 고르기','mochi':'찰떡이 한마디','help':'도움 받을 곳','letter':'전하는 말','install':'바로가기 아이콘','move':'기존 기록 찾기','opinion':'의견 보내기','who':'마음코치 남영희'};
   document.title=(TT[path.split('/')[0]]?TT[path.split('/')[0]]+' - ':'')+'리마인드 노트';
   top.appendChild(h('span',{class:'brand'},TT[path.split('/')[0]]||'리마인드 노트'));
   var sg=path.split('/');var writing=(sg[0]==='diary'&&!!sg[1])||sg[0]==='line'||sg[0]==='week'||(sg[0]==='coach'&&!!sg[1])||sg[0]==='review';
@@ -1034,8 +1034,7 @@ function vWelcome(m,again){
     h('p',{},'빨리 달리는 날도, 잠시 멈춰 숨을 고르는 날도 모두 나라는 사람을 온전히 피워내는 과정이라고 믿어요.'),
     h('p',{class:'sig'},'마음코치 남영희')));
   m.appendChild(h('p',{class:'hint center'},'여기에 쓰는 기록은 내 휴대폰에만 저장됩니다. 저도 볼 수 없어요.'));
-  if(!again&&isStandalone()&&isIos())m.appendChild(h('p',{class:'hint center'},'사파리에서 쓰던 기록이 있다면, 사파리에서 파일로 내보낸 뒤 설정의 ‘파일에서 가져오기’로 옮길 수 있습니다.'));
-  m.appendChild(h('div',{class:'stick'},btn(again?'첫 화면으로':'시작할게요',function(){db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();})));
+  m.appendChild(h('div',{class:'stick'},btn(again?'첫 화면으로':'시작할게요',function(){db.set.welcomed=true;db.set.seen=true;save();if(again)go('');else route();}),again?null:lostLink()));
 }
 function vDiaryHello(m){
   m.appendChild(letter(
@@ -1096,13 +1095,16 @@ function homeIcon(m){
   return true;
 }
 function homeKakao(m){
-  if(!isKakao()||db.set.kakaoOk)return false;
-  var url=location.href.split('#')[0];
-  m.appendChild(h('div',{class:'card hl'},h('p',{class:'big-t'},'지금 카톡 속 창에서 열려 있어요'),h('p',{},'카톡 속 창과 다른 브라우저(크롬, 삼성 인터넷, 사파리)는 글을 따로 보관합니다.'),h('p',{},'오래 쓰실 분, 전에 다른 브라우저에서 쓰신 분은 아래 단추로 가 주세요.'),
-    h('div',{class:'row'},btn('여기서 쓸게요',function(){db.set.kakaoOk=true;save();route();},'ghost'),h('a',{class:'btn',href:extUrl()},'다른 브라우저로 열기')),
-    h('p',{class:'hint'},'단추가 안 되면 화면의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.')));
+  if(!isKakao()||goingOut||entryCount())return false;
+  m.appendChild(h('p',{class:'center',style:'margin:8px 0'},h('a',{class:'lnk',href:extUrl()},'인터넷 창에서 열기')));
   return true;
 }
+/* 마지막으로 고친 기록의 표. 이미 옮긴 뒤 새로 쓴 것이 없으면 안내를 다시 띄우지 않는다 */
+var goingOut=false,mvIn=false,mvBox=false,mvKey='';
+function mvTag(){var t=null;db.entries.forEach(function(e){if(e&&e.id&&!e.draft&&(!t||(e.updated||0)>(t.updated||0)))t=e;});return t?t.id+'.'+(t.updated||0):'';}
+function mvSame(){var t=mvTag();return !!t&&db.set.mvTag===t;}
+function mvHere(tag){var p=String(tag||'').split('.'),e=getE(p[0]);return !p[0]||!!(db.gone&&db.gone[p[0]])||!!(e&&(e.updated||0)>=(+p[1]||0));}
+function moveOut(){copyText(packNotes()).then(function(ok){if(!ok){toast('복사하지 못했어요. 다시 눌러 주세요');return;}db.set.mvTag=mvTag();save();location.href=extUrl();});}
 /* ===== 홈 화면에 바로가기 아이콘 만들기 (안내 문장은 로드 초안) ===== */
 var instEv=null;
 function isStandalone(){try{return navigator.standalone===true||!!(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: fullscreen)').matches));}catch(e){return false;}}
@@ -1209,7 +1211,7 @@ function vInstall(m){
   otherGuides(m,null,'휴대폰별 순서');
 }
 /* 카톡 속 창에서 다른 브라우저로 넘어온 사람에게: 다시 오는 길(아이콘)부터 (문장은 로드 초안) */
-function extUrl(){var u=location.href.split('#')[0].split('?')[0];return 'kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?from=kakao');}
+function extUrl(){var u=location.href.split('#')[0].split('?')[0];return 'kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?from=kakao'+(db.set.mvTag&&mvSame()?'&mv='+mvTag():''));}
 function installNow(){var ev=instEv;if(!ev)return;try{ev.prompt();}catch(e){}(ev.userChoice||Promise.resolve({})).then(function(r){instEv=null;if(r&&r.outcome==='accepted'){db.set.instDone=true;save();toast('아이콘을 만들었습니다');}route();});}
 function vArrive(m){
   var pf=plat();
@@ -1734,7 +1736,7 @@ function vRecords(m){
     box.textContent='';
     var raw=qRec.trim(),q=raw.toLowerCase(),q2=q.replace(/\s+/g,'');
     var l=sorted().filter(function(e){return filt==='all'||e.type===filt;});
-    if(!l.length){stat.textContent='';clr.style.display='none';box.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));return;}
+    if(!l.length){stat.textContent='';clr.style.display='none';box.appendChild(h('p',{class:'hint'},'아직 기록이 없습니다. 한 줄이면 충분해요.'));if(!entryCount())box.appendChild(lostLink());return;}
     if(q){l=l.filter(function(e){var t=recText(e);return t.indexOf(q)>=0||t.replace(/\s+/g,'').indexOf(q2)>=0;});
       stat.textContent=l.length?'‘'+raw+'’'+ij(raw)+' 들어간 기록 '+l.length+'편을 찾았습니다.':'‘'+raw+'’'+ij(raw)+' 들어간 기록이 없습니다. 다른 낱말로 찾아 보세요.';clr.style.display='';}
     else{stat.textContent='';clr.style.display='none';}
@@ -1828,16 +1830,53 @@ function opinionBox(m){
 }
 function opinionKakao(m){m.appendChild(h('p',{class:'hint'},'답이 필요한 이야기는 카카오톡 채널로 보내 주세요.'));m.appendChild(alink('카카오톡 채팅 열기',KAKAO+'/chat','ghost small'));}
 function vOpinion(m){m.appendChild(h('h1',{},'의견 보내기'));opinionBox(m);opinionKakao(m);}
+/* ===== 기록 옮기기: 쓰던 창에서 복사하고 옮길 창에 붙여 넣는다. 서버로 보내지 않는다. 글은 알아보기 어렵게 바꿔 담고, 끝이 잘리면 넣지 않는다 (문장은 로드 초안) ===== */
+function lostLink(){return h('p',{class:'center',style:'margin:10px 0'},h('a',{class:'lnk',href:'#/move'},'기존 기록이 보이지 않나요?'));}
+function packSum(s){var x=7;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%1000000007;return x.toString(36);}
+function packNotes(){var es=db.entries.filter(function(e){return e&&e.id;}),s=unescape(encodeURIComponent(JSON.stringify({v:1,entries:es})));
+  var b=btoa(s);return '리마인드 노트 기록 '+entryCount()+'편\n[[RN1.'+b.length+'.'+packSum(b)+'.'+b+'.RN]]';}
+function unpackNotes(raw){raw=String(raw||'').replace(/\s+/g,'');if(!raw)return {err:'먼저 칸에 붙여 넣어 주세요'};
+  var i=raw.indexOf('[[RN1.');if(i<0)return {err:'리마인드 노트에서 복사한 기록이 아니에요'};
+  var p=raw.slice(i+6).split('.');if(p.length<4||p[3].indexOf('RN]]')!==0||String(p[2].length)!==p[0]||packSum(p[2])!==p[1])return {err:'글이 중간에 잘렸어요. 쓰던 곳에서 다시 복사해 주세요'};
+  try{var d=JSON.parse(decodeURIComponent(escape(atob(p[2]))));var ok=d.entries.filter(function(e){return e&&typeof e.id==='string'&&TYPE[e.type]&&typeof e.date==='string';});return ok.length?{entries:ok}:{err:'옮길 기록이 없어요'};}catch(e){return {err:'기록을 읽지 못했어요. 쓰던 곳에서 다시 복사해 주세요'};}}
+function vMove(m){
+  var n=entryCount();
+  m.appendChild(h('h1',{},mvIn?'거의 다 됐어요':n?'이 창의 기록 '+n+'편':'기존 기록 찾기'));
+  if(!mvIn)m.appendChild(h('p',{class:'hint'},'카톡에서 연 노트와 인터넷에서 연 노트는 글을 따로 담아 두어요.'));
+  m.appendChild(h('p',{},mvIn?'아래 단추만 누르면 됩니다.':n?'다른 창으로 옮길 수 있어요.':'전에 쓰던 창의 이 메뉴에서 복사해 오세요.'));
+  function put(t){var r=unpackNotes(t);if(r.err){toast(mvIn?'카톡 창으로 돌아가 한 번 더 눌러 주세요':r.err);return false;}
+    mergeIn({entries:r.entries});db.set.welcomed=true;db.set.seen=true;
+    if(save()){mvIn=false;mvBox=false;toast('옮겼어요. 여기 기록은 모두 '+entryCount()+'편입니다');go('records');}return true;}
+  function openBox(){mvBox=true;route();var t=document.querySelector('#app textarea');if(t)try{t.focus();}catch(er){}}
+  if(n&&!mvIn)m.appendChild(isKakao()?btn('인터넷 창으로 옮기기',moveOut):btn('복사하기',function(){copyText(packNotes()).then(function(ok){toast(ok?n+'편을 복사했어요. 옮길 창에서 붙여 넣어 주세요':'복사하지 못했어요. 다시 눌러 주세요');});}));
+  if(mvBox){
+    var id='f'+(uid++),ta=h('textarea',{id:id,rows:3,placeholder:'길게 눌러 붙여 넣기',autocomplete:'off',spellcheck:'false'});
+    ta.addEventListener('input',function(){if(/\.RN\]\]/.test(ta.value.replace(/\s+/g,'')))put(ta.value);});
+    m.appendChild(h('label',{for:id},'이 칸을 길게 눌러 ‘붙여넣기’를 골라 주세요'));m.appendChild(ta);
+  }else{
+    var pst=function(){
+      var rd=null;try{rd=navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():null;}catch(er){}
+      if(!rd){openBox();return;}
+      rd.then(function(t){if(!put(t)&&t&&!mvIn)openBox();},openBox);
+    };
+    m.appendChild(n&&!mvIn?h('p',{class:'center',style:'margin:12px 0 0'},lnkb('다른 창에서 복사해 왔어요',pst)):btn('붙여 넣기',pst));
+  }
+  if(mvIn)m.appendChild(h('p',{class:'center',style:'margin:10px 0 0'},lnkb('안 옮길래요',function(){db.set.mvNo=mvKey;mvIn=false;mvBox=false;save();go('');})));
+}
 function vSettings(m){
   m.appendChild(h('h1',{},'설정'));
   m.appendChild(h('h2',{style:'margin-top:8px'},'글자 크기'));
   var sz=h('div',{class:'row',role:'group','aria-label':'글자 크기'});['보통','크게','아주 크게'].forEach(function(t,i){var b=h('button',{class:'btn '+(sizeOf()===i?'soft':'ghost'),type:'button','aria-pressed':sizeOf()===i?'true':'false',style:'padding:8px 6px'},t);b.addEventListener('click',function(){db.set.size=i;db.set.big=i>0;save();applyBig();route();});sz.appendChild(b);});m.appendChild(sz);
+  m.appendChild(h('h2',{},'잘 안 될 때'));
+  m.appendChild(h('a',{class:'btn ghost',href:'#/move'},'예전 기록이 보이지 않아요'));
+  if(!isStandalone()){m.appendChild(h('div',{style:'height:10px'}));m.appendChild(h('a',{class:'btn ghost',href:'#/install'},'다시 들어오는 길을 모르겠어요'));}
   m.appendChild(h('h2',{},'기록 지키기'));
   m.appendChild(h('p',{class:'hint'},'기록은 이 휴대폰에만 저장됩니다. 휴대폰을 바꾸기 전에 파일로 내보내 두세요.'));
   if(iosRisk()){m.appendChild(h('p',{},'아이폰은 홈 화면 아이콘으로 열어야 기록이 오래 남아요.'));m.appendChild(h('a',{class:'btn',href:'#/install'},'아이콘 만들기'));m.appendChild(h('div',{style:'height:14px'}));}
   m.appendChild(h('p',{class:'hint'},db.set.lastExport?'마지막으로 내보낸 날: '+fmt(db.set.lastExport,true):'아직 내보낸 적이 없습니다.'));
   m.appendChild(btn('전체 기록 파일로 내보내기',function(){if(exportAll())route();},'ghost'));
   if(isKakao()){m.appendChild(h('div',{style:'height:10px'}));m.appendChild(btn('전체 기록 글자로 복사하기',copyAll,'ghost'));}
+  
   m.appendChild(h('p',{class:'hint'},'내보낸 파일은 열면 글로 읽을 수 있고, ‘파일에서 가져오기’로 다시 넣을 수도 있습니다.'+(isIos()?' 아이폰은 공유 창이 뜨면 ‘파일에 저장’을 눌러 주세요.':/Android/i.test(navigator.userAgent||'')?' 갤럭시는 ‘내 파일’ 앱의 ‘다운로드’에 저장됩니다.':'')));
   m.appendChild(h('div',{style:'height:10px'}));
   var fi=h('input',{type:'file',accept:'.html,.json,text/html,application/json',style:'display:none',id:'imp'});
@@ -1917,6 +1956,7 @@ function route(){
   else if(a==='who')vWho(m);
   else if(a==='install')vInstall(m);
   else if(a==='arrive')vArrive(m);
+  else if(a==='move')vMove(m);
   else{m.appendChild(h('h1',{},'찾을 수 없어요'));m.appendChild(h('p',{},'기록이 지워졌거나 주소가 다릅니다.'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));}
   }catch(err){m.textContent='';m.appendChild(h('h1',{},'화면을 열지 못했어요'));m.appendChild(h('a',{class:'btn',href:'#/'},'첫 화면으로'));if(window.console)console.error(err);}
   try{guardWatch();}catch(er){}
@@ -1930,12 +1970,17 @@ window.addEventListener('storage',function(ev){if(ev.key!==KEY)return;try{repain
 window.addEventListener('pageshow',function(){try{repaint(pull());}catch(er){}});
 if(loadFail){try{var lw0=document.getElementById('warn');lw0.textContent=loadStop?'저장된 기록을 읽지 못했어요. 원래 글을 지키려고 지금은 새로 저장하지 않습니다.':'저장된 기록을 읽지 못했습니다. 원래 글은 지우지 않고 따로 보관해 두었어요.';lw0.style.display='block';}catch(er){}}
 document.getElementById('app').addEventListener('input',function(){try{guardWatch();}catch(er){}});
-try{if(/[?&]from=kakao/.test(location.search)&&!isKakao()){var showA=!db.set.arriveNo&&!db.set.instDone&&!isStandalone();history.replaceState(null,'',location.pathname+(showA?'#/arrive':'#/'));}}catch(er){}
+try{if(/[?&]from=kakao/.test(location.search)&&!isKakao()){var showA=!entryCount()&&!db.set.arriveNo&&!db.set.instDone&&!isStandalone();var mt=(location.search.match(/[?&]mv=([\w.]+)/)||[])[1];if(mt&&!mvHere(mt)&&db.set.mvNo!==mt){mvKey=mt;mvIn=true;showA=false;}history.replaceState(null,'',location.pathname+(mvIn?'#/move':showA?'#/arrive':'#/'));}}catch(er){}
+try{goingOut=canOut();}catch(er){}
 applyBig();route();
+/* 갤럭시(안드로이드) 카톡 속 창: 여기에 쓴 기록이 없으면 한 번만 저절로 기본 브라우저로 넘긴다. 크롬·삼성 인터넷과 그 브라우저로 만든 아이콘은 기록 칸이 같아서 쓰던 기록이 그대로 보인다. 안 넘어가면 첫 화면의 안내 칸이 그대로 남는다 */
+function canOut(){if(!isKakao()||!/Android/i.test(navigator.userAgent||'')||(entryCount()&&!mvSame())||db.tmp||db.tmpLine||db.tmpWeek||!/^#?\/?$/.test(location.hash))return false;try{return !sessionStorage.getItem('rn-out');}catch(er){return false;}}
+function autoOut(){if(!goingOut)return;try{sessionStorage.setItem('rn-out','1');}catch(er){}setTimeout(function(){location.href=extUrl();},400);setTimeout(function(){goingOut=false;if(!document.hidden&&/^#?\/?$/.test(location.hash))route();},3000);}
+autoOut();
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var a0=location.hash.replace(/^#\/?/,'').split('/')[0];if(a0==='install'||a0==='arrive')route();});
 window.addEventListener('appinstalled',function(){instEv=null;db.set.instDone=true;save();});
 /* 새 판 받기: 올라와 있는 판 번호만 읽어 와서, 더 새로우면 글을 쓰지 않는 첫 화면에서 조용히 새로 연다. 알림은 띄우지 않는다. 기록은 휴대폰에 그대로 남고 어디로도 보내지 않는다. */
-var VER=84,updAt=Date.now(),updReady=false,updVer=0;
+var VER=85,updAt=Date.now(),updReady=false,updVer=0;
 function doReload(){location.reload();}
 function updPaint(){if(!updReady)return;
   var a0=location.hash.replace(/^#\/?/,'').split('/')[0];
